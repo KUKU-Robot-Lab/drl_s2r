@@ -61,6 +61,7 @@ groups:
     forward: [right_forward_position_controller, right_forward_velocity_controller, right_forward_effort_controller]
   right_hand:
     backend: dg5f_jtc
+    side: right                                  # ★손만 있는 구성에서도 팔을 식별할 수 있게(RobotCfg.sides)
     topic: /dg5f_right/dg5f_right_controller/joint_trajectory
     namespace: dg5f_right                        # 드라이버 파라미터(PID p 적용) 대상
     pid_p: 1.5   # 2026-09-06 사용자 확정: DG-5F 손도 벤더 기본값만(구 실기 튜닝 4.5 폐기)
