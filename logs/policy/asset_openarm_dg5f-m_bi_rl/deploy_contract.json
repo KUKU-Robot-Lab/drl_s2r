@@ -617,7 +617,7 @@
   "name": "openarm_dg5f-m_bi_rl",
   "urdf": "hdgp/assets/robot/openarm_dg5f-m_bi_rl/openarm_dg5f-m_bi_rl.urdf",
   "manifest": "hdgp/assets/robot/openarm_dg5f-m_bi_rl/openarm_dg5f-m_bi_rl_manifest.yaml",
-  "manifest_sha1": "9e0154c2daa9dd3eb1db86dc29110fa2fc391d37",
+  "manifest_sha1": "944944ab8d51f75aa1ed993264f328e1a5d1b38a",
   "ee_kind": "dg5f"
  },
  "control_only": true
