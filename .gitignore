@@ -96,3 +96,9 @@ config/cup_holder_poses_*.yaml.last_check.json
 config/global_camera_extrinsics_arm4090_live.yaml
 config/head_view_ref_arm4090_live.yaml
 config/*_live.yaml.tmp
+
+# --- 12.10 재업로드: LFS·대용량 후보 차단 (vendor 메시는 ~/r2s/robot_descriptions 에서 연결) ---
+robot/vendor/openarm/openarm_description/meshes/
+*.mp4
+*.onnx
+*.ckpt
