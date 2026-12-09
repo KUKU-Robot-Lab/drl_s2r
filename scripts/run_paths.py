@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import os
 from datetime import datetime
 from pathlib import Path
 
@@ -16,6 +17,8 @@ LOGS = REPO / "logs"
 RUNS = LOGS / "runs"
 DAY_FMT = "%y%m%d"
 TIME_FMT = "%H%M%S"
+# ★12.09 FP++ 저장소(perception_plus_plus) 자리 — 모든 호스트 ~/vision/FoundationPose_plus_plus. 다르면 PPP 로 덮는다
+PPP = Path(os.environ.get("PPP") or Path.home() / "vision" / "FoundationPose_plus_plus")
 
 
 def day_dir(kind: str, day: datetime | str | None = None) -> Path:

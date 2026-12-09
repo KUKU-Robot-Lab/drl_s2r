@@ -39,8 +39,8 @@ from head_compliant_hold import CompliantController, tick_to_deg
 from head_home import DEFAULT_CONFIG, HeadHome, apply_one, load_head_home
 
 VISION_HOST = "vision-3090"
-REMOTE_PY = "~/rl_ws/perception_plus_plus/.venv/bin/python"
-REMOTE_CAPTURE = "~/rl_ws/perception_plus_plus/scripts/capture_frame.py"
+REMOTE_PY = "~/vision/FoundationPose_plus_plus/.venv/bin/python"
+REMOTE_CAPTURE = "~/vision/FoundationPose_plus_plus/scripts/capture_frame.py"
 REMOTE_NPZ = "/tmp/handeye_frame.npz"
 STREAM_CTL = "/tmp/head_stream_ctl.sh"
 

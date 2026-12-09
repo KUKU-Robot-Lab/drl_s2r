@@ -43,9 +43,7 @@ from head_position_hold_node import (
 
 _HERE = Path(__file__).resolve().parent
 DEFAULT_CONFIG = _HERE.parent / "config" / "head_v1.yaml"
-DEFAULT_CAPTURE_SCRIPT = (
-    Path.home() / "rl_ws" / "perception_plus_plus" / "scripts" / "capture_frame.py"
-)
+DEFAULT_CAPTURE_SCRIPT = run_paths.PPP / "scripts" / "capture_frame.py"
 
 
 # --------------------------------------------------------------------------

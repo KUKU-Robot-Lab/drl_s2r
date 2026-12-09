@@ -53,7 +53,7 @@
 
 ```bash
 # ① vision-3090 — 인지 체인
-bash ~/rl_ws/perception_plus_plus/scripts/run_cup_pose_live.sh
+bash ~/vision/FoundationPose_plus_plus/scripts/run_cup_pose_live.sh
 ROS_DOMAIN_ID=126 ros2 topic echo /cup_pose      # ~8 Hz 확인
 
 # ② /cup_pose 가 보이는 머신에서 한 장 붙잡는다 (30 샘플 중앙값)

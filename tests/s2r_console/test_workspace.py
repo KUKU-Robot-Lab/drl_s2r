@@ -127,10 +127,10 @@ def test_locate_uses_registry_and_returns_operating_pose_on_failure():
     import sys
     sys.path.insert(0, str(ROOT / 'scripts/ops'))
     import registered_locate
-    core_root = ROOT.parent / 'perception_plus_plus'
-    if not core_root.exists():
-        pytest.skip('sibling locate core unavailable')
-    registered_locate.install_core(ROOT)
+    from run_paths import PPP
+    if not PPP.exists():
+        pytest.skip('FP++ locate core unavailable')
+    registered_locate.install_core()
     from perception_plus_plus_core.head_scan import fakes, locate
     spec = registered_locate.load_spec(ROOT, 'source200_orange')
     assert spec.origin_above_bottom == .085
@@ -175,7 +175,7 @@ def test_fpp_live_tracking_is_distinguished_from_snapshot(tmp_path):
 
 def test_cancelled_locate_returns_operating_pose_without_scanning():
     import registered_locate
-    registered_locate.install_core(ROOT)
+    registered_locate.install_core()
     from perception_plus_plus_core.head_scan import fakes, locate
     spec = registered_locate.load_spec(ROOT, 'source200_orange')
     head = fakes.FakeHead()
@@ -229,7 +229,7 @@ def test_console_locate_uses_current_pose_without_return_motion(tmp_path):
 def test_current_pose_locate_never_moves_and_rejects_pose_changes(monkeypatch):
     from types import SimpleNamespace
     import registered_locate
-    registered_locate.install_core(ROOT)
+    registered_locate.install_core()
     from perception_plus_plus_core.head_scan import locate, survey
     calls = []
     def core(request, spec, head, camera, **kwargs):
@@ -258,7 +258,7 @@ def test_fixed_pose_fake_cli_extracts_coordinates_without_scanning(capsys):
 
 def test_current_pose_missing_measurement_never_falls_back_to_a_head_move(monkeypatch):
     import registered_locate
-    registered_locate.install_core(ROOT)
+    registered_locate.install_core()
     from perception_plus_plus_core.head_scan import adapters
     monkeypatch.setattr(adapters, 'busy_head_commanders', lambda: [])
     monkeypatch.setattr(adapters, 'SshCamera', lambda: object())

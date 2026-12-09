@@ -17,14 +17,10 @@ export ROS_LOCALHOST_ONLY="${S2R_VISION_LOCALHOST:-0}"
 # shellcheck disable=SC1091
 source "$(dirname "${BASH_SOURCE[0]}")/../../config/dds/lan_profile.sh"
 # 09.29: 경로를 이 파일 위치에서 만든다 — PC 마다 사용자 이름이 다르다(vision-3090 usr · arm4090/arm5080 user).
-#        저장소 배치는 ~/rl_ws/{sim2real,perception_plus_plus} 로 같다. 다르면 PPP 를 export 해서 덮는다.
+#        다르면 PPP 를 export 해서 덮는다.
 SIM2REAL="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-# ★12.09 사용자: FP++ 저장소는 rl_ws 밖 ~/vision/FoundationPose_plus_plus 로 옮긴다(arm4090 먼저). 있으면 그쪽을 쓰고,
-#  없는 PC 는 옛 자리(~/rl_ws/perception_plus_plus)를 쓴다. 옮긴 PC 는 옛 자리에 심볼릭 링크를 남긴다(옛 도구 호환).
-if [ -z "${PPP:-}" ]; then
-  if [ -d "$HOME/vision/FoundationPose_plus_plus" ]; then PPP="$HOME/vision/FoundationPose_plus_plus"
-  else PPP="$(dirname "$SIM2REAL")/perception_plus_plus"; fi
-fi
+# ★12.09 사용자: FP++ 저장소는 모든 호스트에서 ~/vision/FoundationPose_plus_plus 다(옛 ~/rl_ws/perception_plus_plus 없앰).
+PPP="${PPP:-$HOME/vision/FoundationPose_plus_plus}"
 export SIM2REAL
 RUNS="$SIM2REAL/logs/runs"
 LOGDIR="$RUNS/$(date +%y%m%d)/perception"      # 노드 로그 · PID — 띄운 날 폴더(scripts/run_paths.py 와 같은 틀)

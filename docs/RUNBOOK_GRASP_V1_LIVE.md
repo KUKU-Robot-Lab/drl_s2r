@@ -180,7 +180,7 @@ python3 ~/rl_ws/sim2real/scripts/head_position_hold_node.py
 # 터미널2: RealSense (카메라 점유 — 컨테이너보다 먼저)
 ros2 launch realsense2_camera rs_launch.py align_depth.enable:=true
 # 터미널3: FP++ 컨테이너 + relay 일괄 (컨테이너 fpp_cup + /tmp/run_relay.sh detached)
-~/rl_ws/perception_plus_plus/scripts/run_cup_pose_live.sh
+~/vision/FoundationPose_plus_plus/scripts/run_cup_pose_live.sh
 # 터미널3-1: ★상태 워처 상시 유지 — 🟢 8Hz 정상 / 🔴 STALL=YOLO 검출 손실(가림·시야밖)
 python3 ~/rl_ws/sim2real/scripts/vision/cup_pose_watch.py
 # 터미널3-2: (GUI) RGB 라이브 + 추적 오버레이 — 영상 위 초록 십자선=추적 중

@@ -47,8 +47,9 @@ from cup_holder_pose import (AXES, DEFAULT_CFG, SHARED_FAIL_PX, SHARED_WARN_SPRE
 from head_camera_pose import HOME_PAN_DEG, HOME_TILT_DEG, base_cam_pose  # noqa: E402
 from marker_template_fit import CELLS  # noqa: E402
 from table_cad_extrinsics import TABLE_TOP_Z, TABLE_X, TABLE_Y, T_from, project  # noqa: E402
+import run_paths  # noqa: E402
 
-PERCEPTION_PP = SIM2REAL.parent / "perception_plus_plus"
+PERCEPTION_PP = run_paths.PPP
 DEFAULT_PROFILE = "v9_1014_anchored_z"
 #: 미션 생성기 STATIONS["5090"]["holder_poses"] 와 같은 파일(.gitignore, 자리마다 다르다)
 DEFAULT_OUT = SIM2REAL / "config/cup_holder_poses_5090_v1.yaml"

@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 
-def install_core(repo):
-    core = Path(repo).resolve().parent / 'perception_plus_plus'
+def install_core():
+    from run_paths import PPP as core
     if not (core / 'perception_plus_plus_core/head_scan/locate.py').is_file():
         raise ValueError(f'locate core unavailable: {core}')
     if str(core) not in sys.path:
@@ -171,7 +171,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.calib_profile and not re.fullmatch(r'[A-Za-z0-9_-]+', args.calib_profile):
         parser.error('invalid calibration profile name')
-    install_core(args.repo)
+    install_core()
     from perception_plus_plus_core.head_scan import adapters, calib_profile, fakes, locate, survey
     spec = load_spec(args.repo, args.object_id)
     return_pose = (args.return_pan, args.return_tilt)

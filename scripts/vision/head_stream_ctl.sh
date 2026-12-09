@@ -1,7 +1,7 @@
 #!/bin/bash
 # head MJPEG 스트리머 제어. ★ssh 명령줄에 앱 이름이 들어가지 않게 하려고 파일로 뺐다
 # (pkill -f 가 자기 자신을 죽이는 문제).
-PY="$HOME/rl_ws/perception_plus_plus/.venv/bin/python"
+PY="${PPP:-$HOME/vision/FoundationPose_plus_plus}/.venv/bin/python"
 APP="/tmp/stream_head_view.py"
 PIDF=/tmp/head_stream.pid
 LOG=/tmp/head_stream.log

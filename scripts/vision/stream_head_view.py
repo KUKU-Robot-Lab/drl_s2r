@@ -9,7 +9,7 @@
 local5090 에서 SSH 터널로 가져와 브라우저로 본다:
 
     # vision-3090
-    ~/rl_ws/perception_plus_plus/.venv/bin/python stream_head_view.py
+    ~/vision/FoundationPose_plus_plus/.venv/bin/python stream_head_view.py
 
     # local5090
     ssh -N -L 8080:127.0.0.1:8080 vision-3090
