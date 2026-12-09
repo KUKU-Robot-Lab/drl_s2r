@@ -1344,3 +1344,19 @@ def test_remote_view_check_moves_the_live_only_after_checking_it(tmp_path, case)
         hv.require_fresh_live(live)                           # 이 PC 의 FP++ 쪽 시작 검사도 통과
     else:
         assert r.returncode != 0 and not live.exists() and not live_ref.exists(), r.stdout + r.stderr
+
+
+def test_f2g_backend_swaps_only_the_perception_steps():
+    """12.09 S2R_PERCEPTION_BACKEND=f2g: cups 가 FP++ 런처 · 수신기 대신 f2g_up.sh + object_pose_node --input-ns /f2g,
+    에피소드는 FP++ 컨테이너를 띄우지 않고, 끄기는 f2g_down.sh. 미션 · 런북 검사는 그대로 통과한다(기본 fpp 는 --check 가 잠근다)."""
+    import os
+    out = subprocess.run([sys.executable, str(REPO / "scripts/ops/make_rh56f1_missions.py"), "--emit-real"],
+                         capture_output=True, text=True, env={**os.environ, "S2R_PERCEPTION_BACKEND": "f2g"}, timeout=120)
+    assert out.returncode == 0, out.stderr[-2000:]
+    raw = yaml.safe_load(out.stdout)
+    load_runbook(raw["run"], load_mission(raw))
+    cups = [" ".join(c.get("argv") or []) for c in raw["run"]["cups"]]
+    assert "f2g_up.sh --extrinsics" in cups[1]
+    assert "object_pose_node.py --input-ns /f2g" in cups[2] and raw["run"]["cups"][2]["background"]
+    assert "perception_ctl.py" not in out.stdout and "perception_launcher_node.py" not in out.stdout
+    assert any("f2g_down.sh" in " ".join(c.get("argv") or []) for c in raw["run"]["shutdown"])

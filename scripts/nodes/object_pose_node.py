@@ -36,7 +36,7 @@ from cup_pose_relay import (  # noqa: E402
     cad_pose_to_base_body, extrinsics_at_head, head_state_is_usable,
 )
 from object_registry import (  # noqa: E402
-    extrinsics_for, input_topic, live_input_topic, live_output_topic, load_registry, output_topic,
+    INPUT_NS, extrinsics_for, input_topic, live_input_topic, live_output_topic, load_registry, output_topic,
 )
 from pose_symmetry import point_axis_up, quat_axis_direction, quat_conj, remove_twist  # noqa: E402
 from head_fk_chain import encoder_from_urdf  # noqa: E402
@@ -208,8 +208,17 @@ class PoseConverter:
 RELOAD_S = 5.0     # 레지스트리 다시 읽기 주기 — 새 물체(objects.d)
 
 
-def main() -> None:
+def _namespace(text: str) -> str:
+    if not text.startswith("/") or text.endswith("/") or " " in text:
+        raise argparse.ArgumentTypeError(f"{text!r} — '/f2g' 처럼 / 로 시작하고 / 로 끝나지 않는 네임스페이스")
+    return text
+
+
+def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--input-ns", type=_namespace, default=INPUT_NS,
+                    help=f"입력 <ns>/<물체>/pose · live_pose 의 ns(기본 {INPUT_NS} = FP++, ★12.09 /f2g = F2G-Pose color 모드 — "
+                         "같은 메시 규약이라 변환 · 후처리는 같다. F2G 는 live_pose 만 낸다)")
     ap.add_argument("--objects", nargs="*", default=None, help="기본: 레지스트리 전체")
     ap.add_argument("--head-joint-topic", default=None,
                     help="주면 T_base_cam 을 목 각도로 매번 계산(정적 camera 블록은 pan0/tilt-20 전용)")
@@ -224,11 +233,16 @@ def main() -> None:
     ap.add_argument("--head-fk", action="store_true",
                     help="head_pose 가 있는 camera 파일에서도 목 FK(place_head_pose.HeadCamPose, 처짐 켬)로 매 메시지 T_base_cam 을 구한다. "
                          f"head_pose ± tol 검사 대신 목 각이 {HEAD_FK_MAX_AGE_S} s 안이어야 발행. --head-joint-topic 필요")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     if args.head_fk and not args.head_joint_topic:
         ap.error("--head-fk 는 --head-joint-topic 과 같이 쓴다(목 각마다 카메라 자세를 구한다)")
     if args.calib_profile and not args.head_joint_topic:
         ap.error("--calib-profile 은 --head-joint-topic 과 같이 쓴다(각도별 보정이라 목 각도가 필요)")
+    return args
+
+
+def main() -> None:
+    args = parse_args()
     registry = load_registry()
     from head_view_feedback import require_fresh_live   # ★11.17 리뷰: 오래된 · 다른 base 의 live 로 뜨지 않는다
     require_fresh_live(args.camera_extrinsics or registry.camera_extrinsics)
@@ -258,7 +272,7 @@ def main() -> None:
             self.create_timer(10.0, self._report)
             if args.objects is None:
                 self.create_timer(RELOAD_S, self._reload)
-            self.get_logger().info(f"objects {conv.names} → {[output_topic(n) for n in conv.names]} · "
+            self.get_logger().info(f"objects {args.input_ns}/… {conv.names} → {[output_topic(n) for n in conv.names]} · "
                                    f"camera {args.camera_extrinsics or registry.camera_extrinsics} · z 보정 {conv.z_bias:+.4f} m"
                                    f" · 깊이 광선 보정 {conv.depth_bias}"
                                    + (f" · 목 FK 실시간(목 각 {HEAD_FK_MAX_AGE_S} s 안)" if conv.head_cam is not None else "")
@@ -286,8 +300,8 @@ def main() -> None:
             """정지 기록(/…/pose) 과 live 추적(/…/live_pose, 10.12 A안) 을 같은 변환으로 base 에 — stamp 는 그대로."""
             self._pubs[n] = self.create_publisher(PoseStamped, output_topic(n), 10)
             self._live_pubs[n] = self.create_publisher(PoseStamped, live_output_topic(n), 10)
-            self.create_subscription(PoseStamped, input_topic(n), lambda m, n=n: self._on_pose(n, m), 10)
-            self.create_subscription(PoseStamped, live_input_topic(n), lambda m, n=n: self._on_pose(n, m, live=True), 10)
+            self.create_subscription(PoseStamped, input_topic(n, args.input_ns), lambda m, n=n: self._on_pose(n, m), 10)
+            self.create_subscription(PoseStamped, live_input_topic(n, args.input_ns), lambda m, n=n: self._on_pose(n, m, live=True), 10)
 
         def _on_head(self, msg) -> None:
             names = list(msg.name)

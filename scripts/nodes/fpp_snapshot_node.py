@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import threading
 import time
@@ -80,18 +81,32 @@ def load_config(path: str | Path) -> dict:
     return raw
 
 
+def group_symmetry(cfg: dict, enabled: bool = True) -> dict:
+    """★12.09 FP++ 어댑터 대칭 인자(render_group_yaml 이 물체마다 싣는 symmetry_axis · symmetry_flip). 어댑터 · 엔진 하나를 묶음
+    전체가 같이 쓰므로 묶음 안에서 같아야 한다(다르면 ValueError). 대칭 물체가 없거나 enabled=False 면 {}(어댑터 기본 = 끔)."""
+    if not enabled:
+        return {}
+    found = {None if o.get("symmetry_axis") is None
+             else (tuple(float(v) for v in o["symmetry_axis"]), bool(o.get("symmetry_flip", False))) for o in cfg["objects"]}
+    if len(found) > 1:
+        raise ValueError(f"묶음 {cfg.get('group')!r} 물체들의 대칭이 다르다 {sorted(map(str, found))} — 어댑터 하나라 하나여야 한다")
+    sym = found.pop()
+    return {} if sym is None else {"symmetry_axis": list(sym[0]), "symmetry_flip": sym[1]}
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--config", required=True)
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
+    # 12.09 기본 켬(오프라인 188 장: 켬일 때 누적 twist 0.00°, 위치 · 실패 · 시간은 끔과 같다). 끄기 FPP_SYMMETRY=0(fpp_group_up.sh)
+    symmetry = group_symmetry(cfg, os.environ.get("FPP_SYMMETRY", "1") != "0")
 
     import rclpy
     from cv_bridge import CvBridge
     from geometry_msgs.msg import PoseStamped
     from message_filters import ApproximateTimeSynchronizer, Subscriber
     from rclpy.node import Node
-    import os
 
     from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
     from sensor_msgs.msg import CameraInfo, Image
@@ -159,7 +174,11 @@ def main(argv=None) -> None:
             self.sync.registerCallback(self._on_frame)
             self.create_timer(1.0 / float(cfg.get("republish_hz", 5.0)), self._republish)
             self.create_timer(1.0, self._publish_status)
-            self.adapter = FoundationPosePlusPlusAdapter()
+            try:
+                self.adapter = FoundationPosePlusPlusAdapter(**symmetry)
+            except TypeError as exc:   # host perception_plus_plus predates symmetry args (mounted read-only)
+                raise RuntimeError(f"FP++ adapter has no symmetry args ({exc}) — pull perception_plus_plus "
+                                   ">= be77016 on this host, or set FPP_SYMMETRY=0") from exc
             weights = cfg.get("yolo_weights", "models/yolo/yolov8m-seg.pt")
             # ★10.28 torch ≥ 2.6 이미지(5090 sm120): 옛 ultralytics 가중치의 모듈 클래스만 읽는 동안 허용한다(torch_checkpoint_globals)
             with TG.allow_checkpoint_globals(weights):
@@ -167,7 +186,7 @@ def main(argv=None) -> None:
             self.error = ""
             threading.Thread(target=self._worker, name="fpp-snapshot", daemon=True).start()
             listing = ", ".join(f"{n}({o['color']})" for n, o in objects.items())
-            self.get_logger().info(f"물체 {listing} · 한 번 찍기")
+            self.get_logger().info(f"물체 {listing} · 한 번 찍기 · 대칭 {symmetry or '끔'}")
 
         # ── 입력 ──
         def _on_frame(self, rgb_msg, depth_msg, info_msg) -> None:

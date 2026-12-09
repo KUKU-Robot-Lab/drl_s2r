@@ -72,8 +72,9 @@ class Registry:
         return self.objects[self.resolve(name)]
 
 
-def input_topic(name: str) -> str:
-    return f"{INPUT_NS}/{name}/pose"
+def input_topic(name: str, ns: str | None = None) -> str:
+    """ns = 입력 네임스페이스(기본 INPUT_NS). ★12.09 F2G 는 /f2g(object_pose_node --input-ns)."""
+    return f"{ns or INPUT_NS}/{name}/pose"
 
 
 def status_topic(name: str) -> str:
@@ -84,9 +85,10 @@ def output_topic(name: str) -> str:
     return f"{OUTPUT_NS}/{name}/pose"
 
 
-def live_input_topic(name: str) -> str:
-    """FP++ live 추적(카메라 프레임) — fpp_snapshot_node 가 찍은 뒤 프레임마다 낸다(stamp = 영상 시각)."""
-    return f"{INPUT_NS}/{name}/live_pose"
+def live_input_topic(name: str, ns: str | None = None) -> str:
+    """FP++ live 추적(카메라 프레임) — fpp_snapshot_node 가 찍은 뒤 프레임마다 낸다(stamp = 영상 시각).
+    ★12.09 F2G color 모드도 같은 규약(메시 원점 · 축, xyzw)으로 /f2g/<물체>/live_pose 를 낸다."""
+    return f"{ns or INPUT_NS}/{name}/live_pose"
 
 
 def live_output_topic(name: str) -> str:
@@ -191,6 +193,14 @@ def load_registry(path: str | Path = DEFAULT_REGISTRY) -> Registry:
     return Registry(objects=objects, aliases=aliases, camera_extrinsics=cam)
 
 
+def fpp_symmetry(spec: ObjectSpec) -> dict:
+    """★12.09 FP++ 추적기 대칭 옵션(perception_plus_plus FoundationPosePlusPlusAdapter · node.py 파라미터와 같은 이름).
+    대칭축이 없거나 grasp_axis 가 있으면(박스: yaw 를 남긴다 — 연속 대칭으로 다루면 yaw 가 사라진다) 빈 dict(끔)."""
+    if spec.symmetry_axis is None or spec.grasp_axis is not None:
+        return {}
+    return {"symmetry_axis": [float(v) for v in spec.symmetry_axis], "symmetry_flip": bool(spec.symmetry_flip)}
+
+
 def render_fpp_yaml(spec: ObjectSpec) -> str:
     """FP++ ROS 노드(cup_tracking)의 parameters_file 내용. 최상위 키는 노드 이름."""
     params = {
@@ -209,6 +219,7 @@ def render_fpp_yaml(spec: ObjectSpec) -> str:
         "tracking_config": "config/cup_tracking.yaml",
         "sync_slop_seconds": 0.04,
         "sync_queue_size": 10,
+        **fpp_symmetry(spec),
     }
     header = (f"# 생성됨 — sim2real/config/objects.yaml 의 '{spec.name}' 항목. 손으로 고치지 말 것.\n"
               f"# 실물: {spec.real}\n")
@@ -249,7 +260,8 @@ def render_group_yaml(registry: Registry, group: str, camera_yaml: str | Path | 
         f = registry.get(n).fpp
         objs.append({"name": n, "color": f["color"], "mesh_path": str(f["mesh_path"]),
                      "mesh_scale_to_meters": float(f["mesh_scale_to_meters"]), "yolo_confidence": float(f["yolo_confidence"]),
-                     "pose_topic": input_topic(n), "aabb": [list(v) for v in registry.get(n).aabb]})
+                     "pose_topic": input_topic(n), "aabb": [list(v) for v in registry.get(n).aabb],
+                     **fpp_symmetry(registry.get(n))})
     body = {"group": group, "objects": objs, "cup_class_id": int(registry.get(names[0]).fpp["cup_class_id"]),
             "yolo_weights": "models/yolo/yolov8m-seg.pt", "tracking_config": "config/cup_tracking.yaml",
             "register_frames": 3, "republish_hz": 5.0, "retry_s": 3.0,

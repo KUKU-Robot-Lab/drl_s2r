@@ -347,3 +347,18 @@ def test_grasp_axis_box_keeps_yaw_but_still_stands_up():
     _, q_up = PoseConverter(box, ["cyl60"], ARM4090_CAMERA).convert("cyl60", cam, np.array([0.0, 1.0, 0.0, 0.0]))
     z = np.array([0.0, 0.0, 1.0])   # 뒤집어 잡은 박스도 바로 선 박스와 같은 축(cyl60 뒤집힘 시험과 같은 기준)
     assert quat_axis_direction(q_up, z)[2] > 0 and np.dot(quat_axis_direction(q_up, z), quat_axis_direction(q1, z)) > 0.999
+
+
+def test_input_namespace_defaults_to_fpp_and_switches_to_f2g():
+    """12.09 F2G 연결: --input-ns 로 입력만 바꾼다(기본 FP++). 출력 /objects/… 는 그대로."""
+    from object_pose_node import parse_args
+    from object_registry import input_topic, live_input_topic, live_output_topic
+    assert parse_args([]).input_ns == "/perception_plus_plus"
+    ns = parse_args(["--input-ns", "/f2g"]).input_ns
+    assert live_input_topic("source240_blue", ns) == "/f2g/source240_blue/live_pose"
+    assert input_topic("source240_blue", ns) == "/f2g/source240_blue/pose"
+    assert live_input_topic("source240_blue") == "/perception_plus_plus/source240_blue/live_pose"
+    assert live_output_topic("source240_blue") == "/objects/source240_blue/live_pose"
+    for bad in ("f2g", "/f2g/"):
+        with pytest.raises(SystemExit):
+            parse_args(["--input-ns", bad])

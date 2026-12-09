@@ -522,6 +522,12 @@ if ROBOT_PC not in REAL_MISSIONS:
 MISSION_REL = REAL_MISSIONS[ROBOT_PC]
 STATION = STATIONS[ROBOT_PC]
 PERCEPTION_HOST = STATION["perception_host"]
+#: ★12.09 사용자 "미리 진행(f2g도 연결 미리 해두기)" — 물체 자세 인식기. fpp(기본) = FP++ 컨테이너 · 인지 런처 · UDP,
+#   f2g = 인지 PC 의 F2G-Pose color 모드(scripts/vision/f2g_up.sh) → /f2g/<물체>/live_pose 를 DDS 로 받아 object_pose_node --input-ns /f2g.
+PERCEPTION_BACKEND = os.environ.get("S2R_PERCEPTION_BACKEND", "fpp")
+if PERCEPTION_BACKEND not in ("fpp", "f2g"):
+    raise SystemExit(f"S2R_PERCEPTION_BACKEND={PERCEPTION_BACKEND!r} — fpp | f2g")
+F2G = PERCEPTION_BACKEND == "f2g"
 REMOTE_PERCEPTION = PERCEPTION_HOST != "local"
 #: ★11.11 학생(경로 S · M · 놓기 학생)은 카메라가 다른 PC 여도 돈다 — 깊이 · 마스크 노드는 카메라 PC 에서(ssh, 랜 DDS 로
 #   160x90 출력만 넘어온다), 학생 정책 노드는 이 PC(팔 · 손 · 컵 live 와 같은 곳)에서.
@@ -1053,7 +1059,11 @@ def _run(kind: str) -> dict:
             # 정책 · 에피소드 단계가 도중에 실패하면 bag 기록기가 남는다(setsid) — 기록 중이 아니면 그렇다고만 찍는다(10.08)
             *([_cmd("남은 bag 기록 마무리(rh56f1_record.sh stop)", ["bash", "{repo}/deploy/policy_control/tools/rh56f1_record.sh", "stop"])]
               if real else []),
-            *([_cmd("카메라 · FP++ 내리기 — 런처가 없으면 이 PC 에서 직접 내린다",
+            *([_cmd("카메라 · F2G 내리기(f2g_down.sh — PID 파일의 노드만)",
+                    _on_perception_pc("bash scripts/vision/f2g_down.sh && bash scripts/vision/camera_down.sh")
+                    if REMOTE_PERCEPTION else ["bash", "-lc", "cd {repo} && bash scripts/vision/f2g_down.sh && bash scripts/vision/camera_down.sh"]),
+               _cmd("물체 자세 노드 · 컵홀더 노드 정지", stop=["cup_holders#4"])] if real and F2G else
+              [_cmd("카메라 · FP++ 내리기 — 런처가 없으면 이 PC 에서 직접 내린다",
                     ["python3", "{repo}/scripts/ops/perception_ctl.py", "stop", "--camera", "--host", PERCEPTION_HOST, "--wait", "60"]),
                _cmd("인지 런처 · 자세 수신기 · 물체 자세 노드 · 컵홀더 노드 정지",
                     stop=["cups#1", "cups#2", "cups#3", "cup_holders#4"])] if real else []),
@@ -1128,7 +1138,17 @@ def _run(kind: str) -> dict:
              _on_perception_pc("bash scripts/vision/camera_up.sh") if REMOTE_PERCEPTION else ["bash", "{repo}/scripts/vision/camera_up.sh"]),
         _view_check_cmd(),
     ] if real else [_cmd("fake — IMU 없음", ["bash", "-lc", "true"])]
+    f2g_up = f"bash scripts/vision/camera_up.sh && bash scripts/vision/f2g_up.sh --extrinsics {FPP_EXTRINSICS}"
     run["cups"] = [
+        _gpu_check("머리 자세는 이 단계가 캘리브 자세로 맞춘다"),
+        _cmd(f"카메라 · F2G 인식기 켜기({PERCEPTION_HOST}) — color 모드 · mesh 규약, F2G config 의 등록 물체 → /f2g/<물체>/live_pose(DDS). "
+             "이미 떠 있으면 그대로", _on_perception_pc(f2g_up) if REMOTE_PERCEPTION else ["bash", "-lc", "cd {repo} && " + f2g_up]),
+        _cmd(f"물체 자세 → base — {ROBOT_PC} 카메라 외부 파라미터({FPP_EXTRINSICS}). /f2g/<물체>/live_pose → /objects/<물체>/live_pose",
+             ["python3", "{repo}/scripts/nodes/object_pose_node.py", "--input-ns", "/f2g",
+              "--camera-extrinsics", "{repo}/" + FPP_EXTRINSICS,
+              "--head-joint-topic", "/head/joint_states"], background=True),
+        _cmd("F2G 전 머리 자세 확인 · 맞춤 — 카메라 외부 파라미터를 잰 자세(head_pose)와 다르면 그 자세로 맞춘다(머리가 조금 움직인다)", HEAD_CHECK_ARGV, execute_args=["--execute"]),
+    ] if real and F2G else [
         _gpu_check("머리 자세는 이 단계가 캘리브 자세로 맞춘다"),
         _cmd((f"인지 런처(이 PC) — {PERCEPTION_HOST} 의 카메라 · FP++ 컨테이너를 ssh 로 켜고 끈다. 스스로는 아무것도 켜지 않는다"
               if REMOTE_PERCEPTION else
@@ -1155,6 +1175,13 @@ def _run(kind: str) -> dict:
             continue
         # ★10.13 개별 인지 · ★11.05 덧붙이기(--add) — 이 팔 물체 컨테이너만 없으면 띄우고 다른 컨테이너는 그대로 둔다.
         #   다시 찍기는 이 컵 하나만 — 이 컵을 못 찾으면 이 단계만 실패한다
+        if real and F2G:
+            run[f"cups_{s}"] = [
+                _cmd(f"★[{s}] {REAL_CUPS[s]} 가 테이블에 똑바로 서 있고 손이 가리지 않는가", ["bash", "-lc", "true"], manual=True),
+                _cmd(f"[{s}] {REAL_CUPS[s]} F2G 자세가 오는가 — /objects/{REAL_CUPS[s]}/live_pose 한 번(최대 30 s, F2G config 에 없는 물체면 안 온다)",
+                     ["bash", "-lc", f"timeout 30 ros2 topic echo --once {_live(f'/objects/{REAL_CUPS[s]}/pose')} geometry_msgs/msg/PoseStamped"]),
+            ]
+            continue
         run[f"cups_{s}"] = [
             _cmd(f"★[{s}] {REAL_CUPS[s]} 가 테이블에 똑바로 서 있고 손이 가리지 않는가", ["bash", "-lc", "true"], manual=True),
             _cmd(f"[{s}] FP++ 컨테이너 확인 — {REAL_CUPS[s]} 묶음이 없으면 띄운다(다른 컨테이너는 그대로). 최대 {_start_wait([REAL_CUPS[s]])} s",
@@ -1470,7 +1497,7 @@ def _run(kind: str) -> dict:
     perception_ids = [f"{stage}#{i}" for stage in ("cups", "cup_holders")
                       for i, c in enumerate(run.get(stage, [])) if c.get("background")]
     if real:
-        perception_stop = next(c for c in run["shutdown"] if "cups#1" in c.get("stop", []))
+        perception_stop = next(c for c in run["shutdown"] if "cup_holders#4" in c.get("stop", []))
         perception_stop["stop"] = list(dict.fromkeys([*perception_stop["stop"], *perception_ids]))
     elif perception_ids:
         pd_index = next(i for i, c in enumerate(run["shutdown"]) if "pd_load_right#0" in c.get("stop", []))
@@ -1739,7 +1766,7 @@ def _episode_run(name: str, real: bool, ep=None) -> list:
                       "--plan", *(["--require-holders"] if real else [])]))
     cmds.append(_cmd("시작 검사 — 같은 이름의 정책 노드 · 실행기가 남아 있지 않은가(다른 정책 단계가 띄운 것) (읽기만)",
                      ["bash", "-lc", f"! ros2 node list 2>/dev/null | grep -E '^/({left})$'"]))
-    objs = _ep_objects(ep) if real and perceives else []
+    objs = _ep_objects(ep) if real and perceives and not F2G else []      # F2G 는 cups 단계에서 한 프로세스로 띄운다
     if objs:
         # ★11.05 사용자: 화면에서 무엇을 골랐든 에피소드는 자기 물체로 돈다 — 읽기 전용 시작 검사 뒤, 수동 확인 앞에서
         #   없는 컨테이너만 띄우고(덧붙이기) 전부 떠야 다음으로

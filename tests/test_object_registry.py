@@ -243,3 +243,34 @@ def test_one_real_object_is_registered_once():
         key = (body, n.rsplit("_", 1)[-1])                      # 같은 메쉬 내용 + 같은 색 이름
         assert key not in seen, f"{n} 와 {seen.get(key)} 가 같은 실물"
         seen[key] = n
+
+
+def test_fpp_yaml_carries_symmetry_only_for_symmetric_objects():
+    """12.09 FP++ 추적기 대칭: 대칭축이 있는 물체만 노드 파라미터 symmetry_axis(실수) · symmetry_flip 이 끝에 붙는다.
+    없는 물체(홀더) · grasp_axis 박스(yaw 를 남긴다)는 키가 없다 — 그 밖의 줄은 대칭 없는 yaml 과 바이트까지 같다."""
+    from dataclasses import replace
+    reg = load_registry(DEFAULT_REGISTRY)
+    sh = reg.get("shaker_closed")
+    plain = render_fpp_yaml(replace(sh, symmetry_axis=None, symmetry_flip=False))
+    assert "symmetry" not in plain
+    assert render_fpp_yaml(sh) == plain + "    symmetry_axis:\n    - 0.0\n    - 0.0\n    - 1.0\n    symmetry_flip: false\n"
+    cyl = yaml.safe_load(render_fpp_yaml(reg.get("cyl60")))["cup_tracking"]["ros__parameters"]
+    assert cyl["symmetry_axis"] == [0.0, 0.0, 1.0] and all(type(v) is float for v in cyl["symmetry_axis"])
+    assert cyl["symmetry_flip"] is True
+    for name in ("cup_holder", "cardboard_box_orange"):
+        assert "symmetry" not in render_fpp_yaml(reg.get(name)), name
+
+
+def test_group_yaml_symmetry_reaches_the_snapshot_adapter():
+    """묶음 yaml 의 물체별 대칭 → fpp_snapshot_node.group_symmetry(어댑터 인자). 끄면 {}, 묶음 안에서 다르면 거부."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "nodes"))
+    from fpp_snapshot_node import group_symmetry
+    from object_registry import render_group_yaml
+    reg = load_registry(DEFAULT_REGISTRY)
+    cups = yaml.safe_load(render_group_yaml(reg, "cups"))
+    assert group_symmetry(cups) == {"symmetry_axis": [0.0, 0.0, 1.0], "symmetry_flip": True}
+    assert group_symmetry(cups, enabled=False) == {}
+    assert group_symmetry(yaml.safe_load(render_group_yaml(reg, "cardboard_box_orange"))) == {}
+    mixed = {"group": "x", "objects": [cups["objects"][0], {"name": "plain"}]}
+    with pytest.raises(ValueError, match="대칭이 다르다"):
+        group_symmetry(mixed)
