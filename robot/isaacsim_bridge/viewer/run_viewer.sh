@@ -9,8 +9,8 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RL_WS="$(cd "${HERE}/../../../.." && pwd)"
-ISAACLAB="${ISAACLAB_ROOT:-${RL_WS}/IsaacLab}"
+WS_HOME="$(cd "${HERE}/../../../.." && pwd)"
+ISAACLAB="${ISAACLAB_ROOT:-${WS_HOME}/learning_ws/IsaacLab}"
 PORT="${VIEWER_PORT:-47811}"
 ROS_SETUP="${ROS_SETUP:-/opt/ros/humble/setup.bash}"
 

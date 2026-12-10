@@ -1,5 +1,5 @@
 # newton_05_r ep3400 (right 손 컵 홀더 놓기, 10.22 배포 등록)
-- 학습: learn:place, server `~/rl_ws/hdgp/log/rl_games/open-rh/right/place/newton_05_r/`, Newton(Isaac Lab 3), hdgp origin/main(rh_place_r 마지막 16f25c219). ckpt md5 b656b78e0120c7e493d8185821ca3c57.
+- 학습: learn:place, server `~/learning_ws/drl_ws/log/rl_games/open-rh/right/place/newton_05_r/`, Newton(Isaac Lab 3), hdgp origin/main(rh_place_r 마지막 16f25c219). ckpt md5 b656b78e0120c7e493d8185821ca3c57.
 - 시작 = 들기 끝 상태(시작 뱅크 bank_r_newton01_keep = rcg_03 들기 끝, 컵 3종 source240 · source200 · shaker). 에피소드 5 s, 60 Hz.
 - sim(손마다 360 회): 기준 98.1 % · 완벽 90.6 %. **ev08(FP++ 없이 grasp_state 인계 자세 + 실측 오차, hdgp b846472af) 96.4 %** · 물리 오류 0.
 - 배포 계약: `python3 deploy/policy_control/tools/build_rh_aglt_contract.py --run deploy/policies/rh56f1/place/right_n05 --attach bundle`

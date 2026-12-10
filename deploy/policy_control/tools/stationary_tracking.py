@@ -23,7 +23,7 @@ from policy_control.fk_numpy import UrdfTree
 import run_paths  # noqa: E402 — _paths 가 scripts/ 를 경로에 넣은 뒤
 
 ROOT = Path(__file__).resolve().parents[3]
-URDF = _paths.RL_WS / "hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF = _paths.RL_WS / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 START_TOL_RAD = 0.01
 
 

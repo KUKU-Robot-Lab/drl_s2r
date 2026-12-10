@@ -13,7 +13,7 @@ ros2 launch openarm_bringup openarm.bimanual.launch.py \
 # 손을 쓸 때만 (이더넷 Modbus — IP 부터 확인)
 ip -br addr show eno1                        # 주소 없으면:
 sudo ip addr add 169.254.186.1/16 dev eno1
-source ~/rl_ws/robot_control/ros_ws/install/setup.bash
+source ~/robot_driver/ros_ws/install/setup.bash
 ros2 launch dg5f_driver dg5f_right_driver.launch.py delto_ip:=169.254.186.72
 
 # 1) 팔은 차렷에서 시작한다(전 관절 0). 확인:
@@ -52,17 +52,17 @@ python3 scripts/nodes/shadow_replay.py --sim logs/shadow/reset_both/reset_right_
 
 ```bash
 # 자세 만들기(재생 먼저 — 처진 상태에서 보상만 켜면 마찰로 안 올라온다)
-cd ~/rl_ws/sim2real && source /opt/ros/humble/setup.bash && . .venv/bin/activate
+cd ~/drl_s2r && source /opt/ros/humble/setup.bash && . .venv/bin/activate
 python3 scripts/nodes/shadow_replay.py --sim logs/shadow/reset_both/reset_right_safe.npz \
     --robot tesollo_sensor__right --rate-scale 0.5 --arm-only \
     --allow-idle-arm-mismatch --abort-tracking-err 0.65 --execute
 
 # effort 컨트롤러 로드
-~/rl_ws/robot_control/ros_ws/load_effort_controllers.sh right
+~/robot_driver/ros_ws/load_effort_controllers.sh right
 
 # ★페이로드 0.913 (= 0.835 + 1.763−1.685) 로 스윕
 robotctl pose gravity --group openarm_right_arm \
-    --urdf ~/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf \
+    --urdf ~/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf \
     --payload 0.9130,-0.00450,-0.01723,0.22147 \
     --sweep 0.9,1.0,1.1,1.2 --output logs/gravity_right_m1763.json --execute
 ```
@@ -81,7 +81,7 @@ robotctl pose gravity --group openarm_right_arm \
 
 수정 대상 파일 (**bringup 재시작 필요**, colcon build·source 불필요):
 ```
-~/rl_ws/robot_control/ros_ws/src/openarm_ros2/openarm_bringup/config/controllers/… 가 아니라
+~/robot_driver/ros_ws/src/openarm_ros2/openarm_bringup/config/controllers/… 가 아니라
 xacro 가 읽는 곳: sim2real/vendor/openarm/openarm_description/config/arm/v10/control_gains.yaml
   joint1: kp 70.0 kd 2.75      joint5: kp 10.0 kd 0.7
   joint2: kp 70.0 kd 2.5       joint6: kp 10.0 kd 0.6
@@ -284,7 +284,7 @@ robotctl r2s collect --group openarm_right_arm --amplitude-scale 0.65 \
 
 # ③ 정규화 → HDF5 → autotune
 robotctl r2s normalize ...
-python3 ~/rl_ws/hdgp/scripts/r2s_autotune/... (configs/tesollo_sensor_right_arm.yaml 의
+python3 ~/learning_ws/drl_ws/scripts/r2s_autotune/... (configs/tesollo_sensor_right_arm.yaml 의
     real_track.hdf5 경로를 새 파일로 바꾼 뒤 실행)
 ```
 

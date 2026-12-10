@@ -2,7 +2,7 @@
 # RH56F1 실기 기록 — 팔 · 손을 **따로** bag 에 쓴다(10.03 실측: sqlite3 한 프로세스에 3750 msg/s 를 몰면 /joint_states 750 → 706 Hz
 # 로 6 % 빠졌다. 둘로 나누면 /joint_states 750.1 Hz · 손 14 토픽 250.1 Hz 손실 0). mcap 저장기가 없어서 sqlite3 기준.
 #
-#   bash rh56f1_record.sh start <이름>     # ~/rl_ws/sim2real/logs/runs/<YYMMDD>/bags/<시각>_<이름>/{arm,hand}
+#   bash rh56f1_record.sh start <이름>     # ~/drl_s2r/logs/runs/<YYMMDD>/bags/<시각>_<이름>/{arm,hand}
 #   bash rh56f1_record.sh stop  <이름>     # 그 이름의 두 기록기에 SIGINT(정상 마무리) — PID 파일의 프로세스만
 #   bash rh56f1_record.sh stop             # 이름 없이 = 남은 기록 전부(shutdown)
 #   EXTRA="/policy_control/joint_target /status/pd_right" bash rh56f1_record.sh start x   # 팔 쪽 bag 에 더할 토픽
@@ -107,7 +107,7 @@ start)
     POL="$POL /policy_control/status/rh_aglt_node_$s /policy_control/status/rh_place_node_$s"; done
   for t in $POL; do case " ${EXTRA:-} " in *" $t "*) ;; *) PD="$PD $t";; esac; done
   source "$(dirname "$0")/../../../config/ros_domain.env"   # 실기 도메인 한 곳(10.30 motion_acq 와 분리)
-  ENV=${RH56F1_RECORD_ENV:-"source /opt/ros/humble/setup.bash; source \$HOME/rl_ws/robot_control/ros_ws/install/setup.bash; export ROS_DOMAIN_ID=\${ROS_DOMAIN_ID:-$S2R_REAL_DOMAIN}"}
+  ENV=${RH56F1_RECORD_ENV:-"source /opt/ros/humble/setup.bash; source \$HOME/robot_driver/ros_ws/install/setup.bash; export ROS_DOMAIN_ID=\${ROS_DOMAIN_ID:-$S2R_REAL_DOMAIN}"}
   setsid bash -c "echo \$\$ > '$D/arm.pid'; $ENV; exec ros2 bag record -o '$OUT/arm' /joint_states $EXTRA" </dev/null >"$D/arm.log" 2>&1 &
   setsid bash -c "echo \$\$ > '$D/hand.pid'; $ENV; exec ros2 bag record -o '$OUT/hand' $HAND" </dev/null >"$D/hand.log" 2>&1 &
   setsid bash -c "echo \$\$ > '$D/pd.pid'; $ENV; exec ros2 bag record -o '$OUT/pd' $PD" </dev/null >"$D/pd.log" 2>&1 &

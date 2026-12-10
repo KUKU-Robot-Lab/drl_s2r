@@ -5,7 +5,7 @@
 set -eo pipefail
 cd "$(dirname "$0")/../../.."
 source /opt/ros/humble/setup.bash
-[ -f "$HOME/rl_ws/robot_control/ros_ws/install/setup.bash" ] && source "$HOME/rl_ws/robot_control/ros_ws/install/setup.bash"
+[ -f "$HOME/robot_driver/ros_ws/install/setup.bash" ] && source "$HOME/robot_driver/ros_ws/install/setup.bash"
 source config/ros_domain.env
 export ROS_DOMAIN_ID="$S2R_REAL_DOMAIN" ROS_LOCALHOST_ONLY=0
 source config/dds/lan_profile.sh

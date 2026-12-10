@@ -12,7 +12,7 @@ from policy_control import rh_place as P
 
 REPO = Path(__file__).resolve().parents[2]
 POL = REPO / "deploy/policies/rh56f1/place"
-HDGP = REPO.parent / "hdgp"
+HDGP = REPO.parent / "learning_ws/drl_ws"
 
 
 @pytest.mark.parametrize("run", ["right_n07", "left_n06"])

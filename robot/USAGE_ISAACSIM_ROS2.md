@@ -18,10 +18,10 @@ source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=126          # 모든 노드가 같은 값이어야 서로 보인다
 
 # 워크스페이스 경로 (환경에 맞게 한 번만 정의)
-export RL_WS=/home/user/rl_ws
-export TELEOP_WS=$RL_WS/teleopration_openarm_tesollo   # OpenArm + Tesollo 드라이버
-export INSPIRE_WS=$RL_WS/sim2real/vendor/inspire_ws     # RH56F1 드라이버
-export BRIDGE_WS=$RL_WS/sim2real                        # isaacsim_bridge (colcon 빌드 위치)
+export LEARNING_WS=$HOME/learning_ws
+export TELEOP_WS=$LEARNING_WS/teleopration_openarm_tesollo   # OpenArm + Tesollo 드라이버
+export INSPIRE_WS=$HOME/drl_s2r/robot/vendor/inspire_ws      # RH56F1 드라이버
+export BRIDGE_WS=$HOME/drl_s2r                               # isaacsim_bridge (colcon 빌드 위치)
 ```
 
 - Isaac Sim 쪽은 Action Graph로 `/isaacsim/*` 토픽을 주고받는다
@@ -318,7 +318,7 @@ ros2 launch isaac_ros_examples isaac_ros_examples.launch.py \
     texture_path:=/path/to/cup_texture.png
 
 # [호스트 터미널 2] 릴레이 (Detection3DArray → /cup_pose, base 프레임)
-cd $RL_WS/sim2real/scripts
+cd $HOME/drl_s2r/scripts
 python3 cup_pose_relay.py --in-topic /poses --min-score 0.0
 ```
 

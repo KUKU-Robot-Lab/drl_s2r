@@ -28,7 +28,7 @@ fi
 # 미션의 `ros2 launch openarm_bringup|dg5f_driver|policy_control` 는 워크스페이스 오버레이에 산다. /opt/ros 만 올리면
 # "Package 'openarm_bringup' not found" 로 2 s 안에 죽는다(2026-09-22 실기 bringup). 자식은 이 셸의 환경을 받는다.
 # 순서: 벤더 드라이버(robot_control) 위에 sim2real — 같은 이름이면 뒤가 이긴다.
-ROBOT_CONTROL_INSTALL="${ROBOT_CONTROL_INSTALL:-$SIM2REAL/../robot_control/ros_ws/install}"
+ROBOT_CONTROL_INSTALL="${ROBOT_CONTROL_INSTALL:-$SIM2REAL/../robot_driver/ros_ws/install}"
 for overlay in "$ROBOT_CONTROL_INSTALL" "$SIM2REAL/install"; do
   if [ -f "$overlay/local_setup.bash" ]; then
     # shellcheck disable=SC1091

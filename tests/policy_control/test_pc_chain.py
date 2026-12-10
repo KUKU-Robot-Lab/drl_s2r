@@ -524,7 +524,7 @@ def test_run_lockstep_with_fake_fabric_records_every_stage(left, left_cfg, fixtu
     stream = LS.load_stream(fixtures_dir / "stream_left_v2b25.npz")
     states = LS.stream_states(stream, left)[:8]
     policy = LS.recorded_policy(left, stream.actions[:8])
-    lower, upper, _ = pd_law.limits_from_profile(RL_WS / "robot_control/src/robot_control/profiles/openarm_tesollo.yaml",
+    lower, upper, _ = pd_law.limits_from_profile(RL_WS / "robot_driver/src/robot_control/profiles/openarm_tesollo.yaml",
                                                  left.pd.sim_gains.joints)
     cfg = pd_law.load_pd_config(SIM2REAL / "deploy/policy_control/config/pd_left.yaml")
     pd = CH.PdStage(ramp_cfg=pd_law.law_cfg_from_config(cfg, left, "ramp", lower, upper),

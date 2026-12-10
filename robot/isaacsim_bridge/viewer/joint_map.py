@@ -19,9 +19,9 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Iterable, Mapping, Sequence
 
-#: sim2real/robot/isaacsim_bridge/viewer -> rl_ws
+#: drl_s2r/robot/isaacsim_bridge/viewer -> 홈
 _RL_WS = Path(__file__).resolve().parents[4]
-DEFAULT_PROFILE = _RL_WS / "robot_control" / "src" / "robot_control" / "profiles" / "openarm_tesollo.yaml"
+DEFAULT_PROFILE = _RL_WS / "robot_driver" / "src" / "robot_control" / "profiles" / "openarm_tesollo.yaml"
 
 #: 프로필 표에 없어도 canonical 로 인정하는 이름(머리 관절은 드라이버가 canonical 로 낸다).
 EXTRA_CANONICAL = frozenset({"head_j_pan", "head_j_tilt"})
@@ -80,7 +80,7 @@ def load_profile_table(path: str | Path = DEFAULT_PROFILE) -> Mapping[str, Joint
 
 
 def _asset_urdf(profile_path: Path, doc: Mapping) -> Path | None:
-    """프로필 asset.urdf — 프로필 위치 기준 상대 경로. 없으면 rl_ws/hdgp 아래에서 같은 상대 경로를 찾는다
+    """프로필 asset.urdf — 프로필 위치 기준 상대 경로. 없으면 learning_ws/drl_ws 아래에서 같은 상대 경로를 찾는다
     (robot_control profile._resolve_manifest 와 같은 규칙, HDGP_ROOT 우선)."""
     asset = doc.get("asset")
     value = asset.get("urdf") if isinstance(asset, Mapping) else None
@@ -94,7 +94,7 @@ def _asset_urdf(profile_path: Path, doc: Mapping) -> Path | None:
         return direct
     if "hdgp" in path.parts:
         rel = Path(*path.parts[path.parts.index("hdgp") + 1:])
-        for root in (os.environ.get("HDGP_ROOT"), str(_RL_WS / "hdgp")):
+        for root in (os.environ.get("HDGP_ROOT"), str(_RL_WS / "learning_ws/drl_ws")):
             if root and (Path(root) / rel).is_file():
                 return Path(root) / rel
     return None

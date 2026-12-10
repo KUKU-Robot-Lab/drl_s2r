@@ -102,11 +102,11 @@ pour 의 좌팔은 정책이 아니라 **고정 자세**다
 ## 재현
 
 ```bash
-cd ~/rl_ws/IsaacLab
-./isaaclab.sh -p ~/rl_ws/hdgp/scripts/warm_states/collect_grasp_s2r_warm_states.py \
+cd ~/learning_ws/IsaacLab
+./isaaclab.sh -p ~/learning_ws/drl_ws/scripts/warm_states/collect_grasp_s2r_warm_states.py \
     --task open-sens_r_grasp_s2r-play-lstm \
-    --checkpoint ~/rl_ws/sim2real/logs/policy/right_e1/nn/e1_best.pth \
-    --out ~/rl_ws/hdgp/data/grasp_warm_s2r_e1_n256.hdf5 \
+    --checkpoint ~/drl_s2r/logs/policy/right_e1/nn/e1_best.pth \
+    --out ~/learning_ws/drl_ws/data/grasp_warm_s2r_e1_n256.hdf5 \
     --target_count 256 --num_envs 32 --headless
 ```
 

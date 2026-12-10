@@ -80,7 +80,7 @@ def _left_replay(contract, fixtures_dir):
     obs_rec = d["obs"].astype(float)
     T = obs_rec.shape[0]
     cfg = sources.with_object_mode(sources.load_robot_cfg(ROBOTS / "left_gripper_real.yaml"), "live")
-    fk = fk_numpy.make_fk(contract, rl_ws=RL_WS)
+    fk = fk_numpy.make_fk(contract, home=RL_WS)
     core = obs_core.ObsCore(contract, cfg, fk)
     home = np.array(contract.pd.home_arm)
     grip_open = float(contract.action.hand.params["open"])
@@ -158,7 +158,7 @@ def test_left_golden_vs_left_policy_core_oracle(fixtures_dir):
     want = np.stack(want)
     # 같은 입력(그리퍼 두 값 동일)으로 ObsCore 를 다시 돌린다
     cfg = sources.with_object_mode(sources.load_robot_cfg(ROBOTS / "left_gripper_real.yaml"), "live")
-    core = obs_core.ObsCore(contract, cfg, fk_numpy.make_fk(contract, rl_ws=RL_WS))
+    core = obs_core.ObsCore(contract, cfg, fk_numpy.make_fk(contract, home=RL_WS))
     core.reset(states[0], goal=d["goal"][0].astype(float))
     mine = []
     for t, st in enumerate(states):
@@ -207,7 +207,7 @@ def test_right_golden_e1_vs_recorded_and_oracle(fixtures_dir):
 
     fk_stub = _RecordedFK(obs_rec)
     cfg = sources.with_object_mode(sources.load_robot_cfg(ROBOTS / "right_dg5f_real.yaml"), "live")
-    core = obs_core.ObsCore(contract, cfg, fk_numpy.make_fk(contract, rl_ws=RL_WS, palm_pose_fn=fk_stub.palm6, tips_fn=fk_stub.tips))
+    core = obs_core.ObsCore(contract, cfg, fk_numpy.make_fk(contract, home=RL_WS, palm_pose_fn=fk_stub.palm6, tips_fn=fk_stub.tips))
     t_box = {"t": 0}
     oracle = GraspS2RCore(policy=lambda obs: actions[t_box["t"]], fabric_palm_pose=fk_stub.palm6,
                           fabric_tips=fk_stub.tips, fabric_step=lambda palm6: np.zeros(7),
@@ -288,7 +288,7 @@ def _e1_replay_with_asset_fk(contract, fixtures_dir):
     obs_rec = d["obs"].astype(float)
     T = obs_rec.shape[0]
     assert list(d["meta_hand_names"]) == HAND_PROFILE
-    fk = fk_numpy.make_fk(contract, rl_ws=RL_WS, kind="urdf_chain")
+    fk = fk_numpy.make_fk(contract, home=RL_WS, kind="urdf_chain")
     cfg = sources.with_object_mode(sources.load_robot_cfg(ROBOTS / "dg5f_m_right_real.yaml"), "live")
     core = obs_core.ObsCore(contract, cfg, fk, side="right")
     home = np.array(contract.pd.home_arm)
@@ -340,7 +340,7 @@ def test_right_g1_hdf5_palm_pose_matches_dg5f_m_asset_urdf_fk(fixtures_dir):
     from grasp_s2r_obs_builder import quat_to_matrix, reorder
 
     contract = C.load_contract(DG5FM_CONTRACT)
-    fk = fk_numpy.make_fk(contract, rl_ws=RL_WS, kind="urdf_chain")
+    fk = fk_numpy.make_fk(contract, home=RL_WS, kind="urdf_chain")
     with h5py.File(fixtures_dir / "g1_y00.hdf5") as h:
         assert str(h.attrs["palm_body"]) == fk.palm_body == "r_hl_palm"
         hand_names = [str(x) for x in h.attrs["hand_joint_names"]]

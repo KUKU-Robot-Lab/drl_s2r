@@ -6,8 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cad_body_alignment import mesh_aabb, cad_to_body_yup_to_zup  # noqa: E402
 from pour_obs_geometry import quat_apply  # noqa: E402
 
-# 09.29: 옛 ~/rl_ws/perception 저장소는 없어졌다 — FP++ 가 쓰는 메시(config/objects.yaml cup_big_s100)를 본다.
-CUP_OBJ = str(Path(__file__).resolve().parents[2] / "perception_plus_plus/assets/meshes/cup.obj")
+# 09.29: 옛 ~/learning_ws/perception 저장소는 없어졌다 — FP++ 가 쓰는 메시(config/objects.yaml cup_big_s100)를 본다.
+CUP_OBJ = str(Path(__file__).resolve().parents[2] / "vision/FoundationPose_plus_plus/assets/meshes/cup.obj")
 
 
 @pytest.mark.skipif(not Path(CUP_OBJ).is_file(), reason=f"{CUP_OBJ} 없음(perception_plus_plus 미설치 호스트)")

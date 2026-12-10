@@ -21,7 +21,7 @@ from left_policy_core import (
 
 SIM2REAL = Path(__file__).resolve().parents[1]
 RUN_YAML = SIM2REAL / "logs/policy/left_v2E29/params/env.yaml"
-URDF = Path("/home/user/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf")
+URDF = Path("/home/user/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf")
 
 pytestmark = pytest.mark.skipif(
     not (RUN_YAML.exists() and URDF.exists()), reason="dump 또는 URDF 없음")

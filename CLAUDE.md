@@ -53,4 +53,4 @@
 - 실기(로봇) 실험 기록은 rosbag 으로만 남긴다(11.10 사용자). 필요한 토픽은 기존 bag 녹화(`deploy/policy_control/tools/rh56f1_record.sh`)에 더한다. JSON·NPZ·CSV 같은 별도 기록기는 공간과 기록 비용 때문에 쓰지 않는다. 특별한 경우에만 사용자 승인을 받고 쓴다. 분석 결과(표·그림·요약)는 이 규칙과 별개다.
 
 ## 사용자 소유 영역
-- 이 저장소, `rl_ws/robot_control/`, `rl_ws/urdf/`, USD 자산은 사용자가 요청한 작업 범위 안에서만 고친다. 범위 밖은 제안만 한다.
+- 이 저장소, `robot_driver/`, `r2s/robot_descriptions/`, USD 자산은 사용자가 요청한 작업 범위 안에서만 고친다. 범위 밖은 제안만 한다.

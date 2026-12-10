@@ -17,7 +17,7 @@ from policy_control import rh_place as P
 REPO = Path(__file__).resolve().parents[2]
 POL = REPO / "deploy" / "policies"
 RUNS = {"right": POL / "rh56f1/place/right_i09", "left": POL / "rh56f1/place/left_i01"}
-URDF = Path.home() / "rl_ws/hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF = Path.home() / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 
 
 def _need(run: Path) -> None:
@@ -34,7 +34,7 @@ def c(request) -> P.PlaceContract:
         return P.load_contract(path)
     from policy_control.pour_profiles import load_profile
     from policy_control import _paths
-    return P.build(run, next((run / "nn").glob("*.pth")), load_profile(_paths.RL_WS / "hdgp", "rh56f1_right"), URDF,
+    return P.build(run, next((run / "nn").glob("*.pth")), load_profile(_paths.RL_WS / "learning_ws/drl_ws", "rh56f1_right"), URDF,
                    asset="openarm_rh56f1_bi_rl")
 
 
@@ -55,7 +55,7 @@ def test_an_aglt_run_is_refused():
     from policy_control.pour_profiles import load_profile
     from policy_control import _paths
     with pytest.raises(A.RhAgltError, match="rh_place"):
-        P.build(run, next((run / "nn").glob("*.pth")), load_profile(_paths.RL_WS / "hdgp", "rh56f1_right"), URDF,
+        P.build(run, next((run / "nn").glob("*.pth")), load_profile(_paths.RL_WS / "learning_ws/drl_ws", "rh56f1_right"), URDF,
                 asset="openarm_rh56f1_bi_rl")
 
 

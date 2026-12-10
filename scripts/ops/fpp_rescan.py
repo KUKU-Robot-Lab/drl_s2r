@@ -199,7 +199,7 @@ def _split_run(args) -> int:
 
 STATUS_MARK = "FPP_STATUS "
 #: 인지 PC 의 저장소(홈 기준 — PC 마다 사용자 이름이 다르다, perception_launcher 와 같은 규약)
-REMOTE_SIM2REAL = "rl_ws/sim2real"
+REMOTE_SIM2REAL = "drl_s2r"
 
 
 #: perception_launcher_node.py 의 --host 기본값(인지 PC) — 테스트가 그 파일과 맞는지 본다

@@ -44,12 +44,12 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-sys.path.insert(0, "/home/user/rl_ws/robot_control/src")
+sys.path.insert(0, "/home/user/robot_driver/src")
 
-PROFILE = Path("/home/user/rl_ws/robot_control/src/robot_control/profiles/openarm_tesollo.yaml")
-URDF = Path("/home/user/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf")
-FIST = Path("/home/user/rl_ws/sim2real/config/right_hand_fist.yaml")
-PRESET_NPZ = Path("/home/user/rl_ws/sim2real/logs/shadow/reset_both/reset_right_v2.npz")
+PROFILE = Path("/home/user/robot_driver/src/robot_control/profiles/openarm_tesollo.yaml")
+URDF = Path("/home/user/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf")
+FIST = Path("/home/user/drl_s2r/config/right_hand_fist.yaml")
+PRESET_NPZ = Path("/home/user/drl_s2r/logs/shadow/reset_both/reset_right_v2.npz")
 
 ARM = [f"r_aj_{i}" for i in range(1, 8)]
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")

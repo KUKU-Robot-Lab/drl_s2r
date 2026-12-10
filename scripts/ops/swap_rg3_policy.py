@@ -5,7 +5,7 @@
 (2) tests/policy_control/test_pc_episode_grasp_rg3.py 가 정책 id 를 고정해 둔다 — 같이 바꾼다.
 
     python3 scripts/ops/swap_rg3_policy.py --side right --host server \\
-        --run ~/rl_ws/hdgp_grasp_w/log/rl_games/open-rh/right/aglt/aglt_r_rg3w --checkpoint last_..._ep_N_rew_R.pth \\
+        --run ~/learning_ws/drl_ws/log/rl_games/open-rh/right/aglt/aglt_r_rg3w --checkpoint last_..._ep_N_rew_R.pth \\
         --tag right_rg3w --expect position            # 계획만 출력
     ... --execute                                     # 받기 · 카드 · 계약 · 에피소드 · 미션 · INDEX · 로드 점검 · 시험
 

@@ -27,7 +27,7 @@ import pytest
 
 pytestmark = pytest.mark.unit
 
-TCP = Path("/home/user/rl_ws/robot_control/ros_ws/src/delto_m_ros2/delto_tcp_comm")
+TCP = Path("/home/user/robot_driver/ros_ws/src/delto_m_ros2/delto_tcp_comm")
 HDR = TCP / "include/delto_tcp_comm/delto_developer_TCP.hpp"
 SRC = TCP / "src/delto_developer_TCP.cpp"
 needs = pytest.mark.skipif(not HDR.exists(), reason="벤더 손 드라이버 없음")

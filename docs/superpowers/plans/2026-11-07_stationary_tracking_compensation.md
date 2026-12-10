@@ -25,7 +25,7 @@
 | `deploy/policy_control/policy_control/pd_law.py` | 엄격한 PD 설정 로드, 선택적 보상/실험 키 |
 | `deploy/policy_control/policy_control/pd_arm.py` | 실제 Kp/Kd 사용, 기존 tick 안 보상, 상태 전환·동일 tick 진단 |
 | `deploy/policy_control/policy_control/pd_node.py` | live robot_description·접촉 입력, 별도 진단 토픽 |
-| `../robot_control/ros_ws/src/openarm_ros2/openarm_bringup/launch/openarm.bimanual.launch.py` | 실제 미션이 호출하는 bringup의 선택적 오른팔 override |
+| `../robot_driver/ros_ws/src/openarm_ros2/openarm_bringup/launch/openarm.bimanual.launch.py` | 실제 미션이 호출하는 bringup의 선택적 오른팔 override |
 | `tests/*stationary*`, `tests/policy_control/*stationary*`, 관련 gains 테스트 | 순수 계산·경계·상태 전환·회귀 검증 |
 
 Ruling: 실제 RH56F1 미션의 bringup은 `robot_control`의 설치 소스이며 `sim2real/robot/vendor/openarm/openarm_bringup` 사본이 아니다. 실제 호출 경로에 override를 연결한다. 잘못된 경로에만 수정하면 YAML이 적용되지 않는 위험이 있다.

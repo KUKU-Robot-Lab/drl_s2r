@@ -20,7 +20,7 @@ from .contract import (SCHEMA, ActionCfg, ActionGroup, DeployContract, FabricCfg
 
 SIM2REAL = _paths.SIM2REAL
 #: the asset both deployed checkpoints were trained on (sim joint limits = soft limits, factor 1.0)
-ASSET_URDF = _paths.RL_WS / "urdf/generated/rl/openarm_tesollo_sensor_rl.urdf"
+ASSET_URDF = _paths.RL_WS / "r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf"
 LEFT_ARM = [f"l_aj_{i}" for i in range(1, 8)]
 RIGHT_ARM = [f"r_aj_{i}" for i in range(1, 8)]
 
@@ -264,7 +264,7 @@ def build_pour(run_dir: Path, sim_meta: Path | None, checkpoint: Path | None = N
     name = asset or _pour_asset(run / "params/env.yaml")
     if name not in ASSETS:
         raise PourContractError(f"unknown asset {name!r}; known: {sorted(ASSETS)}")
-    return build_pour_contract(run, Path(sim_meta), RL_WS / "hdgp", ASSETS[name].urdf, name,
+    return build_pour_contract(run, Path(sim_meta), RL_WS / "learning_ws/drl_ws", ASSETS[name].urdf, name,
                                checkpoint=_pick_checkpoint(run, checkpoint), fill_default=fill_default)
 
 
@@ -398,7 +398,7 @@ def _build_left(env_text: str, agent_yaml: Path, grasp_band: str | None) -> dict
     segs = tuple(ObsSegment(name=n, dim=d, builder=seg_params[n][0], params=seg_params[n][1])
                  for n, d in segments)
     obs = ObsCfg(joint_orders={"arm": LEFT_ARM, "ee": list(P.GRIPPER_JOINT_NAMES)},
-                 fk={"kind": "left_gripper", "urdf": "urdf/generated/rl/openarm_tesollo_sensor_rl.urdf"},
+                 fk={"kind": "left_gripper", "urdf": "r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf"},
                  segments=segs)
     action = ActionCfg(
         groups=(ActionGroup("palm", [0, 6]), ActionGroup("gripper", [6, 7])),

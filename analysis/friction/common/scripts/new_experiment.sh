@@ -24,7 +24,7 @@ cp "$C" "$CT" "$E/setup/"
 git diff > "$E/setup/git_diff.patch"
 .venv/bin/python deploy/policy_control/tools/stationary_tracking.py prepare \
   --poses $I/right_pose_set_v1/poses.json --scene $scene --pd-config "$C" --contract "$CT" \
-  --profile ../robot_control/src/robot_control/profiles/openarm_rh56f1.yaml \
+  --profile ../robot_driver/src/robot_control/profiles/openarm_rh56f1.yaml \
   --env-yaml deploy/policy_control/config/home_path/rh56f1_world_env.yaml \
   --side $side $extra --stage $stage --moved-joints ${MOVED_JOINTS:-4} --offset-deg $off --repeats $rep \
   --only-pose $pose --motion "${MOTION:-stationary}" --out "$E/setup/plan" > "$E/setup/prepare.log" 2>&1

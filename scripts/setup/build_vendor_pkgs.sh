@@ -11,7 +11,7 @@ fi
 # The Tesollo drivers are owned by robot_control, which holds the canonical
 # Humble snapshot. Its install is an overlay here rather than a copy: building
 # both would put two identical package sets on the same search path.
-ROBOT_CONTROL_INSTALL="${ROBOT_CONTROL_INSTALL:-${REPO_DIR}/../robot_control/ros_ws/install}"
+ROBOT_CONTROL_INSTALL="${ROBOT_CONTROL_INSTALL:-${REPO_DIR}/../robot_driver/ros_ws/install}"
 
 set +u
 source /opt/ros/humble/setup.bash

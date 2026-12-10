@@ -27,7 +27,7 @@ hdgp:                        # plan_mix 가 쓰는 hdgp = ready_carry(FK · 컵 
 ref:
   mix_swirl_19deg_0.4hz_x2.npz: ce4c76c2e5aeb8083a00c02ae0cd7e1b   # ★11.18 사용자: 19° 로 진행(22° 보다 비드 이동 적음)
 made_by:                     # 2단계에서 채운다
-  command: CUDA_VISIBLE_DEVICES= PYTHONPATH=source/openarm ~/rl_ws/IsaacLab3/.venv/bin/python scripts/tools/shaker_mix/motion.py --motion swirl --amp 19 --freq 0.4 --cycles 2 --out logs/shaker_mix/1118_ref_swirl19
+  command: CUDA_VISIBLE_DEVICES= PYTHONPATH=source/openarm ~/learning_ws/IsaacLab3/.venv/bin/python scripts/tools/shaker_mix/motion.py --motion swirl --amp 19 --freq 0.4 --cycles 2 --out logs/shaker_mix/1118_ref_swirl19
   host: arm5080
   hdgp_commit: ac9aa93d
   motion: {kind: swirl, amp_deg: 19.0, freq_hz: 0.4, cycles: 2, ramp_s: 0.5, smooth_sigma_frames: 3.0}

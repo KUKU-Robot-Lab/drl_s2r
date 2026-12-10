@@ -23,7 +23,7 @@ from policy_control.pour_fj_node import AgltChain, PourFjNode
 REPO = Path(__file__).resolve().parents[2]
 POL = REPO / "deploy" / "policies" / "rh56f1" / "aglt"
 CON = {k: POL / k / "rh_aglt_contract.json" for k in ("right_approach_ap05", "right_rcg04", "left_rcg04", "right_rcg03")}
-URDF = Path.home() / "rl_ws/hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF = Path.home() / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 Q_MID = np.array([-0.6, 0.2026, 0.6538, 1.7608, 0.3791, 0.2, 0.6646])   # test_pc_approach_handoff 와 같은 자세
 OBJ = "source240_real"
 

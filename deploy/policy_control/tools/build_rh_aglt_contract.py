@@ -24,7 +24,7 @@ from policy_control import rh56f1_map  # noqa: E402
 from policy_control.pour_profiles import load_profile  # noqa: E402
 
 ASSET = "openarm_rh56f1_bi_rl"
-URDF = _paths.RL_WS / "hdgp" / "assets" / "robot" / ASSET / f"{ASSET}.urdf"
+URDF = _paths.RL_WS / "learning_ws/drl_ws" / "assets" / "robot" / ASSET / f"{ASSET}.urdf"
 
 
 def _checkpoint(run: Path, explicit: str | None) -> Path:
@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--run", required=True, help="params/{env,agent}.yaml 이 있는 런 폴더")
     ap.add_argument("--checkpoint", help="nn/ 에 하나가 아니면 명시")
-    ap.add_argument("--hdgp", default=str(_paths.RL_WS / "hdgp"))
+    ap.add_argument("--hdgp", default=str(_paths.RL_WS / "learning_ws/drl_ws"))
     ap.add_argument("--out", help="기본 <run>/rh_aglt_contract.json")
     ap.add_argument("--attach", choices=P.ATTACH_SOURCES, default="fpp",
                     help="rh_place 붙인 자세: fpp(리셋 순간 FP++ 한 장) | bundle(잡기의 grasp_state 넘김 묶음, 10.22 newton_05)")

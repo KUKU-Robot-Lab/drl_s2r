@@ -19,7 +19,7 @@
 실행:
     source /opt/ros/humble/setup.bash && . .venv/bin/activate
     python3 scripts/probes/probe_fabric_deploy_parity.py --sim logs/shadow/sim_fab_test16_gcON.npz \\
-        --fabrics-src ~/rl_ws/hdgp/source/FABRICS/src
+        --fabrics-src ~/learning_ws/drl_ws/source/FABRICS/src
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ def main() -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--sim", type=Path, required=True, help="probe_fab_shadow_record 의 npz")
     parser.add_argument("--fabrics-src", type=Path,
-                        default=Path.home() / "rl_ws/hdgp/source/FABRICS/src")
+                        default=Path.home() / "learning_ws/drl_ws/source/FABRICS/src")
     parser.add_argument("--steps", type=int, default=0, help=">0 이면 앞에서 그만큼만")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--tolerance-mm", type=float, default=1.0,

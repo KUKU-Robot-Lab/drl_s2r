@@ -12,7 +12,7 @@ from pour_trace_util import contract, trace
 
 SIM2REAL = Path(__file__).resolve().parents[2]
 FIX = SIM2REAL / "tests/fixtures/policy_control/pour_i11"
-CKPT = SIM2REAL.parent / "hdgp/log/server_mirror/pour-fab/t2r_i11/nn/open-short_b_pour_fab.pth"
+CKPT = SIM2REAL.parent / "learning_ws/drl_ws/log/server_mirror/pour-fab/t2r_i11/nn/open-short_b_pour_fab.pth"
 RESET_ROW = 897  # obs_next[897] is pre-reset, actions[898] is post-reset
 
 

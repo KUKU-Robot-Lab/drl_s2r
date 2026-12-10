@@ -8,7 +8,7 @@
 
 
 
-**작성 2026-08-18 · 대상 저장소 `/home/user/rl_ws/sim2real` · 참조 sim `/home/user/rl_ws/hdgp`**
+**작성 2026-08-18 · 대상 저장소 `/home/user/drl_s2r` · 참조 sim `/home/user/learning_ws/drl_ws`**
 
 ---
 
@@ -147,7 +147,7 @@ ACTOR_OBS_DIM     = 154    # grasp_right_constants.py:121
 ### 검증
 
 ```bash
-cd /home/user/rl_ws/sim2real && python3 -m pytest scripts/test_grasp_obs_builder.py -q
+cd /home/user/drl_s2r && python3 -m pytest scripts/test_grasp_obs_builder.py -q
 ```
 
 - 차원 154 assert
@@ -176,7 +176,7 @@ bias 제거는 유지하고 **norm 을 취하지 말고 3축 벡터를 그대로
 - `Float64MultiArray` 로 15D 발행. **레이아웃은 tip-major** `[tip0_xyz, tip1_xyz, ...]` —
   sim 의 `.view(N, -1)` 이 `(N,5,3)` 을 이 순서로 편다.
 - 토픽명 유지 여부는 판단에 맡기되, **차원이 5→15 로 바뀌므로 구독자 전부를 함께 고쳐야 한다.**
-  기존 5D 를 쓰는 곳: `grep -rn "contact_forces" /home/user/rl_ws/sim2real` 로 전수 확인.
+  기존 5D 를 쓰는 곳: `grep -rn "contact_forces" /home/user/drl_s2r` 로 전수 확인.
 
 ### 주의
 
@@ -374,15 +374,15 @@ docstring·런북 경로를 그쪽으로 통일하라. **지금은 학습 중이
 **extrinsics 는 실제 캘리브되어 있다**(2026-08-02 ChArUco, 재투영 0.274px).
 아래 3곳이 아직 PLACEHOLDER 라고 적어 오해를 부른다:
 
-- `/home/user/rl_ws/perception/SETUP_GUIDE.md:233`
-- `/home/user/rl_ws/perception/CHANGELOG.md:34`, `:138`
-- `/home/user/rl_ws/perception/docs/EXTRINSICS_CALIBRATION.md:8`
+- `/home/user/learning_ws/perception/SETUP_GUIDE.md:233`
+- `/home/user/learning_ws/perception/CHANGELOG.md:34`, `:138`
+- `/home/user/learning_ws/perception/docs/EXTRINSICS_CALIBRATION.md:8`
 
 정정하면서 **"목 자세 pan=−90 / tilt=280 에서만 유효"** 라는 조건을 반드시 함께 적어라.
 
-런북 B1(a) 의 `~/rl_ws/perception_plus_plus/scripts/run_cup_pose_live.sh` 는
+런북 B1(a) 의 `~/vision/FoundationPose_plus_plus/scripts/run_cup_pose_live.sh` 는
 **이 워크스페이스에 존재하지 않는다.** 실재 스크립트는
-`/home/user/rl_ws/perception/launch/run_cup_pose_{standalone,tracking}.sh`.
+`/home/user/learning_ws/perception/launch/run_cup_pose_{standalone,tracking}.sh`.
 (vision-3090 원격에만 있을 수 있으니, 원격 경로면 그렇게 명시하라.)
 
 또한 `SIM2REAL_INFERENCE.md` / `sim2real_inference.py` / `sim2real_dryrun.py` 는
@@ -406,7 +406,7 @@ Step 2 를 먼저 하는 이유: obs 빌더가 3축 힘을 입력으로 받으�
 ### 전체 검증
 
 ```bash
-cd /home/user/rl_ws/sim2real && python3 -m pytest scripts/ -q
+cd /home/user/drl_s2r && python3 -m pytest scripts/ -q
 IsaacLab/isaaclab.sh -p scripts/analysis/grasp_loop_sim.py      # 오프라인 폐루프
 ```
 
@@ -418,7 +418,7 @@ IsaacLab/isaaclab.sh -p scripts/analysis/grasp_loop_sim.py      # 오프라인 �
   `last_actions, # 13`, `# 146D` 는 전부 stale 이다. 정답은 `grasp_right_constants.py`.
 - **`openarm_fk.py` 는 구 URDF(openarm_tesollo) 전용**이라 현 로봇(bi_s_rl)에서
   palm y 가 14cm 틀리게 나온다. FK 가 필요하면
-  `/home/user/rl_ws/urdf/generated/rl/openarm_tesollo_bi_s_rl.urdf` 를 직접 쓸 것.
+  `/home/user/r2s/robot_descriptions/generated/rl/openarm_tesollo_bi_s_rl.urdf` 를 직접 쓸 것.
 - **`pkill -f <패턴>` 이 자기 자신을 잡는다.** 명령 문자열에 패턴이 들어 있으면
   셸까지 죽는다(ssh exit 255). `pkill -f "[r]l_games/..."` 처럼 브래킷을 쓰거나
   `kill -9 -$pid` 로 프로세스 그룹만 죽여라.

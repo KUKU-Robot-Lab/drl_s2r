@@ -48,11 +48,11 @@ def _ms(t0: float) -> float:
 
 
 def resolve_path(text: str) -> Path:
-    """절대경로 그대로; 상대경로는 cwd → sim2real → rl_ws 순으로 존재하는 첫 것(launch 는 절대경로를 준다)."""
+    """절대경로 그대로; 상대경로는 cwd → drl_s2r → 홈(_paths.ws_path) 순으로 존재하는 첫 것(launch 는 절대경로를 준다)."""
     p = Path(text).expanduser()
     if p.is_absolute():
         return p
-    candidates = [Path.cwd() / p, _paths.SIM2REAL / p, _paths.RL_WS / p]
+    candidates = [Path.cwd() / p, _paths.SIM2REAL / p, _paths.ws_path(p)]
     for c in candidates:
         if c.exists():
             return c

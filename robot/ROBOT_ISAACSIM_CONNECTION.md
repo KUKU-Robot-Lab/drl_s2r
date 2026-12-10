@@ -72,7 +72,7 @@ openarm_->get_arm().mit_control_all(arm_params);   // τ = kp·(q*−q) + kd·(q
 ### 브링업
 
 ```bash
-cd /home/user/rl_ws/teleopration_openarm_tesollo
+cd /home/user/learning_ws/teleopration_openarm_tesollo
 source /opt/ros/humble/setup.bash && source install/setup.bash
 
 # 기본값: right_can_interface=can0, left_can_interface=can1
@@ -165,7 +165,7 @@ RH56F1 메시지 타입은 `rh56f1_interfaces`에 있다.
 ### 브링업
 
 ```bash
-cd /home/user/rl_ws/sim2real/vendor/inspire_ws
+cd /home/user/drl_s2r/vendor/inspire_ws
 # (빌드: colcon build) 후
 source install/setup.bash
 ros2 launch inspire_control_ros2 inspire_control_single_device.launch.py device_name:=hand_right

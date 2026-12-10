@@ -12,10 +12,10 @@
 
 ## Global Constraints
 
-- 모든 파일은 `rl_ws/sim2real/` 아래. 스크립트는 `scripts/`(기존 flat 관례), 설정은 `config/`, vision-3090 전용 셸은 `scripts/vision/`.
+- 모든 파일은 `drl_s2r/` 아래. 스크립트는 `scripts/`(기존 flat 관례), 설정은 `config/`, vision-3090 전용 셸은 `scripts/vision/`.
 - 순수 로직은 ROS 없이 import 가능해야 한다(테스트가 `python3 -m pytest scripts/test_*.py` 로 돈다). ROS import 는 `main()`/노드 클래스 안에서만.
 - 커스텀 msg 를 만들지 않는다. 명령/상태는 `std_msgs/String` JSON.
-- ROS_DOMAIN_ID=126. vision-3090 호스트 이름은 ssh config 의 `vision-3090`(계정 `usr`, 경로 `/home/usr/rl_ws/...`).
+- ROS_DOMAIN_ID=126. vision-3090 호스트 이름은 ssh config 의 `vision-3090`(계정 `usr`, 경로 `/home/usr/learning_ws/...`).
 - 토픽 규약: 입력 `/perception_plus_plus/<name>/pose`, 상태 `/perception_plus_plus/<name>/tracking_status`, 출력 `/objects/<name>/pose`, 명령 `/perception/cmd`, 상태 `/perception/status`.
 - 컨테이너 이름 `fpp_<name>`, 이미지 `perception-plus-plus:humble-cup`, yaml 주입 경로 `/opt/params/<name>.yaml`.
 - 실패는 status 의 `error` 문자열 + 로거 error 로 드러낸다. 조용한 재시도 금지.
@@ -191,7 +191,7 @@ def test_invalid_registry_fails_fast(tmp_path):
 
 - [ ] **Step 3: 실패 확인**
 
-Run: `cd /home/user/rl_ws/sim2real && python3 -m pytest scripts/test_object_registry.py -q`
+Run: `cd /home/user/drl_s2r && python3 -m pytest scripts/test_object_registry.py -q`
 Expected: FAIL — `ModuleNotFoundError: No module named 'object_registry'`
 
 - [ ] **Step 4: 구현**
@@ -365,13 +365,13 @@ def extrinsics_for(spec: ObjectSpec, camera_yaml: str | Path) -> Extrinsics:
 
 - [ ] **Step 5: 통과 확인**
 
-Run: `cd /home/user/rl_ws/sim2real && python3 -m pytest scripts/test_object_registry.py -q`
+Run: `cd /home/user/drl_s2r && python3 -m pytest scripts/test_object_registry.py -q`
 Expected: 6 passed
 
 - [ ] **Step 6: 커밋**
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 git add config/objects.yaml scripts/object_registry.py scripts/test_object_registry.py
 git commit -m "feat(perception): 물체 레지스트리 objects.yaml + FP++ yaml 렌더"
 ```
@@ -487,7 +487,7 @@ def test_build_status_shape():
 
 - [ ] **Step 2: 실패 확인**
 
-Run: `cd /home/user/rl_ws/sim2real && python3 -m pytest scripts/test_perception_launcher_core.py -q`
+Run: `cd /home/user/drl_s2r && python3 -m pytest scripts/test_perception_launcher_core.py -q`
 Expected: FAIL — `ModuleNotFoundError: No module named 'perception_launcher_core'`
 
 - [ ] **Step 3: 구현**
@@ -615,13 +615,13 @@ def build_status(state: RemoteState | None, camera_hz: float, pose_ages: dict[st
 
 - [ ] **Step 4: 통과 확인**
 
-Run: `cd /home/user/rl_ws/sim2real && python3 -m pytest scripts/test_perception_launcher_core.py scripts/test_object_registry.py -q`
+Run: `cd /home/user/drl_s2r && python3 -m pytest scripts/test_perception_launcher_core.py scripts/test_object_registry.py -q`
 Expected: 15 passed
 
 - [ ] **Step 5: 커밋**
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 git add scripts/perception_launcher_core.py scripts/test_perception_launcher_core.py
 git commit -m "feat(perception): 런처 순수 로직 — 명령 파싱·액션 계획·상태 집계"
 ```
@@ -635,7 +635,7 @@ git commit -m "feat(perception): 런처 순수 로직 — 명령 파싱·액션 
 - Modify: `scripts/vision/cup_view_stream.py` (OBJECTS/AABB 상수 → `--objects` 인자 + 레지스트리)
 
 **Interfaces:**
-- Consumes: `render_fpp_yaml` 산출 yaml 이 `/opt/params/<name>.yaml` 경로로 마운트됨(런처가 `/home/usr/rl_ws/sim2real/log/fpp_params/<name>.yaml` 에 써 두고 그 경로를 `fpp_up.sh` 에 준다).
+- Consumes: `render_fpp_yaml` 산출 yaml 이 `/opt/params/<name>.yaml` 경로로 마운트됨(런처가 `/home/usr/drl_s2r/log/fpp_params/<name>.yaml` 에 써 두고 그 경로를 `fpp_up.sh` 에 준다).
 - Produces(런처가 호출하는 계약, 전부 `bash <script> ...`, exit 0 = 성공):
   - `camera_up.sh` / `camera_down.sh`
   - `fpp_up.sh <name> <yaml_host_path>` / `fpp_down.sh <container|all>`
@@ -653,8 +653,8 @@ git commit -m "feat(perception): 런처 순수 로직 — 명령 파싱·액션 
 # ★set -u 금지: /opt/ros/humble/setup.bash 가 미정의 변수를 참조해 즉사한다.
 set -eo pipefail
 export ROS_DOMAIN_ID=126
-SIM2REAL=/home/usr/rl_ws/sim2real
-PPP=/home/usr/rl_ws/perception_plus_plus
+SIM2REAL=/home/usr/drl_s2r
+PPP=/home/usr/vision/FoundationPose_plus_plus
 LOGDIR=/tmp/perception
 mkdir -p "$LOGDIR"
 source /opt/ros/humble/setup.bash
@@ -810,13 +810,13 @@ def objects_from_registry(names: list[str]) -> list[tuple]:
 
 - [ ] **Step 3: 셸 문법·뷰어 import 확인 (로컬)**
 
-Run: `cd /home/user/rl_ws/sim2real && bash -n scripts/vision/*.sh && python3 -c "import ast,sys; ast.parse(open('scripts/vision/cup_view_stream.py').read()); print('ok')"`
+Run: `cd /home/user/drl_s2r && bash -n scripts/vision/*.sh && python3 -c "import ast,sys; ast.parse(open('scripts/vision/cup_view_stream.py').read()); print('ok')"`
 Expected: `ok`, 오류 없음
 
 - [ ] **Step 4: 커밋**
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 chmod +x scripts/vision/*.sh
 git add scripts/vision scripts/vision/cup_view_stream.py
 git commit -m "feat(perception): vision-3090 쪽 기동 스크립트 repo 화 + 뷰어 레지스트리 기반"
@@ -869,7 +869,7 @@ from perception_launcher_core import (  # noqa: E402
     build_status, parse_command, parse_remote_status, plan_actions,
 )
 
-REMOTE_SIM2REAL = "/home/usr/rl_ws/sim2real"
+REMOTE_SIM2REAL = "/home/usr/drl_s2r"
 REMOTE_PARAMS = f"{REMOTE_SIM2REAL}/log/fpp_params"
 _SCRIPT_FOR = {"camera_up": "camera_up.sh", "camera_down": "camera_down.sh",
                "fpp_up": "fpp_up.sh", "fpp_down": "fpp_down.sh",
@@ -1120,13 +1120,13 @@ if __name__ == "__main__":
 
 - [ ] **Step 3: 문법 확인**
 
-Run: `cd /home/user/rl_ws/sim2real && python3 -m py_compile scripts/nodes/perception_launcher_node.py scripts/ops/perception_ctl.py && echo ok`
+Run: `cd /home/user/drl_s2r && python3 -m py_compile scripts/nodes/perception_launcher_node.py scripts/ops/perception_ctl.py && echo ok`
 Expected: `ok`
 
 - [ ] **Step 4: 커밋**
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 git add scripts/nodes/perception_launcher_node.py scripts/ops/perception_ctl.py
 git commit -m "feat(perception): 런처 노드(ssh 실행·status) + perception_ctl CLI"
 ```
@@ -1192,7 +1192,7 @@ def test_unknown_name_rejected_and_names_resolved():
 
 - [ ] **Step 2: 실패 확인**
 
-Run: `cd /home/user/rl_ws/sim2real && python3 -m pytest scripts/test_object_pose_node.py -q`
+Run: `cd /home/user/drl_s2r && python3 -m pytest scripts/test_object_pose_node.py -q`
 Expected: FAIL — `ModuleNotFoundError: No module named 'object_pose_node'`
 
 - [ ] **Step 3: 구현**
@@ -1324,13 +1324,13 @@ if __name__ == "__main__":
 
 - [ ] **Step 4: 통과 확인**
 
-Run: `cd /home/user/rl_ws/sim2real && python3 -m pytest scripts/test_object_pose_node.py scripts/test_object_registry.py scripts/test_perception_launcher_core.py scripts/test_cup_pose_relay.py -q`
+Run: `cd /home/user/drl_s2r && python3 -m pytest scripts/test_object_pose_node.py scripts/test_object_registry.py scripts/test_perception_launcher_core.py scripts/test_cup_pose_relay.py -q`
 Expected: 모두 passed
 
 - [ ] **Step 5: 커밋**
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 git add scripts/nodes/object_pose_node.py scripts/test_object_pose_node.py
 git commit -m "feat(perception): object_pose_node — 카메라 프레임 → /objects/<name>/pose"
 ```
@@ -1346,15 +1346,15 @@ git commit -m "feat(perception): object_pose_node — 카메라 프레임 → /o
 vision 의 작업본은 `config/global_camera_extrinsics.yaml` 을 미커밋 수정으로 들고 있고(값은 로컬 커밋 daa6735 와 동일), 옛 HEAD(ccf6a44) 다.
 
 ```bash
-ssh vision-3090 'cd ~/rl_ws/sim2real && git stash push -m pre-perception config/global_camera_extrinsics.yaml && git pull --ff-only && grep -c 0.0674838252 config/global_camera_extrinsics.yaml && git log --oneline -1'
+ssh vision-3090 'cd ~/drl_s2r && git stash push -m pre-perception config/global_camera_extrinsics.yaml && git pull --ff-only && grep -c 0.0674838252 config/global_camera_extrinsics.yaml && git log --oneline -1'
 ```
 Expected: 마지막 두 줄 `1`(새 extrinsics 값 존재) 과 최신 커밋 해시. (`git pull` 의 원격이 로컬 pc5090 이 아니면 먼저 로컬에서 `git push` 후 실행)
 
 - [ ] **Step 2: 옛 체인 정리 + 런처·pose 노드 기동 (로컬, 백그라운드 2개)**
 
 ```bash
-ssh vision-3090 'bash ~/rl_ws/sim2real/scripts/vision/legacy_down.sh'
-cd /home/user/rl_ws/sim2real/scripts
+ssh vision-3090 'bash ~/drl_s2r/scripts/vision/legacy_down.sh'
+cd /home/user/drl_s2r/scripts
 source /opt/ros/humble/setup.bash; export ROS_DOMAIN_ID=126
 setsid python3 perception_launcher_node.py </dev/null >/tmp/perception_launcher.log 2>&1 &
 setsid python3 object_pose_node.py </dev/null >/tmp/object_pose_node.log 2>&1 &
@@ -1386,7 +1386,7 @@ Expected: stop 후 컨테이너 목록 비어 있음, 카메라는 유지(`statu
 이 파일 하단에 "## 검증 기록 (날짜)" 를 추가해 위 결과(z 값·창·컨테이너 수)를 적고 커밋:
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 git add docs/superpowers/plans/2026-09-03-fpp-perception-nodes.md
 git commit -m "docs: FP++ 인지 노드 통합 검증 기록"
 ```

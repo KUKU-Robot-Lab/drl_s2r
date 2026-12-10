@@ -167,7 +167,7 @@ ROS_DOMAIN_ID=50 python3 deploy/policy_control/tools/stationary_tracking.py run 
 
 ## 2026-11-08 실기 대기 목록: 정지 마찰 보상과 I
 
-상태: 사용자 승인 대기. 운영 yaml은 바꾸지 않고 `config/pd_rh56f1_stationary_{right,left}_fric.yaml`만 쓴다. 중단·복구는 위 "중단·복구·원복" 절을 따른다. 근거는 `~/rl_ws/analysis/2026-11-08_grav_vs_fric/`(report.md, direction_asym.md).
+상태: 사용자 승인 대기. 운영 yaml은 바꾸지 않고 `config/pd_rh56f1_stationary_{right,left}_fric.yaml`만 쓴다. 중단·복구는 위 "중단·복구·원복" 절을 따른다. 근거는 `~/learning_ws/report/analysis/2026-11-08_grav_vs_fric/`(report.md, direction_asym.md).
 
 | 순서 | 실험 | 바꾸는 것 | 보는 것 | 합격 |
 |---|---|---|---|---|

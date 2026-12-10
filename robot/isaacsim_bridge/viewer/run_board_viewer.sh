@@ -7,8 +7,8 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RL_WS="$(cd "${HERE}/../../../.." && pwd)"
-ISAACLAB="${ISAACLAB_ROOT:-${RL_WS}/IsaacLab}"
+WS_HOME="$(cd "${HERE}/../../../.." && pwd)"
+ISAACLAB="${ISAACLAB_ROOT:-${WS_HOME}/learning_ws/IsaacLab}"
 PORT="${BOARD_PORT:-47813}"
 export DISPLAY="${DISPLAY:-:0}"
 

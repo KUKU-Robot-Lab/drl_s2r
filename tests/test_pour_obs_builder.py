@@ -102,7 +102,7 @@ def test_assemble_rejects_wrong_arm_length():
 def test_hand_poses_match_pour_v1_preset():
     preset = (
         Path(__file__).resolve().parents[1]
-        / "../hdgp/source/openarm/openarm/tesollo/right/pour_v1/pour_right_preset.py"
+        / "../learning_ws/drl_ws/source/openarm/openarm/tesollo/right/pour_v1/pour_right_preset.py"
     ).resolve()
     if not preset.is_file():
         pytest.skip(f"pour_v1 preset not found: {preset}")

@@ -18,7 +18,7 @@ done
 DIR="$RUNS/$(date +%y%m%d)/rh56f1_hand"; mkdir -p "$DIR"
 PIDF="$DIR/$SIDE.pid"; LOG="$DIR/$SIDE.log"
 # ★bash 가 자기 PID 를 쓰고 exec 로 드라이버 → 노드가 같은 PID 를 이어받는다(setsid 의 fork PID 를 쓰면 엉뚱한 것을 죽인다, 10.02)
-setsid bash -c "echo \$\$ > '$PIDF'; source /opt/ros/humble/setup.bash; source \$HOME/rl_ws/robot_control/ros_ws/install/setup.bash; \
+setsid bash -c "echo \$\$ > '$PIDF'; source /opt/ros/humble/setup.bash; source \$HOME/robot_driver/ros_ws/install/setup.bash; \
   export ROS_DOMAIN_ID=\${ROS_DOMAIN_ID:-$S2R_REAL_DOMAIN}; exec python3 '$HERE/rh56f1_driver.py' --side $SIDE $*" </dev/null >"$LOG" 2>&1 &
 for _ in $(seq 1 20); do
   sleep 0.5

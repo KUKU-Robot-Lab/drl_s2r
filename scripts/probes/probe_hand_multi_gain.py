@@ -26,7 +26,7 @@ STATE = "/dg5f_right/joint_states"
 TEMP = "/dg5f_right/dynamic_joint_states"
 TRAJ = "/dg5f_right/dg5f_right_controller/joint_trajectory"
 CTRL = "/dg5f_right/dg5f_right_controller"
-FIST = Path("/home/user/rl_ws/sim2real/config/right_hand_fist.yaml")
+FIST = Path("/home/user/drl_s2r/config/right_hand_fist.yaml")
 PUBLISH_DT = 0.02
 #: 기저 σ 는 0.09°(엔코더 노이즈). 그 위로 잡는다.
 VIB_SIGMA_DEG = 0.20

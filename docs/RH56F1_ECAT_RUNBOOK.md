@@ -53,7 +53,7 @@
   팔 88 ms)은 204 · 363 s 기록 모두에서 다시 안 나왔다. 기록 시작 0.6 s 에 손 토픽 333 ms 늦게 옴 1 회 — 샘플 시각은 4 ms 간격
   그대로라 기록기 시작 때 전달 지연(제어와 무관).
 - 남은 것: pd 가 실기 30 %(fake 17 %) · FP++ 깊이 광선 방향 13 mm 짧음(배포는 z −8 mm 만 보정) · pd 발행 상태 측정.
-- 보고서: ~/rl_ws/report/rh56f1_final_optimization_eli5.html. bag: logs/bags/20261003_231359_rt_cpu_check · 20261003_234451_policy_fpp_check(arm4090).
+- 보고서: ~/learning_ws/report/rh56f1_final_optimization_eli5.html. bag: logs/bags/20261003_231359_rt_cpu_check · 20261003_234451_policy_fpp_check(arm4090).
 
 ## ★10.08 실기 런 자동 기록 (CPU · 팔 지연)
 
@@ -92,14 +92,14 @@
 ```bash
 # 손 전원 ON · 랜 케이블 확인 후
 ip -br link show enx705dccf5a065; ip -br link show enx00e04c6806e1   # 둘 다 UP · 100 Mb/s 전이중(/sys/class/net/<if>/speed · duplex)
-getcap ~/rl_ws/sim2real/tools/ethercat/rh56f1_ecat_master          # 비면 ↓
-sudo setcap cap_net_raw,cap_net_admin=ep ~/rl_ws/sim2real/tools/ethercat/rh56f1_ecat_master
+getcap ~/drl_s2r/tools/ethercat/rh56f1_ecat_master          # 비면 ↓
+sudo setcap cap_net_raw,cap_net_admin=ep ~/drl_s2r/tools/ethercat/rh56f1_ecat_master
 ```
 
 ## 1. 통신 (손 무동작)
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 tools/ethercat/ecat_rtt enx705dccf5a065 5000; tools/ethercat/ecat_rtt enx00e04c6806e1 5000   # 잃음 0 · slave 1 · p50 ~80 us(10.09)
 tools/ethercat/ecat_rh56f1 safeop enx705dccf5a065 3 1000                               # 잃음 0 · 각도 · 온도(오른손)
 ```
@@ -129,7 +129,7 @@ tail -f logs/rh56f1_hand/right.log      # "[master] OP" 가 나오면 성공
 ## 4. 손가락 하나 (★실기 — 승인 뒤, OP 가 된 뒤에만)
 
 ```bash
-source /opt/ros/humble/setup.bash; source ~/rl_ws/robot_control/ros_ws/install/setup.bash; export ROS_DOMAIN_ID=50
+source /opt/ros/humble/setup.bash; source ~/robot_driver/ros_ws/install/setup.bash; export ROS_DOMAIN_ID=50
 python3 deploy/policy_control/tools/rh56f1_axis_probe.py --side right --axis index_1 --by 0.15 --back            # 계획만
 python3 deploy/policy_control/tools/rh56f1_axis_probe.py --side right --axis index_1 --by 0.15 --back --execute  # 실기
 ```

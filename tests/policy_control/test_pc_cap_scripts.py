@@ -12,7 +12,7 @@ from policy_control import rh_aglt as A
 from policy_control import rh_cap as C
 
 REPO = Path(__file__).resolve().parents[2]
-HDGP = REPO.parent / "hdgp"
+HDGP = REPO.parent / "learning_ws/drl_ws"
 NO_HDGP = not (HDGP / "source/openarm/openarm/agnostic/modules/ready_carry").is_dir()
 Q0 = np.array([-1.2127, 0.2026, 0.6538, 1.7608, 0.3791, 0.5785, 0.6646])
 

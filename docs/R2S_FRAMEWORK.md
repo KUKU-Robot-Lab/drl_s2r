@@ -7,7 +7,7 @@
 ## 한 줄 실행
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 python3 scripts/analysis/r2s_pipeline.py --stage all      # fit→apply→verify→report
 python3 scripts/analysis/r2s_pipeline.py --stage fit      # 해석만(GPU 불필요, 초 단위)
 python3 scripts/analysis/r2s_pipeline.py --stage report   # 이미 있는 결과로 판정만
@@ -279,9 +279,9 @@ thumb {_3,_4}   index {_2,_3,_4}   middle {_2,_3,_4}   ring {_2,_3,_4}   pinky {
   조용히 달라진다.
 
   ```bash
-  cd /home/user/rl_ws/IsaacLab
+  cd /home/user/learning_ws/IsaacLab
   HDGP_S2R_REAL_GAINS=1 ./isaaclab.sh -p \
-      /home/user/rl_ws/hdgp/scripts/reinforcement_learning/rl_games/train.py \
+      /home/user/learning_ws/drl_ws/scripts/reinforcement_learning/rl_games/train.py \
       --task open-sens_r_grasp_s2r-lstm --headless --num_envs 1024
   ```
 

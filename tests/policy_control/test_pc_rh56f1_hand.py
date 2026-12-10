@@ -9,7 +9,7 @@ import pytest
 
 from policy_control import rh56f1_hand as H
 
-HDGP_HAND = Path.home() / "rl_ws/hdgp/source/openarm/openarm/agnostic/tasks/rh_aglt_r/hand_action.py"
+HDGP_HAND = Path.home() / "learning_ws/drl_ws/source/openarm/openarm/agnostic/tasks/rh_aglt_r/hand_action.py"
 OPEN = (1.57, 0.0, 0.0, 0.0, 0.0, 0.0)
 GRIP = (1.20, 0.24, 1.08, 1.08, 0.85, 0.85)
 LO = (0.0,) * 6

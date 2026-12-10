@@ -4,7 +4,7 @@
 
 기준 제어 방식:
 
-- 모델 기준: `/home/user/rl_ws/sim2real/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
+- 모델 기준: `/home/user/drl_s2r/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
 - 오른팔 노드: [right_arm_eef_controller.cpp](../../legacy/ros_pkgs/openarm_eef_control/src/right_arm_eef_controller.cpp)
 - 왼팔 노드: [left_arm_eef_controller.cpp](../../legacy/ros_pkgs/openarm_eef_control/src/left_arm_eef_controller.cpp)
 - 오른팔 입력: `/openarm/right_arm/eef_target` (`geometry_msgs/msg/PoseStamped`)
@@ -116,8 +116,8 @@ rosdep update
 예:
 
 ```bash
-mkdir -p ~/rl_ws
-cd ~/rl_ws
+mkdir -p ~/learning_ws
+cd ~/learning_ws
 git clone <sim2real-repo-url> sim2real
 cd sim2real
 ```
@@ -125,7 +125,7 @@ cd sim2real
 현재 문서 기준 워크스페이스 루트는 아래입니다.
 
 ```bash
-/home/user/rl_ws/sim2real
+/home/user/drl_s2r
 ```
 
 ## 6. 의존 패키지 확인
@@ -151,7 +151,7 @@ Tesollo 드라이버(`dg5f_driver`, `dg_description`, `dg_msgs`,
 워크스페이스에서 빌드:
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 colcon build --packages-select openarm_eef_control
 source install/setup.bash
@@ -160,7 +160,7 @@ source install/setup.bash
 전체 실기 관련 패키지를 함께 빌드하려면 상황에 따라 전체 빌드를 사용할 수 있습니다.
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 colcon build
 source install/setup.bash
@@ -175,11 +175,11 @@ source install/setup.bash
 예:
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 
-ros2 launch /home/user/rl_ws/sim2real/robot/integrated_control/launch/openarm_left_gripper_right_dg5_real.launch.py \
+ros2 launch /home/user/drl_s2r/robot/integrated_control/launch/openarm_left_gripper_right_dg5_real.launch.py \
   left_can_interface:=can1 \
   right_can_interface:=can0 \
   dg5f_right_ip:=169.254.186.72 \
@@ -199,7 +199,7 @@ ros2 control list_controllers
 다른 터미널에서:
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 launch openarm_eef_control right_arm_eef_control.launch.py
@@ -207,7 +207,7 @@ ros2 launch openarm_eef_control right_arm_eef_control.launch.py
 
 현재 기본 파라미터:
 
-- `urdf_path`: `/home/user/rl_ws/sim2real/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
+- `urdf_path`: `/home/user/drl_s2r/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
 - `root_link`: `openarm_right_link0`
 - `tip_link`: `palm_ee`
 - `joint_state_topic`: `/joint_states`
@@ -242,7 +242,7 @@ ros2 topic pub --once /openarm/right_arm/eef_target geometry_msgs/msg/PoseStampe
 다른 터미널에서:
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 launch openarm_eef_control left_arm_eef_control.launch.py
@@ -250,7 +250,7 @@ ros2 launch openarm_eef_control left_arm_eef_control.launch.py
 
 현재 기본 파라미터:
 
-- `urdf_path`: `/home/user/rl_ws/sim2real/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
+- `urdf_path`: `/home/user/drl_s2r/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
 - `root_link`: `openarm_left_link0`
 - `tip_link`: `openarm_left_hand_tcp`
 - `joint_state_topic`: `/joint_states`
@@ -292,7 +292,7 @@ ros2 topic pub --once /openarm/left_arm/eef_target geometry_msgs/msg/PoseStamped
 실행:
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 launch test_gui gui.launch.py
@@ -385,7 +385,7 @@ $ISAAC_PY -m pip install -U "pybind11>=2.10.4"
 ## 13. 가장 짧은 실행 절차
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 colcon build --packages-select openarm_eef_control
 source install/setup.bash
@@ -394,7 +394,7 @@ source install/setup.bash
 실기 bringup:
 
 ```bash
-ros2 launch /home/user/rl_ws/sim2real/robot/integrated_control/launch/openarm_left_gripper_right_dg5_real.launch.py \
+ros2 launch /home/user/drl_s2r/robot/integrated_control/launch/openarm_left_gripper_right_dg5_real.launch.py \
   left_can_interface:=can1 \
   right_can_interface:=can0 \
   dg5f_right_ip:=169.254.186.72 \

@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-HDGP = Path("/home/user/rl_ws/hdgp")
+HDGP = Path("/home/user/learning_ws/drl_ws")
 
 #: 프로필(`grasp_s2r/robot_profiles.TESOLLO_RIGHT`)에서 온 fabric 설정.
 FABRIC_CLASS = "OpenArmTeoslloPoseFabric"

@@ -13,10 +13,10 @@
 - **FP++ upstream 서브모듈(`external/foundationpose_plus_plus`, pin 58aa715)은 절대 수정 금지.**
 - **기존 `CupTrackingNode`(`node.py`)·`TrackingManager`·어댑터 클래스 수정 금지.** 신규 파일만 추가하며, 유일한 예외는 새 노드를 등록하는 `setup.py`의 `console_scripts` **한 줄 추가**(기존 항목 유지).
 - **in-place 재-앵커는 `adapter.engine`의 메서드를 호출만 한다**(수정 아님).
-- **머신 분리:** SP1(Task 1–2) = vision-3090 `~/rl_ws/perception_plus_plus`(자체 git repo). SP2(Task 3–4) = pc5090 `~/rl_ws/sim2real`. SP1 파일 편집·테스트는 vision-3090에서(로컬 clone+push 또는 ssh 편집). SP2는 pc5090 로컬.
+- **머신 분리:** SP1(Task 1–2) = vision-3090 `~/vision/FoundationPose_plus_plus`(자체 git repo). SP2(Task 3–4) = pc5090 `~/drl_s2r`. SP1 파일 편집·테스트는 vision-3090에서(로컬 clone+push 또는 ssh 편집). SP2는 pc5090 로컬.
 - **쿼터니언은 전부 wxyz 순서.**
 - **DDS:** ROS_DOMAIN_ID=126, vision-3090 ↔ 로봇 PC 동일 LAN.
-- **테스트 실행 환경:** perception_plus_plus 코어 pytest는 `~/rl_ws/perception_plus_plus/.venv` 활성화 후(cpu). sim2real pytest는 pc5090 기존 환경.
+- **테스트 실행 환경:** perception_plus_plus 코어 pytest는 `~/vision/FoundationPose_plus_plus/.venv` 활성화 후(cpu). sim2real pytest는 pc5090 기존 환경.
 - **검출기:** cup = COCO class 41, bbox-only(yolo11n.pt). 세그 마스크 미사용 → 마스크는 depth 밴드로 생성.
 - 참조 원본(검증된 프로토타입): `sim2real` 스크래치의 `live_fp_demo.py`(현재 vision-3090 데모 이미지에 baked). 본 계획의 순수 로직·재-앵커 코드는 이 데모에서 유래.
 
@@ -97,7 +97,7 @@ def test_bbox_depth_mask_selects_near_band():
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd ~/rl_ws/perception_plus_plus && source .venv/bin/activate && pytest tests/test_anchor_geometry.py -v`
+Run: `cd ~/vision/FoundationPose_plus_plus && source .venv/bin/activate && pytest tests/test_anchor_geometry.py -v`
 Expected: FAIL — `ModuleNotFoundError: ...anchor_geometry`
 
 - [ ] **Step 3: Write minimal implementation**
@@ -160,13 +160,13 @@ def bbox_depth_mask(depth: np.ndarray, xyxy, band: float = 0.08,
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `cd ~/rl_ws/perception_plus_plus && source .venv/bin/activate && pytest tests/test_anchor_geometry.py -v`
+Run: `cd ~/vision/FoundationPose_plus_plus && source .venv/bin/activate && pytest tests/test_anchor_geometry.py -v`
 Expected: PASS (6 passed)
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd ~/rl_ws/perception_plus_plus
+cd ~/vision/FoundationPose_plus_plus
 git add perception_plus_plus_core/tracking/anchor_geometry.py tests/test_anchor_geometry.py
 git commit -m "feat: ROS 비의존 anchor 기하 헬퍼(reproject/inside_box/anchor_valid/bbox_depth_mask)"
 ```
@@ -247,7 +247,7 @@ def test_reanchor_uses_engine_without_reinit():
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd ~/rl_ws/perception_plus_plus && source .venv/bin/activate && pytest ros_ws/src/perception_plus_plus_ros/test/test_anchored_node_import.py -v`
+Run: `cd ~/vision/FoundationPose_plus_plus && source .venv/bin/activate && pytest ros_ws/src/perception_plus_plus_ros/test/test_anchored_node_import.py -v`
 Expected: FAIL — `ModuleNotFoundError: ...anchored_node` (또는 import 시 rclpy 미가용). rclpy 미설치 환경이면 Step 3 후 `ros_ws` colcon 환경에서 재실행.
 
 - [ ] **Step 3: Write minimal implementation**
@@ -477,14 +477,14 @@ def main(args=None) -> None:
 
 - [ ] **Step 5: 스모크 테스트 통과 확인**
 
-Run: `cd ~/rl_ws/perception_plus_plus && source .venv/bin/activate && pytest ros_ws/src/perception_plus_plus_ros/test/test_anchored_node_import.py -v`
+Run: `cd ~/vision/FoundationPose_plus_plus && source .venv/bin/activate && pytest ros_ws/src/perception_plus_plus_ros/test/test_anchored_node_import.py -v`
 Expected: PASS (2 passed). rclpy import가 .venv에 없으면 `source /opt/ros/humble/setup.bash && PYTHONNOUSERSITE=1 pytest ...`로 실행(기존 노드 테스트와 동일 방식).
 
 - [ ] **Step 6: colcon 빌드로 노드 등록 확인**
 
 Run:
 ```bash
-cd ~/rl_ws/perception_plus_plus/ros_ws && source /opt/ros/humble/setup.bash
+cd ~/vision/FoundationPose_plus_plus/ros_ws && source /opt/ros/humble/setup.bash
 colcon build --merge-install --packages-select perception_plus_plus_ros
 source install/setup.bash
 ros2 pkg executables perception_plus_plus_ros | grep anchored_cup_tracking_node
@@ -494,7 +494,7 @@ Expected: `perception_plus_plus_ros anchored_cup_tracking_node` 출력.
 - [ ] **Step 7: Commit**
 
 ```bash
-cd ~/rl_ws/perception_plus_plus
+cd ~/vision/FoundationPose_plus_plus
 git add ros_ws/src/perception_plus_plus_ros/perception_plus_plus_ros/anchored_node.py \
         ros_ws/src/perception_plus_plus_ros/test/test_anchored_node_import.py \
         ros_ws/src/perception_plus_plus_ros/setup.py
@@ -588,7 +588,7 @@ def test_mat_to_pos_quat_wxyz_identity():
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd ~/rl_ws/sim2real/scripts && python -m pytest test_extrinsics_calib.py -v`
+Run: `cd ~/drl_s2r/scripts && python -m pytest test_extrinsics_calib.py -v`
 Expected: FAIL — `ModuleNotFoundError: extrinsics_calib`
 
 - [ ] **Step 3: Write minimal implementation**
@@ -676,13 +676,13 @@ def reprojection_residual_px(corners_2d: np.ndarray, T_cam_qr: np.ndarray,
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `cd ~/rl_ws/sim2real/scripts && python -m pytest test_extrinsics_calib.py -v`
+Run: `cd ~/drl_s2r/scripts && python -m pytest test_extrinsics_calib.py -v`
 Expected: PASS (4 passed)
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 git add scripts/extrinsics_calib.py scripts/test_extrinsics_calib.py
 git commit -m "feat: QR extrinsics 캘리브 순수 수학(solvePnP/compose/wxyz/residual)"
 ```
@@ -759,7 +759,7 @@ def test_update_only_touches_camera_block(tmp_path):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd ~/rl_ws/sim2real/scripts && python -m pytest test_calibrate_camera_extrinsics.py -v`
+Run: `cd ~/drl_s2r/scripts && python -m pytest test_calibrate_camera_extrinsics.py -v`
 Expected: FAIL — `ModuleNotFoundError: calibrate_camera_extrinsics`
 
 - [ ] **Step 3: Write minimal implementation**
@@ -910,13 +910,13 @@ if __name__ == "__main__":
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `cd ~/rl_ws/sim2real/scripts && python -m pytest test_calibrate_camera_extrinsics.py -v`
+Run: `cd ~/drl_s2r/scripts && python -m pytest test_calibrate_camera_extrinsics.py -v`
 Expected: PASS (2 passed)
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 git add scripts/calibrate_camera_extrinsics.py scripts/test_calibrate_camera_extrinsics.py
 git commit -m "feat: QR extrinsics 캘리브 CLI(QR 검출·yaml 갱신·잔차 리포트)"
 ```
@@ -928,11 +928,11 @@ git commit -m "feat: QR extrinsics 캘리브 CLI(QR 검출·yaml 갱신·잔차 
 목 home 자세에서 QR을 크게 보이게 두고, 테이블 QR의 base 기준 pose 실측 후:
 ```bash
 # 1) vision-3090: RGB+K 1프레임 NPZ 캡처(기존 capture_frame.py 재사용)
-ssh vision-3090 'cd ~/rl_ws/perception_plus_plus && \
+ssh vision-3090 'cd ~/vision/FoundationPose_plus_plus && \
     python scripts/capture_frame.py --out /tmp/qr_frame.npz'   # rgb, K 포함
 scp vision-3090:/tmp/qr_frame.npz /tmp/qr_frame.npz
 # 2) pc5090: NPZ로 calib → sim2real yaml 갱신
-cd ~/rl_ws/sim2real/scripts
+cd ~/drl_s2r/scripts
 python calibrate_camera_extrinsics.py --source npz --npz /tmp/qr_frame.npz \
     --qr-size 0.10 --t-base-qr "0.5,0.0,0.0,0,0,0" --write
 ```

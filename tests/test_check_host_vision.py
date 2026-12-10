@@ -47,7 +47,7 @@ def test_single_pc_sites_keep_the_local_check():
 
 def test_head_config_found_inside_ssh_command_string_list_argv_or_missing():
     ssh = [{"argv": ["ssh", "-tt", "arm4090-lan",
-                     "cd rl_ws/sim2real && exec python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1.yaml --ids 1,2"]}]
+                     "cd drl_s2r && exec python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1.yaml --ids 1,2"]}]
     assert CH.head_config_path(ssh, Path("/r")) == Path("/r/config/head_camset_rh56f1.yaml")
     local = [{"argv": ["python3", "{repo}/scripts/head_home.py", "--config", "{repo}/config/head_home.yaml"]}]
     assert CH.head_config_path(local, Path("/r")) == Path("/r/config/head_home.yaml")

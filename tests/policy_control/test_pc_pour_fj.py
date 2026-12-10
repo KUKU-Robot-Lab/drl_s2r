@@ -18,7 +18,7 @@ from policy_control.pour_profiles import load_mimic_pair
 
 F01 = Path("/media/user/DATA/kuku_ai/rl/rl_runs_20260926/pour_bi_rh/t2r_rh4_f01")
 F01_CKPT = F01 / "last_open-rh_b_pour_fj-lstm_ep_2300_rew_1107.8425.pth"
-URDF = _paths.RL_WS / "hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF = _paths.RL_WS / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 HOMES = _paths.SIM2REAL / "deploy/policy_control/config/homes/rh56f1_pour_fj.yaml"
 # pour_bi_rh 세션 결정론 재생(git 밖): f01 ep800 = arm4090 ~/logs/t2r/det_rh/ · f02 ep3000 = server ~/logs/t2r/det_rh/
 RH5_RUNS = [_paths.SIM2REAL / f"logs/policy/{n}" for n in ("t2r_rh5_f01_ep800", "t2r_rh5_f02_ep3000")]
@@ -169,7 +169,7 @@ def test_contract_round_trip_and_measured_obs_order(tmp_path):
 @pytest.mark.skipif(not F01_CKPT.exists(), reason="f01 아카이브 없음")
 def test_building_from_the_f01_run_uses_its_era_behaviour_and_the_hdgp_homes():
     import yaml
-    pair = load_mimic_pair(_paths.RL_WS / "hdgp")
+    pair = load_mimic_pair(_paths.RL_WS / "learning_ws/drl_ws")
     c = F.build(F01, F01_CKPT, pair, URDF, asset="openarm_rh56f1_bi_rl")
     assert (c.obs_dim, c.action_dim, c.hold_steps, round(c.policy_hz)) == (165, 26, 30, 60)
     assert c.arm_mode == "increment" and c.hand_range == "limits" and not c.hand_freeze   # f01 = 기능 이전 런
@@ -198,7 +198,7 @@ def test_rh5_trace_one_step_decoder_replay_is_exact(RH5):
     hdgp side_rig `(mid > thr) | (dist > thr)`. f02 왼손은 첫마디 접촉으로 동결되는 스텝이 많다(손끝만 쓰면 1만 스텝 넘게 어긋남)."""
     if not (RH5 / "trace.npz").is_file():
         pytest.skip(f"{RH5.name} trace 없음(git 밖)")
-    pair = load_mimic_pair(_paths.RL_WS / "hdgp")
+    pair = load_mimic_pair(_paths.RL_WS / "learning_ws/drl_ws")
     meta = json.loads((RH5 / "trace_meta.json").read_text())
     order = {r: meta[f"{r}_hand_obs_joint_names"] for r in F.ROLES}
     c = F.build(RH5, next((RH5 / "nn").glob("*.pth")), pair, URDF, asset="openarm_rh56f1_bi_rl",

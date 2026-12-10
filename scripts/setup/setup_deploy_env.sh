@@ -19,7 +19,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 VENV="$HERE/.venv"
-FABRICS_SRC="$(cd "$HERE/../hdgp/source/FABRICS" && pwd)"
+FABRICS_SRC="$(cd "$HERE/../learning_ws/drl_ws/source/FABRICS" && pwd)"
 
 # Isaac 학습 환경과 맞춘 핀 — 학습·배포가 다른 버전을 쓰면 체크포인트 거동이 갈릴 수 있다.
 TORCH_SPEC="torch==2.7.1+cu128"

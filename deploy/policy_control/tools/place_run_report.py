@@ -26,7 +26,7 @@ from policy_control.place_head_pose import HOLDER_TOP_Z
 
 POLICIES = RB.SIM2REAL / "deploy" / "policies"
 #: 계약 폴더에 bank/ 가 없는 정책의 학습 시작 뱅크(README start_bank_path)
-BANKS = {"rh56f1/place/right_n07": Path.home() / "rl_ws/our_source/rh_aglt_runs/eval/1023_grasp_bank/carry_end_rcg04_r.npz"}
+BANKS = {"rh56f1/place/right_n07": Path.home() / "learning_ws/our_source/rh_aglt_runs/eval/1023_grasp_bank/carry_end_rcg04_r.npz"}
 PHYS = ("arm_q", "arm_qd", "arm_q_target", "hand_q", "hand_err", "palm_pos", "palm_rot", "cup_rel_palm", "cup_up",
         "tips_rel_cup", "kp_rel_goal", "goal_rel_palm")      # 78 칸 — 뱅크로 다시 만들 수 있는 관측
 Z_BIG = 3.0

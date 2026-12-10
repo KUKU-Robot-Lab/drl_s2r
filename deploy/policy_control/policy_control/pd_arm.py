@@ -221,13 +221,13 @@ def _hand_backend(node, name, g, cfg, hand_joints, profile, execute):
 
 
 def _rh56f1_backend(node, name, g, cfg, hand_joints, profile, execute):
-    """RH56F1 손 — 벤더 각도 레지스터로. 변환표는 group 의 `map`(rl_ws 상대, 없으면 기본 rh56f1_hand_map.yaml)."""
+    """RH56F1 손 — 벤더 각도 레지스터로. 변환표는 group 의 `map`(홈 상대, 없으면 기본 rh56f1_hand_map.yaml)."""
     from . import rh56f1_map
     if cfg.hand is None:
         raise PdArmError(f"groups.{name}: rh56f1_angle needs the pd yaml hand block")
     path = g.get("map")
     try:
-        hmap = rh56f1_map.load(_paths.RL_WS / path if path else rh56f1_map.DEFAULT_PATH)
+        hmap = rh56f1_map.load(_paths.ws_path(path) if path else rh56f1_map.DEFAULT_PATH)
         return Rh56f1AngleBackend(node, str(g["topic"]), hand_joints,
                                   [profile[j]["lower"] for j in hand_joints], [profile[j]["upper"] for j in hand_joints],
                                   hmap, cfg.hand.max_vel, execute=execute, hand_id=int(g.get("hand_id", 0)),

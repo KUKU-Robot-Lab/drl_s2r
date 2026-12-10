@@ -26,8 +26,8 @@ from pathlib import Path
 
 import numpy as np
 
-DEFAULT_URDF = Path("/home/user/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf")
-ROBOT_CONTROL_SRC = "/home/user/rl_ws/robot_control/src"
+DEFAULT_URDF = Path("/home/user/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf")
+ROBOT_CONTROL_SRC = "/home/user/robot_driver/src"
 TABLE_Z = 0.200
 
 

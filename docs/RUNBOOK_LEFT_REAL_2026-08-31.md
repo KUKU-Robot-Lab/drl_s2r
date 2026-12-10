@@ -15,7 +15,7 @@
 ## ① 리셋: 차렷 → preset 홈 (52.1 s · 최대 0.250 rad/s)
 
 ```bash
-cd ~/rl_ws/sim2real && source /opt/ros/humble/setup.bash && . .venv/bin/activate
+cd ~/drl_s2r && source /opt/ros/humble/setup.bash && . .venv/bin/activate
 # dry-run 으로 계획 확인 (발행 0)
 python3 scripts/nodes/shadow_replay.py --sim logs/shadow/reset_both/reset_left.npz --robot gripper_left --rate-scale 1.0
 # 실제 실행
@@ -67,9 +67,9 @@ python3 scripts/nodes/udp_cmd_to_ros.py --port 47311 --log logs/shadow/live_adap
 # [B] 로봇 쪽 — 브리지 (기존 재생 사슬과 동일, rate-limit 이 하드 캡)
 python3 scripts/nodes/isaacsim_cmd_to_jtc.py --robot gripper_left --max-vel 1.0
 # [C] 이 PC — Isaac (★venv 비활성 셸에서!)
-cd ~/rl_ws/IsaacLab && ./isaaclab.sh -p ~/rl_ws/sim2real/scripts/probes/probe_v2_shadow_record.py \
-    --checkpoint ~/rl_ws/sim2real/logs/policy/left_v2H_wide/nn/v2H_wide_best.pth \
-    --steps 1500 --out ~/rl_ws/sim2real/logs/shadow/sim_live_run1.npz \
+cd ~/learning_ws/IsaacLab && ./isaaclab.sh -p ~/drl_s2r/scripts/probes/probe_v2_shadow_record.py \
+    --checkpoint ~/drl_s2r/logs/policy/left_v2H_wide/nn/v2H_wide_best.pth \
+    --steps 1500 --out ~/drl_s2r/logs/shadow/sim_live_run1.npz \
     --stream_udp 47311 --stream_rate_scale 0.25 --gui
 ```
 

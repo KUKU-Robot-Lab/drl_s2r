@@ -28,7 +28,7 @@ artifacts:
   #   손가락 자세를 맞추지 않고 팔을 옮긴 뒤, 도착해서 pd/hand_home 으로 편다. 손은 이동 중 그대로다(pd home_hand: keep)
   path_right: deploy/policy_control/paths/home_right.npz
   path_left: deploy/policy_control/paths/home_left.npz
-  gains_yaml: ../urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml
+  gains_yaml: ../r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml
   # 오른팔 첫 실험 정책(09.28 사용자 선택) — 팔 관절 증분 + 손 절대, fabric 없음(joint family).
   #   만들기: build_deploy_contract.py --run deploy/policies/dg5f_m/cup_pick/right_m15 --hand-obs-order <trace meta | assumed>
   #   시작 자세 = 홈 경로의 끝(arm_reset_joint_pos_override 가 dg5f_m/grasp_fj_rand/right_i01 와 같다)
@@ -357,7 +357,7 @@ run:
              --home, "run:deploy/policies/dg5f_m/grasp_fj_rand/right_i01", --mirror-other-arm,
              --gains, "{artifact:gains_yaml}", --out, "{artifact:contract}"]
     - note: forward 컨트롤러가 양팔 모두 bringup 설정에 선언돼 있는지 (grep -c 12 = CM 목록 6 + 파라미터 블록 6)
-      argv: [grep, -c, "_forward_", "/home/user/rl_ws/robot_control/ros_ws/src/openarm_ros2/openarm_bringup/config/controllers/openarm_bimanual_controllers.yaml"]
+      argv: [grep, -c, "_forward_", "/home/user/robot_driver/ros_ws/src/openarm_ros2/openarm_bringup/config/controllers/openarm_bimanual_controllers.yaml"]
     - note: CPU — 실시간 한도(controller_manager FIFO 50) · 코어 배치. 한도가 안 열렸으면 MISS — 운영자가
         sudo bash scripts/setup/rt_setup.sh 한 번 → 재부팅(10.03, PC 가 바뀌어도 같은 점검)
       argv: [python3, "{repo}/scripts/setup/check_host.py", --robot, dg5f, --only, cpu]

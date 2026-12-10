@@ -25,10 +25,10 @@ import numpy as np
 
 SIM2REAL = Path(__file__).resolve().parents[3]
 RL_WS = SIM2REAL.parent
-URDF_DEFAULT = RL_WS / "hdgp/assets/robot/openarm_dg5f-m-short_bi_rl/openarm_dg5f-m-short_bi_rl.urdf"
+URDF_DEFAULT = RL_WS / "learning_ws/drl_ws/assets/robot/openarm_dg5f-m-short_bi_rl/openarm_dg5f-m-short_bi_rl.urdf"
 ENV_YAML_DEFAULT = SIM2REAL / "deploy/policies/dg5f_m/grasp_fj_rand/right_i01/params/env.yaml"
 CONTRACT_DEFAULT = SIM2REAL / "logs/policy/asset_openarm_dg5f-m-short_bi_rl/deploy_contract.json"
-PROFILE_DEFAULT = RL_WS / "robot_control/src/robot_control/profiles/openarm_tesollo.yaml"
+PROFILE_DEFAULT = RL_WS / "robot_driver/src/robot_control/profiles/openarm_tesollo.yaml"
 
 SLAB_HULL_RATIO = 2.0      # 껍질/메쉬 부피비가 이보다 크면 조각낸다
 SLAB_MIN_EXTENT = 0.30     # [m] 이보다 긴 메쉬만
@@ -45,11 +45,11 @@ def sha1_of(path: Path) -> str:
 
 
 def local_rl_path(p: str) -> Path:
-    """env.yaml 은 학습 호스트 경로(/home/oem/rl_ws/...)다 — rl_ws 아래 상대 경로로 바꿔 이 호스트에서 연다."""
-    s = str(p).replace("file://", "")
-    if "/rl_ws/" in s:
-        return RL_WS / s.split("/rl_ws/", 1)[1]
-    return Path(s)
+    """env.yaml 은 학습 호스트 경로(/home/oem/learning_ws/... 또는 새 배치)다 — 이 호스트 경로로 바꿔 연다."""
+    import sys
+    sys.path.insert(0, str(SIM2REAL / "deploy" / "policy_control"))
+    from policy_control._paths import rebase_recorded
+    return rebase_recorded(p)
 
 
 def load_env_yaml(path: Path) -> dict:

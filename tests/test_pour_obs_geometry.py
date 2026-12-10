@@ -107,7 +107,7 @@ def test_constants_match_pour_v1_preset():
     """drift 감시: pour_v1 preset 값이 바뀌면 여기서 실패시켜 재정합을 강제한다."""
     preset = (
         Path(__file__).resolve().parents[1]
-        / "../hdgp/source/openarm/openarm/tesollo/right/pour_v1/pour_right_preset.py"
+        / "../learning_ws/drl_ws/source/openarm/openarm/tesollo/right/pour_v1/pour_right_preset.py"
     ).resolve()
     if not preset.is_file():
         pytest.skip(f"pour_v1 preset not found: {preset}")

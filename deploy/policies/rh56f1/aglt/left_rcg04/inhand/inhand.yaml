@@ -26,14 +26,14 @@ hdgp:
 gru:
   file: gru_rcg04_obs_l.pt
   md5: e6a93c3382d25d670dcfb2b05b6a69b8
-  source: server:/home/oem/rl_ws/our_source/rh_aglt_runs/eval/1021_rcg04_gru_trace/fit/rcg04_obs_l.pt
+  source: server:/home/oem/learning_ws/our_source/rh_aglt_runs/eval/1021_rcg04_gru_trace/fit/rcg04_obs_l.pt
   # 과제 관측판(입력 = actor 관측 94 중 컵 칸 뺀 70 + 사전값) · 학습 rcg_04 grid trace 시드 1~7, 검증 8·9, 시험 10.
   # 시험 손바닥 좌표 위치 중앙값/p90 = 4.4/10.3 mm · 각 5.0/12.0° (사전값만 고정하면 48.2/77.1 mm).
   # sim 폐루프 성공 %(팁 파지 제외) base · frozen · gru: ap_l 97.6 · 31.3 · 92.7 / ready_l 86.9 · 37.8 · 84.2
 grasp_state:
   file: grasp_state_l.pt
   md5: c8a836f24416424c39d9ed4cee5e6a78
-  source: /home/user/rl_ws/our_source/rh_aglt_runs/eval/1021_rcg04_gs_train/fit/grasp_state_l.pt (local · server 같음)
+  source: /home/user/learning_ws/our_source/rh_aglt_runs/eval/1021_rcg04_gs_train/fit/grasp_state_l.pt (local · server 같음)
   # ★10.21 21:10 learn:grasp/lift 재학습판(배포 기본값 교체 요청) — rcg_04 grid 폐루프(Newton) 시드 1~10 × ready · ap 출발,
   #   끊긴 순간 실제 FP++ 모델 출력을 사전값으로(hdgp 16dd2aa09, inhand_pose 모듈 코드는 고정 커밋과 같다). 앞 판 md5 cdb6a0413ca210aa8bf425ce4a702285.
   # 들기 성공 끝 넘김 묶음(끝 30 틱 평균). 시험(시드 10) 위치 중앙값/p90 앞 판 → 이 판 = 6.8/20.4 → 3.1/7.3 mm · 축 1.8/5.3 → 1.1/2.8°. 실기 검증 전.

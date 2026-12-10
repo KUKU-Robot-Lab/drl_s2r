@@ -88,9 +88,9 @@ ros2_demo_recorder.py
 
 ```bash
 python3 -m pytest \
-  /home/user/rl_ws/hdgp/source/openarm/openarm/tasks/manager_based/openarm_manipulation/pipeline/hand/both/pour_v1_mimic/tests/test_phase2_ros2_bridge_contract.py \
-  /home/user/rl_ws/hdgp/source/openarm/openarm/tasks/manager_based/openarm_manipulation/pipeline/hand/both/pour_v1_mimic/tests/test_pour_mimic_contract.py \
-  /home/user/rl_ws/hdgp/source/openarm/openarm/tasks/manager_based/openarm_manipulation/pipeline/hand/both/pour_v1_mimic/tests/test_managed_contract.py
+  /home/user/learning_ws/drl_ws/source/openarm/openarm/tasks/manager_based/openarm_manipulation/pipeline/hand/both/pour_v1_mimic/tests/test_phase2_ros2_bridge_contract.py \
+  /home/user/learning_ws/drl_ws/source/openarm/openarm/tasks/manager_based/openarm_manipulation/pipeline/hand/both/pour_v1_mimic/tests/test_pour_mimic_contract.py \
+  /home/user/learning_ws/drl_ws/source/openarm/openarm/tasks/manager_based/openarm_manipulation/pipeline/hand/both/pour_v1_mimic/tests/test_managed_contract.py
 ```
 
 그 다음 ROS2 command publisher/adapter만 띄운 상태에서 토픽 계약을 확인한다.
@@ -112,7 +112,7 @@ ros2 topic hz /isaacsim/right_arm_cmd
 원본 OpenArm teleop 레포는 아래 vendor 경로에 있다.
 
 ```text
-/home/user/rl_ws/sim2real/vendor/openarm/openarm_teleop
+/home/user/drl_s2r/vendor/openarm/openarm_teleop
 ```
 
 주의할 점은 `openarm_teleop` 자체는 ROS2 `/isaacsim/*_cmd` publisher가 아니라 CAN 기반 OpenArm leader/follower teleop/control 실행부라는 것이다. demo recorder는 `/isaacsim/*_cmd`를 구독하므로, 실기 teleop에서 바로 recorder로 넣으려면 아래 둘 중 하나가 필요하다.
@@ -124,7 +124,7 @@ ros2 topic hz /isaacsim/right_arm_cmd
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source install/setup.bash
 
 ros2 launch integrated_control openarm_left_gripper_right_dg5_real.launch.py \
@@ -138,7 +138,7 @@ ros2 launch integrated_control openarm_left_gripper_right_dg5_real.launch.py \
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source install/setup.bash
 
 ros2 launch integrated_control openarm_left_gripper_right_dg5_real.launch.py \
@@ -155,7 +155,7 @@ ros2 launch integrated_control openarm_left_gripper_right_dg5_real.launch.py \
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source install/setup.bash
 
 ros2 launch isaacsim_bridge isaacsim_bridge.launch.py
@@ -170,9 +170,9 @@ ros2 launch isaacsim_bridge isaacsim_bridge.launch.py
 최종 목표 명령:
 
 ```bash
-cd /home/user/rl_ws/IsaacLab
+cd /home/user/learning_ws/IsaacLab
 
-TERM=xterm ./isaaclab.sh -p /home/user/rl_ws/sim2real/scripts/ros2_demo_recorder.py \
+TERM=xterm ./isaaclab.sh -p /home/user/drl_s2r/scripts/ros2_demo_recorder.py \
   --task Pour-Mimic-V1-Mimic-v0 \
   --output_file /tmp/pour_one_demo.hdf5 \
   --num_demos 1 \
@@ -185,9 +185,9 @@ TERM=xterm ./isaaclab.sh -p /home/user/rl_ws/sim2real/scripts/ros2_demo_recorder
 현재 머신처럼 GPU/driver가 불안정한 경우 CPU smoke:
 
 ```bash
-cd /home/user/rl_ws/IsaacLab
+cd /home/user/learning_ws/IsaacLab
 
-TERM=xterm ./isaaclab.sh -p /home/user/rl_ws/sim2real/scripts/ros2_demo_recorder.py \
+TERM=xterm ./isaaclab.sh -p /home/user/drl_s2r/scripts/ros2_demo_recorder.py \
   --task Pour-Mimic-V1-Mimic-v0 \
   --output_file /tmp/pour_one_demo.hdf5 \
   --num_demos 1 \
@@ -293,7 +293,7 @@ PY
 1개 demo가 저장된 뒤에 실행한다.
 
 ```bash
-cd /home/user/rl_ws/IsaacLab
+cd /home/user/learning_ws/IsaacLab
 
 TERM=xterm ./isaaclab.sh -p scripts/imitation_learning/isaaclab_mimic/annotate_demos.py \
   --task Pour-Mimic-V1-Mimic-v0 \
@@ -307,7 +307,7 @@ TERM=xterm ./isaaclab.sh -p scripts/imitation_learning/isaaclab_mimic/annotate_d
 CPU smoke:
 
 ```bash
-cd /home/user/rl_ws/IsaacLab
+cd /home/user/learning_ws/IsaacLab
 
 TERM=xterm ./isaaclab.sh -p scripts/imitation_learning/isaaclab_mimic/annotate_demos.py \
   --task Pour-Mimic-V1-Mimic-v0 \
@@ -333,7 +333,7 @@ TERM=xterm ./isaaclab.sh -p scripts/imitation_learning/isaaclab_mimic/annotate_d
 annotation이 성공한 뒤에만 실행한다.
 
 ```bash
-cd /home/user/rl_ws/IsaacLab
+cd /home/user/learning_ws/IsaacLab
 
 TERM=xterm ./isaaclab.sh -p scripts/imitation_learning/isaaclab_mimic/generate_dataset.py \
   --task Pour-Mimic-V1-Mimic-v0 \

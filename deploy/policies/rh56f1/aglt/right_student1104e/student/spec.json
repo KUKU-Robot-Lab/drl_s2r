@@ -1,8 +1,8 @@
 {
  "side": "r",
  "task": "open-rh_r_aglt-play-lstm",
- "ckpt": "/home/oem/rl_ws/sim2real/deploy/policies/rh56f1/aglt/right_rcg04/nn/last_open-rh_r_aglt-lstm_ep_2800_rew_9215.9375.pth",
- "run_copy": "/home/oem/rl_ws/our_source/student_grasp/1104e_main_r/s1/run",
+ "ckpt": "/home/oem/drl_s2r/deploy/policies/rh56f1/aglt/right_rcg04/nn/last_open-rh_r_aglt-lstm_ep_2800_rew_9215.9375.pth",
+ "run_copy": "/home/oem/learning_ws/our_source/student_grasp/1104e_main_r/s1/run",
  "objects": [
   "source240_cvx",
   "source200_cvx",
@@ -182,7 +182,7 @@
  "phys": {
   "sim_substeps": "1",
   "aglt_start": "ap",
-  "ap_ckpt": "/home/oem/rl_ws/sim2real/deploy/policies/rh56f1/aglt/right_approach_ap05/nn/last_open-rh_r_aglt-lstm_ep_2300_rew_2408.0603.pth",
+  "ap_ckpt": "/home/oem/drl_s2r/deploy/policies/rh56f1/aglt/right_approach_ap05/nn/last_open-rh_r_aglt-lstm_ep_2300_rew_2408.0603.pth",
   "ap_start_frac": "1.0",
   "ap_max_steps": "900",
   "episode_length_s": "30.0",
@@ -511,7 +511,7 @@
   "contact_steps": 2,
   "tip_pen_m": 0.01
  },
- "out": "/home/oem/rl_ws/our_source/student_grasp/1104e_main_r/s1/result.json",
+ "out": "/home/oem/learning_ws/our_source/student_grasp/1104e_main_r/s1/result.json",
  "seed": 1,
  "start": "ap",
  "backend": "newton"

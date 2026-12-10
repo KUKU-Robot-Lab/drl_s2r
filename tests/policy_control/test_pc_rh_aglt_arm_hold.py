@@ -17,7 +17,7 @@ from policy_control import rh_aglt as A
 
 FIX = Path(__file__).resolve().parent / "fixtures"
 LEFT = FIX / "rh_aglt_left_i05_contract.json"
-HDGP = Path.home() / "rl_ws/hdgp/source/openarm/openarm/agnostic/tasks/rh_aglt_l/arm_action.py"
+HDGP = Path.home() / "learning_ws/drl_ws/source/openarm/openarm/agnostic/tasks/rh_aglt_l/arm_action.py"
 HOLD = {"arm_hold_rise_m": 0.07, "arm_hold_release_m": 0.03, "arm_hold_release_steps": 30}
 
 

@@ -54,15 +54,15 @@ from pathlib import Path
 # ── Fabrics 경로 ──────────────────────────────────────────────────────────────
 _SCRIPT_DIR = Path(__file__).resolve().parent
 for _p in [
-    _SCRIPT_DIR.parent.parent / "hdgp" / "source" / "FABRICS" / "src",
-    _SCRIPT_DIR.parent.parent / "repo"  / "FABRICS" / "src",
+    Path.home() / "learning_ws" / "drl_ws" / "source" / "FABRICS" / "src",
+    Path.home() / "learning_ws" / "repo" / "FABRICS" / "src",
 ]:
     if _p.exists():
         sys.path.insert(0, str(_p))
         break
 
 # ── Task 경로 ─────────────────────────────────────────────────────────────────
-_OPENARM_SRC = _SCRIPT_DIR.parent.parent / "hdgp" / "source" / "openarm"
+_OPENARM_SRC = Path.home() / "learning_ws" / "drl_ws" / "source" / "openarm"
 sys.path.insert(0, str(_OPENARM_SRC))
 
 import torch

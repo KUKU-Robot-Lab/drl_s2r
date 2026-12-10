@@ -58,7 +58,7 @@ def test_every_short_config_carries_the_same_base_pose_for_both_hands():
 
 def test_the_base_pose_sits_inside_the_vendor_limits_with_margin():
     # 09.23 실기: 한계값 그대로 지령하면 기계 끝점으로 미는 것이다 — 손가락이 꺾였다
-    prof = yaml.safe_load((SIM2REAL.parent / "robot_control/src/robot_control/profiles/openarm_tesollo.yaml").read_text())
+    prof = yaml.safe_load((SIM2REAL.parent / "robot_driver/src/robot_control/profiles/openarm_tesollo.yaml").read_text())
     lim = {j["canonical"]: (j["lower"], j["upper"]) for j in prof["joints"] if "lower" in j}
     for side in ("right", "left"):
         for j, v in _pose(CONFIGS[0], side).items():

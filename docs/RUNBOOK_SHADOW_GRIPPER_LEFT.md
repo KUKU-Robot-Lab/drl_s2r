@@ -61,11 +61,11 @@ python3 scripts/calib/cup_pose_capture.py --out logs/shadow/cup_pose.json
 #    → 학습 분포 밖이면 축 이름과 범위를 찍고 **exit 1**
 
 # ③ Isaac (5090) — 그 자리에 컵을 놓고 정책 실행
-cd ~/rl_ws/hdgp
+cd ~/learning_ws/drl_ws
 ../IsaacLab/isaaclab.sh -p scripts/probes/probe_fab_shadow_record.py \
     --checkpoint log/.../fab_test16/nn/open-grip_l_grasp_sensor_fab.pth \
     --fabrics_src /tmp/hdgp_bc86ca5/source/FABRICS/src \
-    --cup_pose ~/rl_ws/sim2real/logs/shadow/cup_pose.json \
+    --cup_pose ~/drl_s2r/logs/shadow/cup_pose.json \
     --steps 1200 --num_envs 1 --out logs/shadow/sim_perception_cup.npz
 ```
 
@@ -87,7 +87,7 @@ FABRICS 를 학습 시점으로 고정해야 한다. 저장소 사본을 쓰면 
 0.32 rad 갈린다(08.25 실측). 그래서 프로브에 `--fabrics_src` 를 준다.
 
 ```bash
-cd ~/rl_ws/hdgp
+cd ~/learning_ws/drl_ws
 git worktree add --detach /tmp/hdgp_bc86ca5 bc86ca5          # 학습 시점 FABRICS
 ../IsaacLab/isaaclab.sh -p scripts/probes/probe_fab_shadow_record.py \
     --checkpoint log/rl_games/open-grip/left/grasp-sensor-fab/fab_test16/nn/open-grip_l_grasp_sensor_fab.pth \
@@ -115,10 +115,10 @@ python3 scripts/probes/probe_fabric_deploy_parity.py --sim logs/shadow/sim_fab_t
 ## 1. 사전 점검 (하드웨어 켜기 전)
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 source /opt/ros/humble/setup.bash && . .venv/bin/activate
 python3 -m pytest tests -q -m "not gpu"             # 계약·브리지·재생 코어 (scripts/ 에는 테스트가 없다)
-python3 -m pytest ~/rl_ws/robot_control/tests -q     # 프로필·안전 게이트
+python3 -m pytest ~/robot_driver/tests -q     # 프로필·안전 게이트
 ```
 
 기록 파일이 어떤 코드로 나왔는지 확인한다 — 이 트랙은 소스가 자주 바뀐다:
@@ -209,7 +209,7 @@ python3 scripts/ops/lowlevel_check.py --robot gripper_left --group arm --execute
 
 ⚠ `l_aj_7` 은 effort 한계 7 N·m 이고 07.27 에 로터 과열(0xC)로 래치된 적이 있다. 드라이버가
 에러 니블을 버리므로 `/joint_states` 에는 절대 안 나온다 — 의심되면
-`python3 ~/rl_ws/robot_control/tools/read_motor_error.py` 로 raw CAN 을 본다.
+`python3 ~/robot_driver/tools/read_motor_error.py` 로 raw CAN 을 본다.
 
 ## 5. 실기 그림자 재생
 

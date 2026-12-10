@@ -1,7 +1,7 @@
 # 방안 1 공통 지연 학습 규격 — S2R-DELAY-1011 (2026-10-11)
 
 작성: sim2real 세션. 대상: grasping · place · locking 세션. pouring 은 제외다(10.11 사용자 결정, 아래 트랙별 메모).
-근거: `docs/reference/S2R_LATENCY_VS_REPLAY_REFS_2026-10-11.md`, 보고서 `~/rl_ws/report/plan1_latency_eli5.html`.
+근거: `docs/reference/S2R_LATENCY_VS_REPLAY_REFS_2026-10-11.md`, 보고서 `~/learning_ws/report/plan1_latency_eli5.html`.
 
 **한 줄:** 지연은 env 설정값으로 넣고, critic 정답은 critic 입력 끝에 cfg 플래그로 붙인 뒤, 지금 성공한 체크포인트에서 이어서 학습한다. actor 입력과 배포 계약은 그대로 둔다.
 

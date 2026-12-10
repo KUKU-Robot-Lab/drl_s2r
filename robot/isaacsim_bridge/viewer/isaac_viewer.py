@@ -6,7 +6,7 @@ hdgp 의 태스크 env 를 **그대로**(num_envs=1) 만들고, 정책 번들의
 `sim.render()` 만 돈다(render 가 `update_articulations_kinematic` 로 링크 자세를 갱신한다).
 ROS 는 이 프로세스에 없다(relay 가 UDP 로 넘긴다).
 
-    /home/user/rl_ws/IsaacLab/isaaclab.sh -p isaac_viewer.py            # GUI
+    /home/user/learning_ws/IsaacLab/isaaclab.sh -p isaac_viewer.py            # GUI
     ... isaac_viewer.py --headless --shot /tmp/x.png --exit_after_shot   # 검증용 한 장
 """
 
@@ -25,8 +25,8 @@ from isaaclab.app import AppLauncher
 
 HERE = Path(__file__).resolve().parent
 RL_WS = HERE.parents[3]
-HDGP = RL_WS / "hdgp"
-DEFAULT_POLICY_DIR = RL_WS / "sim2real" / "deploy" / "policies" / "dg5f_m/grasp_fj_rand/right_i01"
+HDGP = RL_WS / "learning_ws/drl_ws"
+DEFAULT_POLICY_DIR = RL_WS / "drl_s2r" / "deploy" / "policies" / "dg5f_m/grasp_fj_rand/right_i01"
 sys.path.insert(0, str(HERE))
 import packet  # noqa: E402
 
@@ -79,7 +79,7 @@ def _load_policy(policy_dir: Path) -> tuple[str, dict]:
     env_yaml = policy_dir / "params" / "env.yaml"
     if not env_yaml.is_file():
         raise FileNotFoundError(f"정책 env.yaml 없음: {env_yaml}")
-    logged = rebase_logged_paths(load_run_yaml(str(env_yaml)), workspace_root=str(RL_WS))
+    logged = rebase_logged_paths(load_run_yaml(str(env_yaml)), workspace_root=str(HDGP.parent))
     return task, logged
 
 

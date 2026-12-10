@@ -1,5 +1,5 @@
 # newton_06_l ep5000 (left 손 컵 홀더 놓기 — 10.27 사용자 결정 1 로 배포 놓기: pick_place_f_left · cocktail_1 · 2)
-- 학습: learn:place, server `~/rl_ws/hdgp/log/rl_games/open-rh/left/place/newton_06_l/nn/last_open-rh_l_place-lstm_ep_5000_rew_799.7323.pth`, ckpt md5 2c8b54650f68521fc45462e56d287366.
+- 학습: learn:place, server `~/learning_ws/drl_ws/log/rl_games/open-rh/left/place/newton_06_l/nn/last_open-rh_l_place-lstm_ep_5000_rew_799.7323.pth`, ckpt md5 2c8b54650f68521fc45462e56d287366.
 - 시작 = **이송 끝** 상태(start_bank_path 1023_grasp_bank/carry_end_rcg04_l.npz, carry_mode ready). 들기 끝에서 바로 시작하면 n05 와 반대 방향으로 분포가 어긋난다
   → 배포 계약에 ready_carry 가 있어야 하고(`--ready-carry` 없이 빌드하면 거부), 노드는 정책 전에 Mover 이송(v_max 0.0015 m/스텝 · qd_max 0.012 · carry_dz 0.085 · plan_down 0.04)을 먼저 돈다.
 - 배포 계약: `python3 deploy/policy_control/tools/build_rh_aglt_contract.py --run deploy/policies/rh56f1/place/left_n06 --attach bundle --ready-carry 600`

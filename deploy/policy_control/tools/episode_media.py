@@ -30,7 +30,7 @@ SIM2REAL = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(SIM2REAL / "scripts"))
 import run_paths  # noqa: E402
 
-REMOTE_ROOT = "rl_ws/sim2real/logs/runs"     # 카메라 PC 홈 기준 — 영상은 <YYMMDD>/vision_runs/
+REMOTE_ROOT = "drl_s2r/logs/runs"     # 카메라 PC 홈 기준 — 영상은 <YYMMDD>/vision_runs/
 PAD_S = 2.0
 #: 장면 사진 — (파일 이름, 노드, 사건, 설명)
 KEYS = (("01_start", "scene", "exit", "시작 — 홈 · 컵 배치 기록"),

@@ -90,7 +90,7 @@ if want control; then
   done
 
   # Tesollo 드라이버는 robot_control 소유. 여기서는 빌드된 install을 오버레이한다.
-  ROBOT_CONTROL_INSTALL="${ROBOT_CONTROL_INSTALL:-${REPO_DIR}/../robot_control/ros_ws/install}"
+  ROBOT_CONTROL_INSTALL="${ROBOT_CONTROL_INSTALL:-${REPO_DIR}/../robot_driver/ros_ws/install}"
   if [[ -f "${ROBOT_CONTROL_INSTALL}/dg5f_driver/share/dg5f_driver/package.xml" ]]; then
     ok "robot_control ros_ws/install (Tesollo 드라이버)"
   else
@@ -174,7 +174,7 @@ if want policy; then
   if python3 -c "
 import sys
 from pathlib import Path
-for p in [Path('${REPO_DIR}').parent / 'hdgp/source/FABRICS/src', Path('${REPO_DIR}').parent / 'repo/FABRICS/src']:
+for p in [Path('${REPO_DIR}').parent / 'learning_ws/drl_ws/source/FABRICS/src', Path('${REPO_DIR}').parent / 'repo/FABRICS/src']:
     if p.exists():
         sys.path.insert(0, str(p))
 import fabrics_sim" >/dev/null 2>&1; then

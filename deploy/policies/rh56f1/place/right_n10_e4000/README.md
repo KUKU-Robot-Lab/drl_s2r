@@ -1,5 +1,5 @@
 # newton_10_r ep4000 (right 손 컵 홀더 놓기 — ★11.02 oneshot 세팅 실기 연결, 사용자 지시 sim_e2e 경유)
-- 학습: learn:place(10.30 place_lab), 5090 `~/rl_ws/our_source/rh_aglt_runs/eval/1030_place_fresh/params/newton_10_r/last_open-rh_r_place-lstm_ep_4000_rew_710.064.pth`, ckpt md5 6aab8db69485366713397309d6ecb178.
+- 학습: learn:place(10.30 place_lab), 5090 `~/learning_ws/our_source/rh_aglt_runs/eval/1030_place_fresh/params/newton_10_r/last_open-rh_r_place-lstm_ep_4000_rew_710.064.pth`, ckpt md5 6aab8db69485366713397309d6ecb178.
 - 학습 설정이 n07 과 다른 점: 물체 1종 source240_real(object_id_obs false, 관측 one-hot 없음 → obs 92 = 91 + 래치 1) · 래치 dz 0.04 · dxy 0.012 ·
   **cup_obs_mode 'true'**(actor 컵 = 매 스텝 sim 참값, 지연 · 잡음 · 편향 0) · 뱅크가 홀더 자세를 덮음(occ_from_bank, bank_layout_shift 0.02).
 - 배포 계약: `python3 deploy/policy_control/tools/build_rh_aglt_contract.py --run deploy/policies/rh56f1/place/right_n10_e4000 --checkpoint nn/last_open-rh_r_place-lstm_ep_4000_rew_710.064.pth --attach bundle --ready-carry 600`

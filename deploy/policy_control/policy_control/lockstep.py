@@ -273,7 +273,7 @@ def _build_stages(contract, robot_cfg, policy, fabric, table, fk, decoder, max_g
     """팔은 fabric(`FabricCore.side`) 이 정한다 — FK·디코더도 같은 팔로 만든다."""
     side = fabric.side
     if fk is None:
-        fk = make_fk(contract, rl_ws=_paths.RL_WS, palm_pose_fn=fabric.palm_pose, tips_fn=fabric.tips, side=side)
+        fk = make_fk(contract, home=_paths.RL_WS, palm_pose_fn=fabric.palm_pose, tips_fn=fabric.tips, side=side)
     if decoder is None:
         decoder = make_decoder(contract, side=side, hand_soft_limits=side_soft_limits(contract, side))
     return (ObsStage(contract, robot_cfg, fk, max_gap_ticks=max_gap_ticks), PolicyStage(policy),

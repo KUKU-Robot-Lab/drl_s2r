@@ -111,7 +111,7 @@ from touch_probe import (BASE_S, E0_SETTLE_MAX_S, E0_WIN_S, FORCE_G, INDEX_JF, I
 S2R = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(S2R / "scripts"))
 import run_paths  # noqa: E402
-URDF_DEFAULT = Path.home() / "rl_ws/hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF_DEFAULT = Path.home() / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 CONTRACT = S2R / "logs/policy/asset_openarm_rh56f1_bi_rl/deploy_contract.json"   # home_arm(plan_touch 와 같은 홈)
 BOARD_DIR = S2R / "logs/analysis/fk_touch_probe_1105"                           # plan_board.board_pose(--board_npz 때만 import)
 POINT = (1.57, 0.0, 0.0, 1.4, 1.4, 1.4)        # 검지만 편 손(holes.POINT · plan_touch 손)

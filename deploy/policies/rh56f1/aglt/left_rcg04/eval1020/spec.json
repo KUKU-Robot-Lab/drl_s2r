@@ -1,8 +1,8 @@
 {
  "side": "l",
  "task": "open-rh_l_aglt-play-lstm",
- "ckpt": "/home/oem/rl_ws/hdgp/log/rl_games/open-rh/left/aglt/rcg_04_nl/nn/last_open-rh_l_aglt-lstm_ep_2900_rew_10490.054.pth",
- "run_copy": "/home/oem/rl_ws/our_source/rh_aglt_runs/eval/1020_rcg04_grid/ap_l/s1/run",
+ "ckpt": "/home/oem/learning_ws/drl_ws/log/rl_games/open-rh/left/aglt/rcg_04_nl/nn/last_open-rh_l_aglt-lstm_ep_2900_rew_10490.054.pth",
+ "run_copy": "/home/oem/learning_ws/our_source/rh_aglt_runs/eval/1020_rcg04_grid/ap_l/s1/run",
  "objects": [
   "source240_cvx",
   "source200_cvx",
@@ -182,7 +182,7 @@
  "phys": {
   "sim_substeps": "1",
   "aglt_start": "ap",
-  "ap_ckpt": "/home/oem/rl_ws/our_source/policy/ap_05_l_ep2600/nn/last_open-rh_l_aglt-lstm_ep_2600_rew_2399.0876.pth",
+  "ap_ckpt": "/home/oem/learning_ws/our_source/policy/ap_05_l_ep2600/nn/last_open-rh_l_aglt-lstm_ep_2600_rew_2399.0876.pth",
   "ready_pre_phi_jitter_deg": "0.0"
  },
  "tol": 0.02,
@@ -514,7 +514,7 @@
   "contact_steps": 2,
   "tip_pen_m": 0.01
  },
- "out": "/home/oem/rl_ws/our_source/rh_aglt_runs/eval/1020_rcg04_grid/ap_l/s1/result.json",
+ "out": "/home/oem/learning_ws/our_source/rh_aglt_runs/eval/1020_rcg04_grid/ap_l/s1/result.json",
  "seed": 1,
  "start": "ap",
  "backend": "newton"

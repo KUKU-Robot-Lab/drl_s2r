@@ -1,6 +1,6 @@
 """head_depth_node 가 hdgp real_depth.py(고정 커밋 사본)의 블록 중앙값 · K 축소를 그대로 쓰는지(rclpy 없이).
 
-hdgp git 저장소(HDGP_DIR, 기본 ~/rl_ws/hdgp)가 없으면 건너뛴다. 있는데 커밋 · md5 핀이 어긋나면 실패한다.
+hdgp git 저장소(HDGP_DIR, 기본 ~/learning_ws/drl_ws)가 없으면 건너뛴다. 있는데 커밋 · md5 핀이 어긋나면 실패한다.
 """
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ from policy_control import policy_registry as R
 
 SIM2REAL = Path(__file__).resolve().parents[2]
 AGLT_ENV = {"profile_name": "rh56f1_right", "cup_scale": 0.65, "tol_start": 0.1, "tol_floor": 0.02, "hold_steps": 10,
-            "reward_code_path": "/home/oem/rl_ws/hdgp/reward_gen/rh_aglt_r/iter_10/compute_reward.py"}
+            "reward_code_path": "/home/oem/learning_ws/drl_ws/reward_gen/rh_aglt_r/iter_10/compute_reward.py"}
 
 
 def mk(root: Path, pid: str, task: str, side: str, env: dict, *, ckpt: str = "last_x_ep_2600_rew_1.0.pth",

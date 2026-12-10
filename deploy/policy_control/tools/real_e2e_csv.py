@@ -16,7 +16,7 @@
 signals 는 10.25 실행기부터 jsonl 에 남는다 — 그 전 기록은 place_ok · carry_* 가 빈 칸이다.
 
   python3 deploy/policy_control/tools/real_e2e_csv.py logs/runs/261026/episode/*_pick_place_f_right --out <csv>
-  (--out 없으면 ~/rl_ws/our_source/rh_aglt_runs/real/<첫 날짜>_e2e/episodes.csv)
+  (--out 없으면 ~/learning_ws/our_source/rh_aglt_runs/real/<첫 날짜>_e2e/episodes.csv)
 """
 from __future__ import annotations
 
@@ -156,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     if not runs:
         raise SystemExit("에피소드 폴더가 없다")
     rows = [row_of(r, a.seed0 + i, a.cond, a.latch, a.layout) for i, r in enumerate(runs)]
-    out = a.out or (Path.home() / "rl_ws/our_source/rh_aglt_runs/real" / f"{str(rows[0]['env'])[:8]}_e2e" / "episodes.csv")
+    out = a.out or (Path.home() / "learning_ws/our_source/rh_aglt_runs/real" / f"{str(rows[0]['env'])[:8]}_e2e" / "episodes.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=COLS)

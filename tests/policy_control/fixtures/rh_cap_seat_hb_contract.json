@@ -182,7 +182,7 @@
   "grade_perfect_tilt_deg": 5.0,
   "seat_still_speed": 0.02,
   "grasp_min_others": 2,
-  "cap_json": "/home/user/rl_ws/hdgp/assets/cyl_cap/shaker_pair_donut12/cap_c6.json",
+  "cap_json": "/home/user/learning_ws/drl_ws/assets/cyl_cap/shaker_pair_donut12/cap_c6.json",
   "seat_offset": 0.0783400845479437,
   "cap_z_bottom": -0.015,
   "cap_z_under": 0.006659915452056307,

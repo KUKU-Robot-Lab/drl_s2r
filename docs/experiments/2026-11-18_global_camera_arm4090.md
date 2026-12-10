@@ -18,7 +18,7 @@ arm4090 에 D435i 가 두 대 붙었다. 이 문서는 다음 세션에서 사�
 
 ```bash
 ssh arm4090
-cd ~/rl_ws/sim2real && git pull --ff-only && git log --oneline -1    # laptop HEAD 와 같은지 본다
+cd ~/drl_s2r && git pull --ff-only && git log --oneline -1    # laptop HEAD 와 같은지 본다
 source scripts/vision/common.sh                                      # 도메인 · LAN 프로필. 안 하면 토픽이 안 보인다
 nvidia-smi --query-compute-apps=pid,used_memory --format=csv          # FP++ 컨테이너가 쓰는 GPU 확인(읽기만)
 ```

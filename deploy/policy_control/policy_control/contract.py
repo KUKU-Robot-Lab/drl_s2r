@@ -185,7 +185,7 @@ class PdCfg:
 
 @dataclass(frozen=True)
 class AssetInfo:
-    """Which robot the contract drives (``hdgp/assets/robot/<name>``); paths relative to rl_ws."""
+    """Which robot the contract drives (``hdgp/assets/robot/<name>``); paths relative to home (~), legacy heads via _paths.ws_path."""
     name: str
     urdf: str
     manifest: str

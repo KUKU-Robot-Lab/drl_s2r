@@ -7,7 +7,7 @@
 ## 시작
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 deploy/s2r_console/tools/console.sh --profile dg5f_m_real --operator <이름>
 ```
 

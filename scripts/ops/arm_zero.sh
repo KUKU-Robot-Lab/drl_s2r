@@ -3,7 +3,7 @@
 set -eo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 source /opt/ros/humble/setup.bash
-source "$ROOT/../robot_control/ros_ws/install/setup.bash"
+source "$ROOT/../robot_driver/ros_ws/install/setup.bash"
 export ROS_DOMAIN_ID=50
 PY=${ARM_ZERO_PYTHON:-$HOME/.cache/arm-zero/venv/bin/python}
 if [ ! -x "$PY" ]; then

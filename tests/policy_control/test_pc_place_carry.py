@@ -215,7 +215,7 @@ def _build_with(tmp_path, extra: dict):
     env_p.write_text(env_p.read_text() + "".join(f"{k}: {v}\n" for k, v in extra.items()))
     from policy_control.pour_profiles import load_profile
     from policy_control import _paths
-    return P.build(dst, pth, load_profile(_paths.RL_WS / "hdgp", "rh56f1_right"), URDF, asset="openarm_rh56f1_bi_rl")
+    return P.build(dst, pth, load_profile(_paths.RL_WS / "learning_ws/drl_ws", "rh56f1_right"), URDF, asset="openarm_rh56f1_bi_rl")
 
 
 def test_the_builder_copies_every_carry_key_from_the_dump(tmp_path):

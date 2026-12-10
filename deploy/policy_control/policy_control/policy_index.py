@@ -222,7 +222,7 @@ def _play_section(entries: Iterable[R.Entry]) -> list[str]:
     out = ["## sim 에서 개별 실행(비교 분석)", "",
            "hdgp 에서 play 로 돌린다. 체크포인트 옆 `params/` 를 play 가 복원하므로 학습 때 env(물체 · FP++ · 지연)가 그대로 선다. "
            "학습이 도는 GPU 에는 올리지 않는다(nvidia-smi 확인). 결정론 평가는 그 정책을 학습한 호스트에서 한다.", "",
-           "```bash", "cd ~/rl_ws/hdgp"]
+           "```bash", "cd ~/learning_ws/drl_ws"]
     for e in entries:
         ck = e.checkpoint or str((e.card or {}).get("checkpoint") or "")
         task = str((e.card or {}).get("task", ""))
@@ -230,7 +230,7 @@ def _play_section(entries: Iterable[R.Entry]) -> list[str]:
             out.append(f"# {e.id}: 한 벌(런별 params) — params/<체크포인트>/ 를 런 폴더 모양으로 옮겨서 돌린다")
             continue
         out.append(f"python scripts/reinforcement_learning/rl_games/play.py --task {play_task(task)} --headless "
-                   f"--num_envs 64 --seed 42 --checkpoint ~/rl_ws/sim2real/deploy/policies/{e.id}/nn/{ck}")
+                   f"--num_envs 64 --seed 42 --checkpoint ~/drl_s2r/deploy/policies/{e.id}/nn/{ck}")
     return out + ["```", ""]
 
 

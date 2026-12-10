@@ -3,7 +3,7 @@ task: open-rh_r_place-lstm
 side: right
 checkpoint: last_open-rh_r_place-lstm_ep_2000_rew_776.9702.pth
 md5: 4afccc50cd87d7592689b2e036b42c77
-source: server:/home/oem/rl_ws/hdgp/log/rl_games/open-rh/right/place/newton_07_r/nn/last_open-rh_r_place-lstm_ep_2000_rew_776.9702.pth
+source: server:/home/oem/learning_ws/drl_ws/log/rl_games/open-rh/right/place/newton_07_r/nn/last_open-rh_r_place-lstm_ep_2000_rew_776.9702.pth
 summary: 놓기 정책 newton_07_r — 이송 끝(ready_carry 600) 출발, 놓기 노드가 정책 전에 Mover 로 홀더 위까지 옮긴 뒤 놓고 팔을 뺀다 · 물체 3종
 status: candidate
 eval: 'learn:e2e-aglt sim A1 배치(server eval/1027_a1: ap05 → rcg04 → lift_hold 30 → ready_carry → right_n07) 92.6 %'

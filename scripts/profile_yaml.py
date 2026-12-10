@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-DEFAULT_PROFILE = Path("/home/user/rl_ws/robot_control/src/robot_control/profiles/openarm_tesollo.yaml")
+DEFAULT_PROFILE = Path("/home/user/robot_driver/src/robot_control/profiles/openarm_tesollo.yaml")
 
 
 @dataclass(frozen=True)

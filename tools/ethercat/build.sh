@@ -1,9 +1,9 @@
 #!/bin/bash
-# SOEM v1.4.0(사용자 빌드 ~/rl_ws/SOEM) 에 링크한다. 실행에는 cap_net_raw 가 필요하다(운영자가 setcap).
+# SOEM v1.4.0(사용자 빌드 ~/learning_ws/SOEM) 에 링크한다. 실행에는 cap_net_raw 가 필요하다(운영자가 setcap).
 # /etc/sudoers.d/rh56f1-setcap 은 마스터 한 파일에 대해 정확히 아래 명령만 NOPASSWD 로 허용한다
 # (인자 글자까지 같아야 맞는다: /usr/sbin/setcap cap_net_raw,cap_net_admin=eip <절대경로>).
 set -e
-SOEM=${SOEM:-$HOME/rl_ws/SOEM}
+SOEM=${SOEM:-$HOME/learning_ws/SOEM}
 cd "$(dirname "$0")"
 INC=(-I"$SOEM/soem" -I"$SOEM/osal" -I"$SOEM/osal/linux" -I"$SOEM/oshw/linux")
 SETCAP=/usr/sbin/setcap

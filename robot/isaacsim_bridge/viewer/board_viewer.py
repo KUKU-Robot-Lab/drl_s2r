@@ -14,7 +14,7 @@
 (태스크 env 를 쓰지 않는다). 홀더 자리 = config/cup_holder_poses_5090_v1.yaml(실측). 로봇 루트 = 원점 = base.
 물리는 진행하지 않는다: sim.reset 뒤 관절 상태 쓰기 → sim.forward(운동학만) → sim.render 만 돈다(hdgp sim_video/kit_render 와 같은 방식).
 
-    ~/rl_ws/IsaacLab/isaaclab.sh -p board_viewer.py                    # GUI(DISPLAY), 마우스로 시점 돌리기
+    ~/learning_ws/IsaacLab/isaaclab.sh -p board_viewer.py                    # GUI(DISPLAY), 마우스로 시점 돌리기
     ... board_viewer.py --shot out.png --max_seconds 40                # 첫 패킷 3 s 뒤 뷰포트 한 장
 """
 
@@ -34,8 +34,8 @@ from isaaclab.app import AppLauncher
 
 HERE = Path(__file__).resolve().parent
 RL_WS = HERE.parents[3]
-S2R = RL_WS / "sim2real"
-ASSETS = RL_WS / "hdgp" / "assets"
+S2R = RL_WS / "drl_s2r"
+ASSETS = RL_WS / "learning_ws/drl_ws" / "assets"
 ROBOT_USD = ASSETS / "robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.usd"
 ROBOT_URDF = ROBOT_USD.with_suffix(".urdf")
 TABLE_USD = ASSETS / "simulation_setting/env_v1/usd/env_v1.usda"
@@ -90,7 +90,7 @@ def _xyz(s: str) -> tuple:
 
 def _hdgp_mimic():
     """hdgp rh_aglt_r/mimic.py(표준 라이브러리만) — 패키지 init 을 거치지 않게 파일로 읽는다."""
-    path = RL_WS / "hdgp/source/openarm/openarm/agnostic/tasks/rh_aglt_r/mimic.py"
+    path = RL_WS / "learning_ws/drl_ws/source/openarm/openarm/agnostic/tasks/rh_aglt_r/mimic.py"
     spec = importlib.util.spec_from_file_location("_rh_mimic", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

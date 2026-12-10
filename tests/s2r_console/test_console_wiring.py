@@ -123,7 +123,7 @@ def test_a_script_command_gives_its_flags_and_ros_parameters():
 def test_an_ssh_wrapped_script_is_read_like_a_local_one_and_remembers_its_host():
     """★10.30 arm_v2: 목 드라이버가 4090 에서 ssh -tt 로 돌고 토픽은 랜 DDS 로 온다 — 저쪽 명령 줄을 낱말로 풀어 같은 꼴로 읽는다."""
     head = parse_cmd(("ssh", "-tt", "-o", "BatchMode=yes", "arm4090",
-                      "cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 "
+                      "cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 "
                       "python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1.yaml --port /dev/u2d2 --baud 1000000",
                       "--ids", "1,2"))
     assert head.name == "head_joint_publisher.py" and head.args["ssh_host"] == "arm4090"

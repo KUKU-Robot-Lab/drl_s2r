@@ -2,10 +2,10 @@
 
 ## 먼저 확인할 위치
 
-- **작업 worktree:** `/home/user/rl_ws/wt_console_rg3`
+- **작업 worktree:** `/home/user/learning_ws/wt_console_rg3`
 - **브랜치:** `feat/s2r-console-workspace`
 - 기준 커밋: `9dd4887`. 최종 상태는 `git status --short`와 `git log -8 --oneline`으로 확인한다.
-- **원본 `/home/user/rl_ws/sim2real/main`에는 사용자 작업이 있다.** 이 작업을 원본에 덮어쓰거나 임의로 병합하지 않는다.
+- **원본 `/home/user/drl_s2r/main`에는 사용자 작업이 있다.** 이 작업을 원본에 덮어쓰거나 임의로 병합하지 않는다.
 - 원본에 이미 있던 변경: `hand_block.py`, `pour_fj_node.py`, `rh_aglt.py`, `rh_place.py`, 별도 정책 로그와 `test_pc_hand_block_judge.py`. 콘솔 개편 범위와 분리한다.
 - 운용 설명: `deploy/s2r_console/README.md`.
 
@@ -72,7 +72,7 @@ FPP 수신 시각이 아니라 **원본 획득 stamp**를 기준으로 이전 �
 - 시스템 SciPy/NumPy와 requests 의존성 버전 경고가 있다.
 
 ```bash
-cd /home/user/rl_ws/wt_console_rg3
+cd /home/user/learning_ws/wt_console_rg3
 pytest -q tests/s2r_console tests/test_object_registry.py tests/test_head_home.py
 python3 scripts/ops/make_rh56f1_missions.py --check
 node --check deploy/s2r_console/s2r_console/web/console.js

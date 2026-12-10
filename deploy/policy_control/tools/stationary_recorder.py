@@ -136,9 +136,9 @@ def main() -> int:
     if os.environ.get("ROS_DOMAIN_ID", "") in ("", "0"):
         parser.error("ROS_DOMAIN_ID must be explicitly nonzero")
     out = args.out.resolve()
-    workspace = Path.home() / "rl_ws"
-    if not out.is_relative_to(workspace):
-        parser.error(f"output must remain under {workspace}")
+    roots = (Path(__file__).resolve().parents[3], Path.home() / "learning_ws")   # 12.10 개편: drl_s2r 는 홈 바로 아래
+    if not any(out.is_relative_to(r) for r in roots):
+        parser.error(f"output must remain under {roots[0]} or {roots[1]}")
 
     # Imports are intentionally after --selftest and argument checks.
     import rclpy

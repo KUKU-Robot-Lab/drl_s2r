@@ -6,8 +6,8 @@
 
 - OS: Ubuntu
 - ROS 2: Humble
-- 워크스페이스: `/home/user/rl_ws/sim2real`
-- 패키지 경로: `/home/user/rl_ws/sim2real/test_gui`
+- 워크스페이스: `/home/user/drl_s2r`
+- 패키지 경로: `/home/user/drl_s2r/test_gui`
 
 ## 1. 준비 사항
 
@@ -32,14 +32,14 @@ source /opt/ros/humble/setup.bash
 예시:
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 unzip /home/user/Downloads/test_gui.zip
 ```
 
 압축 해제 후 최종 구조:
 
 ```text
-/home/user/rl_ws/sim2real/test_gui
+/home/user/drl_s2r/test_gui
 ├── CMakeLists.txt
 ├── package.xml
 ├── launch/
@@ -58,7 +58,7 @@ unzip /home/user/Downloads/test_gui.zip
 워크스페이스 루트에서 빌드합니다.
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 colcon build --packages-select test_gui
 ```
@@ -66,7 +66,7 @@ colcon build --packages-select test_gui
 빌드가 끝나면 overlay 환경을 불러옵니다.
 
 ```bash
-source /home/user/rl_ws/sim2real/install/setup.bash
+source /home/user/drl_s2r/install/setup.bash
 ```
 
 ## 4. 실행
@@ -74,7 +74,7 @@ source /home/user/rl_ws/sim2real/install/setup.bash
 다음 명령으로 GUI를 실행합니다.
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 launch test_gui gui.launch.py

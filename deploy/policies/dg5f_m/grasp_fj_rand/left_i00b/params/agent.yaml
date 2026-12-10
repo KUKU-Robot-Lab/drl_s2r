@@ -41,7 +41,7 @@ params:
       concat_input: false
       concat_output: false
   load_checkpoint: true
-  load_path: /home/user/rl_ws/our_source/fj_t2r_init/fj_randL_i00_best_pre_crash.pth
+  load_path: /home/user/learning_ws/our_source/fj_t2r_init/fj_randL_i00_best_pre_crash.pth
   config:
     name: open-short_l_grasp_fj_t2r_rand-lstm
     env_name: rlgpu
@@ -108,5 +108,5 @@ params:
       deterministic: true
       games_num: 100000
       print_stats: true
-    train_dir: /home/user/rl_ws/hdgp/log/rl_games/open-short/left/grasp-fj-t2r-rand
+    train_dir: /home/user/learning_ws/drl_ws/log/rl_games/open-short/left/grasp-fj-t2r-rand
     full_experiment_name: fj_randL_i00b

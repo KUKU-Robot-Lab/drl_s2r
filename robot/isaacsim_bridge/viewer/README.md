@@ -10,7 +10,7 @@ rviz 대신 Isaac Sim 에서 **정책 학습 장면**(로봇 자산·테이블·
 ## 실행
 
 ```bash
-cd /home/user/rl_ws/sim2real/robot/isaacsim_bridge/viewer
+cd /home/user/drl_s2r/robot/isaacsim_bridge/viewer
 ROS_DOMAIN_ID=126 ./run_viewer.sh                       # 둘 다 띄움(GUI). 창을 닫거나 Ctrl-C 면 relay 도 같이 끝난다
 ROS_DOMAIN_ID=126 ./run_viewer.sh --cup cup_big_s115    # 컵 종 바꾸기(기본 cup_big_s100 = 실물 빨간 컵)
 ```
@@ -23,7 +23,7 @@ source /opt/ros/humble/setup.bash
 ROS_DOMAIN_ID=126 python3 joint_state_relay.py --port 47811
 
 # 터미널 2 — 뷰어 (ROS 를 source 하지 않은 셸)
-/home/user/rl_ws/IsaacLab/isaaclab.sh -p isaac_viewer.py --port 47811
+/home/user/learning_ws/IsaacLab/isaaclab.sh -p isaac_viewer.py --port 47811
 # 검증용 한 장: ... isaac_viewer.py --headless --shot /tmp/view.png --exit_after_shot
 ```
 
@@ -47,5 +47,5 @@ ROS_DOMAIN_ID=126 python3 joint_state_relay.py --port 47811
 ## 시험
 
 ```bash
-cd /home/user/rl_ws/sim2real && python3 -m pytest tests/isaacsim_viewer -q
+cd /home/user/drl_s2r && python3 -m pytest tests/isaacsim_viewer -q
 ```

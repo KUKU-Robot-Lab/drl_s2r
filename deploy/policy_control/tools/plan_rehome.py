@@ -26,9 +26,9 @@ RL_WS = SIM2REAL.parent
 #: rh56f1 = 미션 저장 홈 경로(paths/home_rh56f1_*.npz)를 만든 것과 같은 세계(10.04 에피소드 실행기 궤적).
 ROBOTS = {
     "dg5f": [],
-    "rh56f1": ["--urdf", str(RL_WS / "hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"),
+    "rh56f1": ["--urdf", str(RL_WS / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"),
                "--contract", str(SIM2REAL / "logs/policy/asset_openarm_rh56f1_bi_rl/deploy_contract.json"),
-               "--profile", str(RL_WS / "robot_control/src/robot_control/profiles/openarm_rh56f1.yaml"),
+               "--profile", str(RL_WS / "robot_driver/src/robot_control/profiles/openarm_rh56f1.yaml"),
                # 10.17 정책 폴더(right_cyl60g) 대신 설정 사본 — 같은 파일(git HEAD 4ae16f7), 정책을 지워도 홈 복귀가 막히지 않게
                "--env-yaml", str(SIM2REAL / "deploy/policy_control/config/home_path/rh56f1_world_env.yaml"),
                "--pd-config", str(SIM2REAL / "deploy/policy_control/config/pd_rh56f1.yaml")],

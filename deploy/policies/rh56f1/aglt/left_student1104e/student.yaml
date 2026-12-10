@@ -25,5 +25,5 @@ hdgp:
   snapshot_cfg: deploy/policy_control/config/hdgp_student_snapshot.yaml
 source:
   host: server
-  run: ~/rl_ws/our_source/student_grasp/1104e_main_l/s1
+  run: ~/learning_ws/our_source/student_grasp/1104e_main_l/s1
   spec: student/spec.json

@@ -10,7 +10,7 @@
   · T_in 기본값 = e2e 잡기→이송 짝(grasp2tilt grasps<컵>) 중 손마다 중앙값에 가장 가까운 짝(실측 파지가 없을 때 쓴다).
   · ref_* = 위 입력 + 홀더 yaml 로 푼 기준 궤적(계획기 동등성 검사용).
 
-    PYTHONPATH=source/openarm:scripts/tools/tilt_newton ~/rl_ws/IsaacLab3/.venv/bin/python <이 파일> --out /tmp/traj_v10
+    PYTHONPATH=source/openarm:scripts/tools/tilt_newton ~/learning_ws/IsaacLab3/.venv/bin/python <이 파일> --out /tmp/traj_v10
 """
 from __future__ import annotations
 
@@ -24,9 +24,9 @@ import sys
 import numpy as np
 
 HOME = os.path.expanduser("~")
-I = f"{HOME}/rl_ws/videos/pour/_work/cma_ts/inputs"
-TR = f"{HOME}/rl_ws/our_source/tilt_rl"
-G2T = f"{HOME}/rl_ws/our_source/rh_aglt_runs/eval/1026_grasp2tilt"
+I = f"{HOME}/learning_ws/videos/pour/_work/cma_ts/inputs"
+TR = f"{HOME}/learning_ws/our_source/tilt_rl"
+G2T = f"{HOME}/learning_ws/our_source/rh_aglt_runs/eval/1026_grasp2tilt"
 CUPS = {
     "240": {"params": f"{TR}/v10/cma240/final_params.json", "cma_grasps": f"{TR}/v9/cma240/grasps", "e2e_grasps": f"{G2T}/grasps240"},
     "200": {"params": f"{TR}/v10b/final_params_200.json", "cma_grasps": f"{TR}/v9/cma200/grasps", "e2e_grasps": f"{G2T}/grasps200"},
@@ -70,7 +70,7 @@ def nominal_pair(Tr, Tl) -> int:
 def main() -> int:
     global HDGP
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
-    ap.add_argument("--hdgp", default=f"{HOME}/rl_ws/hdgp")
+    ap.add_argument("--hdgp", default=f"{HOME}/learning_ws/drl_ws")
     ap.add_argument("--holders", default=f"{I}/cup_holder_poses_5090_v1.yaml", help="기준 궤적용(sim grasp2tilt 와 같은 옛 배치)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

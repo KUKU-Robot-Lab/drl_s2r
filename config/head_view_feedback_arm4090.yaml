@@ -91,7 +91,7 @@ ref_tol_anchor_mm: 3.0
 ref_tol_anchor_deg: 0.3
 # sim 카메라 숙임(참고로만 찍는다, 판정은 r20u5 기준): hdgp scripts/tools/e2e_chain/cocktail/headcam.py
 #   --static config/global_camera_extrinsics_arm4090.yaml(10.27 home) --static_rel -20,-5(URDF 목 FK 근사, 보정 없음)
-#   → ~/rl_ws/videos/cocktail_1028_b/headcam_static/headcam_1028.json static_dpan-20_dtilt-5(sim_e2e camset 후보) 숙임.
+#   → ~/learning_ws/videos/cocktail_1028_b/headcam_static/headcam_1028.json static_dpan-20_dtilt-5(sim_e2e camset 후보) 숙임.
 #   r20u5 숙임(HEAD 68.03° · 11.03 작업 트리 68.25°)과의 차는 10.28 볼트 맞춤 잔차다.
 # ★11.17 사용자 "sim-> m1117로 교체": sim 머리 카메라도 m1117 외부 파라미터를 쓰므로 sim 숙임 = m1117 숙임(69.807).
 #   옛 값 67.674(위 10.27 home + FK 근사)는 m1117 과 2.13° 차라 view_check_tol_deg 1.0 을 넘었다.

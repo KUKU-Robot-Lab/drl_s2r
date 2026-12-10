@@ -80,7 +80,7 @@ aliases:
 - 발행 `/perception/status` (`std_msgs/String`, JSON, 1 Hz):
   `{"camera_hz":29.9,"objects":{"shaker_closed":{"container":"Up 43s","pose_age_s":0.08}},
     "viewer":true,"error":null}`. pose_age 는 노드 3 이 발행하는 `/objects/<name>/pose` 로 잰다.
-- 원격 실행: `ssh vision-3090 'bash ~/rl_ws/sim2real/scripts/vision/<script> ...'`. 뷰어는
+- 원격 실행: `ssh vision-3090 'bash ~/drl_s2r/scripts/vision/<script> ...'`. 뷰어는
   `DISPLAY=:0` 으로 vision-3090 모니터에 cv2 창을 띄우고 MJPEG 8080 도 함께 켠다.
 - 실패 처리: ssh 비정상 종료·컨테이너 즉사(`docker ps` 에서 사라짐)는 status `error` 에 원인 문자열,
   로거 error. 조용히 재시도하지 않는다(사용자가 다시 start).
@@ -113,7 +113,7 @@ aliases:
 - `fpp_up.sh <name> <yaml>` / `fpp_down.sh [name|all]` — 오늘 검증한 `/tmp/run_fpp_shaker.sh` 의 인자화
 - `viewer_up.sh` / `viewer_down.sh` — `cup_view_stream.py`(현재 `/tmp` 에만 존재) 를 repo 로 옮겨 실행
 - `status.sh` — `docker ps` + 카메라 hz 를 JSON 한 줄로
-- 배포: vision-3090 의 `~/rl_ws/sim2real` 은 같은 git 저장소이므로 `git pull` 로 동기화.
+- 배포: vision-3090 의 `~/drl_s2r` 은 같은 git 저장소이므로 `git pull` 로 동기화.
   yaml 은 런처가 매번 scp 한다(레지스트리가 진실원천).
 
 ## 데이터 흐름

@@ -1,7 +1,7 @@
 # fake 플랜트(도메인 99) 전용: pd_left.yaml 과 동일하되 execute true.
 # pd 노드 설정 — 좌팔(OpenArm 좌 + 스톡 그리퍼, 계약 logs/policy/left_v2B25). 플랜 §4.4.
 # 모든 숫자 knob 은 여기 있다. 태스크 값(홈·게인·droop gain/limit·vel_ff_scale)은 계약에서 읽는다.
-# 상대 경로는 rl_ws 루트 기준.
+# 상대 경로는 홈(~) 기준(옛 최상위 이름은 _paths.ws_path 가 새 배치로 옮긴다).
 side: left
 execute: true                  # ★fake 플랜트 전용 사본 — 실기 yaml(pd_left.yaml)은 false
 pd_hz: 100.0                   # 재발행 주기
@@ -23,7 +23,7 @@ settle:
 gravity:
   mode: integral_droop         # 계약과 같아야 한다(gain/limit 은 계약 pd.gravity)
 gains:
-  yaml: urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml
+  yaml: r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml
   accept_sim_mismatch: false
 thermal:                       # |effort| > effort_nm 인 시간이 act_sec 누적되면 HOLD
   - {joint: l_aj_7, effort_nm: 5.0, act_sec: 300}

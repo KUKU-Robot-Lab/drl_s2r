@@ -19,7 +19,7 @@ SIM2REAL = Path(__file__).resolve().parents[2]
 LEFT_RUN = SIM2REAL / "logs/policy/left_v2B25"
 RIGHT_RUN = SIM2REAL / "logs/policy/right_g1"
 D3_RUN = SIM2REAL / "logs/policy/right_d3"
-GAINS = SIM2REAL.parent / "urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml"
+GAINS = SIM2REAL.parent / "r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml"
 
 needs_left = pytest.mark.skipif(not (LEFT_RUN / "nn").exists(), reason="left_v2B25 run dir 없음")
 needs_right = pytest.mark.skipif(not (RIGHT_RUN / "nn").exists(), reason="right_g1 run dir 없음")

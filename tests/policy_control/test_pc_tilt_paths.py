@@ -292,8 +292,8 @@ def test_eval_record_judges_with_the_d4_rule_and_numbers_the_trials(tmp_path):
 
 
 def test_d4_success_numbers_match_the_training_run_when_it_is_here():
-    cands = [Path(p).expanduser() for p in ("~/rl_ws/our_source/policy/pour_res_s2h4_ep5000/params/env.yaml",
-                                             "~/rl_ws/s2r_2nd/replay_chain/pour/ref/d4/params/env.yaml")]   # arm4090 · 로컬 사본
+    cands = [Path(p).expanduser() for p in ("~/learning_ws/our_source/policy/pour_res_s2h4_ep5000/params/env.yaml",
+                                             "~/learning_ws/s2r_2nd/replay_chain/pour/ref/d4/params/env.yaml")]   # arm4090 · 로컬 사본
     env = next((p for p in cands if p.is_file()), None)
     if env is None:
         pytest.skip("D4 params 가 이 호스트에 없다")

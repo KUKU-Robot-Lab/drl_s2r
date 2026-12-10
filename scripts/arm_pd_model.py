@@ -26,7 +26,7 @@ NUM_ARM_DOF = 7
 CONTROL_HZ = 60.0
 
 _WS_ROOT = Path(__file__).resolve().parent.parent.parent
-CALIB_JSON = _WS_ROOT / "hdgp/log/logs/r2s_autotune/results/right_arm_best_calibration.json"
+CALIB_JSON = _WS_ROOT / "learning_ws/drl_ws/log/logs/r2s_autotune/results/right_arm_best_calibration.json"
 
 # 관절군 → 팔 관절 인덱스 (r2s 캘리브의 그룹 정의)
 ARM_GROUPS = (("arm_proximal", (0, 1, 2)), ("arm_elbow", (3,)), ("arm_wrist", (4, 5, 6)))

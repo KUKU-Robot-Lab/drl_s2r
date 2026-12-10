@@ -182,8 +182,8 @@ def start_console(profile: str, log: Path, api: Api) -> None:
     # 콘솔이 띄우는 손 드라이버 · pd launch 는 이 셸의 환경을 물려받는다 — 오버레이가 없으면 그 단계에서 바로 죽는다
     missing = [p for p in ("rh56f1_interfaces", "policy_control") if importlib.util.find_spec(p) is None]
     if missing:
-        raise BringupError(f"{', '.join(missing)} 를 못 찾는다 — 먼저 `source ~/rl_ws/robot_control/ros_ws/install/setup.bash"
-                           f" && source ~/rl_ws/sim2real/install/setup.bash` 뒤 다시 실행")
+        raise BringupError(f"{', '.join(missing)} 를 못 찾는다 — 먼저 `source ~/robot_driver/ros_ws/install/setup.bash"
+                           f" && source ~/drl_s2r/install/setup.bash` 뒤 다시 실행")
     log.parent.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [str(SIM2REAL / "deploy/s2r_console"), os.environ.get("PYTHONPATH")]))}
     with open(log, "ab") as f:

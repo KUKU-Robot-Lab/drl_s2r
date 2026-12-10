@@ -25,7 +25,7 @@ LEFT_CONTRACT = SIM2REAL / "logs/policy/left_v2B25/deploy_contract.json"
 RIGHT_CONTRACT = SIM2REAL / "logs/policy/right_g1/deploy_contract.json"
 # 11.08 사용자가 지운 파일 — 없으면 skip
 gone_LEFT_CONTRACT = pytest.mark.skipif(not LEFT_CONTRACT.exists(), reason="deleted by user 11.08: logs/policy/left_v2B25/deploy_contract.json")
-URDF = RL_WS / "urdf/generated/rl/openarm_tesollo_sensor_rl.urdf"
+URDF = RL_WS / "r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf"
 ARM_R = [f"r_aj_{i}" for i in range(1, 8)]
 SCALE = [1.1, 1.1, 1.1, 1.0, 1.1, 0.9, 1.1]
 PAYLOAD = [0.8350, -0.00450, -0.01723, 0.22147]
@@ -202,7 +202,7 @@ def test_droop_params_rejects_bad_contract_values():
 
 # ---------------------------------------------------------------- 09.06 양팔(asset 계약) — 팔별 tip_link/payload 매핑
 ASSET_CONTRACT = SIM2REAL / "logs/policy/asset_openarm_dg5f-m_bi_rl/deploy_contract.json"
-ASSET_URDF = RL_WS / "hdgp/assets/robot/openarm_dg5f-m_bi_rl/openarm_dg5f-m_bi_rl.urdf"
+ASSET_URDF = RL_WS / "learning_ws/drl_ws/assets/robot/openarm_dg5f-m_bi_rl/openarm_dg5f-m_bi_rl.urdf"
 needs_asset = pytest.mark.skipif(not ASSET_CONTRACT.exists(), reason="asset contract 없음")
 
 
@@ -253,9 +253,9 @@ def test_make_gravity_per_side_from_dg5f_m_yaml_matches_chain_math():
 
 
 SHORT_CONTRACT = SIM2REAL / "logs/policy/asset_openarm_dg5f-m-short_bi_rl/deploy_contract.json"
-SHORT_URDF = RL_WS / "hdgp/assets/robot/openarm_dg5f-m-short_bi_rl/openarm_dg5f-m-short_bi_rl.urdf"
+SHORT_URDF = RL_WS / "learning_ws/drl_ws/assets/robot/openarm_dg5f-m-short_bi_rl/openarm_dg5f-m-short_bi_rl.urdf"
 RH_CONTRACT = SIM2REAL / "logs/policy/asset_openarm_rh56f1_bi_rl/deploy_contract.json"
-RH_URDF = RL_WS / "hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+RH_URDF = RL_WS / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 #: (pd yaml, 계약, URDF) — pd yaml 마다 payload 가 **자기 자산 URDF** 에서 나와야 한다.
 PAYLOAD_CASES = [
     pytest.param("pd_dg5f_m.yaml", ASSET_CONTRACT, ASSET_URDF, id="dg5f-m"),

@@ -3,8 +3,8 @@ task: open-rh_r_aglt-lstm
 side: right
 checkpoint: last_open-rh_r_aglt-lstm_ep_2300_rew_2408.0603.pth
 md5: bb9a19516296a03cde68244ac62fc4cd
-source: local:~/rl_ws/hdgp/log/rl_games/open-rh/right/aglt/ap_05_r/nn/last_open-rh_r_aglt-lstm_ep_2300_rew_2408.0603.pth
-  · aglt_new 10.20 전달 ~/rl_ws/our_source/policy/ap_05_r_ep2300
+source: local:~/learning_ws/drl_ws/log/rl_games/open-rh/right/aglt/ap_05_r/nn/last_open-rh_r_aglt-lstm_ep_2300_rew_2408.0603.pth
+  · aglt_new 10.20 전달 ~/learning_ws/our_source/policy/ap_05_r_ep2300
 summary: 접근(approach) 정책 ap_05_r ep2300 · 홈에서 출발해 ReadyApproach 사전 파지 자세(컵 축 2.5R
   고리, 높이 = 컵 원점, 손바닥이 컵을 향하고 손은 편다)까지 간다 · 잡지 않는다 — 닫기 · 들기는 배포 제어 모듈(1-B 이음점) · 2판
   손 USD(rh56f1_v2) · 보상 rh_aglt_ap iter_03 · hdgp 55098d226

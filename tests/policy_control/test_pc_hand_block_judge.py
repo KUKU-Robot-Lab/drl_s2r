@@ -17,8 +17,8 @@ from policy_control import hand_block as HB
 from policy_control import rh_aglt as A
 
 TASK = "source/openarm/openarm/agnostic/tasks/rh_aglt_r"
-SIM_OPP = Path.home() / "rl_ws/wt_capsplit" / TASK          # capg_j10 이 학습하는 코드
-SIM_POS = Path.home() / "rl_ws/hdgp" / TASK
+SIM_OPP = Path.home() / "learning_ws/wt_capsplit" / TASK          # capg_j10 이 학습하는 코드
+SIM_POS = Path.home() / "learning_ws/drl_ws" / TASK
 Q_OPEN = np.zeros(6)
 Q_GRIP = np.array([1.2, 0.5, 1.4, 1.4, 1.4, 1.4])
 NAMES = ["r_hj_thumb_1", "r_hj_thumb_2", "r_hj_index_1", "r_hj_middle_1", "r_hj_ring_1", "r_hj_pinky_1"]

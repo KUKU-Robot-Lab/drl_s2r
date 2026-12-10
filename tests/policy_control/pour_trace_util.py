@@ -12,7 +12,7 @@ from policy_control.pour_build import build_pour_contract
 from policy_control.pour_obs import CupPose, SideState
 
 FIX = Path(__file__).resolve().parents[1] / "fixtures" / "policy_control" / "pour_i11"
-HDGP = Path(__file__).resolve().parents[3] / "hdgp"
+HDGP = Path(__file__).resolve().parents[3] / "learning_ws/drl_ws"
 ASSET = ASSETS["openarm_dg5f-m-short_bi_rl"]
 
 

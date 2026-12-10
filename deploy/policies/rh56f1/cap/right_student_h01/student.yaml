@@ -12,7 +12,7 @@ ckpt:
   md5: 60e3ebd572060f5cf64d6ad9dd01514a
   it: 6000
   arch: v1          # ckpt 에 arch 키 없음 = v1(ResNet18 + 고유수용 MLP → LSTM 512 → 행동 15 · aux 6)
-  from: server:~/rl_ws/wt_cap/runs/cap_split/depth_h01/s31/student_it06000.pt
+  from: server:~/learning_ws/wt_cap/runs/cap_split/depth_h01/s31/student_it06000.pt
 obs:
   n: 62
   stages: [grasp, carry, seat, approach, search]
@@ -45,4 +45,4 @@ hdgp:
   snapshot_cfg: deploy/policy_control/config/hdgp_student_snapshot.yaml
 source:
   host: server
-  run: ~/rl_ws/wt_cap/runs/cap_split/depth_h01/s31
+  run: ~/learning_ws/wt_cap/runs/cap_split/depth_h01/s31

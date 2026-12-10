@@ -9,7 +9,7 @@ import pytest
 
 from policy_control import hand_block as HB
 
-HDGP_HB = Path.home() / "rl_ws/hdgp/source/openarm/openarm/agnostic/tasks/rh_aglt_r/hand_block.py"
+HDGP_HB = Path.home() / "learning_ws/drl_ws/source/openarm/openarm/agnostic/tasks/rh_aglt_r/hand_block.py"
 #: RH56F1 JOINTS 순(thumb_1 회전, thumb_2 굽힘, index, middle, ring, pinky) — rh_aglt 계약 hand_joints 순서
 Q_OPEN = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 Q_GRIP = np.array([1.2, 0.5, 1.4, 1.4, 1.4, 1.4])

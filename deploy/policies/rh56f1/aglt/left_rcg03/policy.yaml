@@ -3,8 +3,8 @@ task: open-rh_l_aglt-lstm
 side: left
 checkpoint: last_open-rh_l_aglt-lstm_ep_1500_rew_8914.653.pth
 md5: 064dd6f21817827bd879acfc7586584d
-source: server:/home/oem/rl_ws/hdgp/log/rl_games/open-rh/left/aglt/rcg_03_nl/nn/last_open-rh_l_aglt-lstm_ep_1500_rew_8914.653.pth
-  · newton 10.20 전달 ~/rl_ws/our_source/policy/rcg_03_nl_ep1500
+source: server:/home/oem/learning_ws/drl_ws/log/rl_games/open-rh/left/aglt/rcg_03_nl/nn/last_open-rh_l_aglt-lstm_ep_1500_rew_8914.653.pth
+  · newton 10.20 전달 ~/learning_ws/our_source/policy/rcg_03_nl_ep1500
 summary: 파지 · 들기 정책 rcg_03_nl ep1500(ADR 20/20, rcg_02_nlm ep300 이어 학습) · ★시작 자세 = ReadyApproach 사전 파지(aglt_start=ready)
   · 쥐고 10 cm 들어 2 s 유지 · Newton 학습(Isaac Lab 3) · 2판 손 USD · 보상 rh_aglt_neo iter_03 · hdgp 0b79f245
 status: candidate

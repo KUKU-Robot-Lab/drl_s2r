@@ -38,7 +38,7 @@ ethercat:
   #   robot_control components/rh56f1.yaml(protection · control.admittance) — 원격조작 · 정책 · 시뮬레이터가 같은 값을 쓴다.
   #   마스터 인자는 거기서 만든다(policy_control/rh56f1_ecat.py with_contract). 여기 같은 키를 두면 그 값이 덮는다(실험용).
   #   배경: 10.06 왼손 컵 쥐기에서 손이 먹통(1.1~1.4 A x 손가락, 합 6.5 A) — 전류 한계 800 mA · 모드 0 · 어드민턴스.
-  contract: robot_control/components/rh56f1.yaml   # rl_ws 기준(sim2real 의 부모 폴더)
+  contract: robot_driver/components/rh56f1.yaml   # 홈(~) 기준
   # ★10.12 어드민턴스 빈손 힘 기준선(손 · 각도별, 마스터 --adm-base). 이 줄을 지우면 10.12 전 동작(쉼 값 하나)
   adm_baseline: deploy/policy_control/config/rh56f1_adm_baseline.yaml   # sim2real 기준
   # ★10.13 손가락별 힘 입력 배율(마스터 --adm-fscale, 정책 배포 실험 — 계약 밖). 이 블록을 지우면 10.13 전 동작.

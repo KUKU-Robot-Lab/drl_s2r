@@ -278,7 +278,7 @@ viewer:
   asset_name: null
   body_name: null
 profile_name: rh56f1_v2_left
-reward_code_path: /home/oem/rl_ws/hdgp/reward_gen/rh_aglt_neo/iter_03/compute_reward.py
+reward_code_path: /home/oem/learning_ws/drl_ws/reward_gen/rh_aglt_neo/iter_03/compute_reward.py
 hold_steps: 10
 aglt_start: ready
 ready_pre_r_mult: !!python/tuple
@@ -807,7 +807,7 @@ robot_cfg:
     visual_material_bindings: {}
     physics_material_path: material
     physics_material: null
-    usd_path: /home/oem/rl_ws/hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.usd
+    usd_path: /home/oem/learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.usd
     variants: null
     make_uninstanceable: false
   init_state:
@@ -1283,7 +1283,7 @@ cup_cfg:
     visual_material_bindings: {}
     physics_material_path: material
     physics_material: null
-    usd_path: /home/oem/rl_ws/hdgp/assets/cup/shaker_closed_thick_rl.usd
+    usd_path: /home/oem/learning_ws/drl_ws/assets/cup/shaker_closed_thick_rl.usd
     variants: null
     make_uninstanceable: false
   init_state:
@@ -1335,7 +1335,7 @@ table_spawn:
   visual_material_bindings: {}
   physics_material_path: material
   physics_material: null
-  usd_path: /home/oem/rl_ws/hdgp/assets/simulation_setting/env_v1/usd/env_v1.usda
+  usd_path: /home/oem/learning_ws/drl_ws/assets/simulation_setting/env_v1/usd/env_v1.usda
   variants: null
   make_uninstanceable: false
 _sim_base: !!python/tuple

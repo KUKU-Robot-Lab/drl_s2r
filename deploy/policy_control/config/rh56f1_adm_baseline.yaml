@@ -7,7 +7,7 @@
 # 남는 오차는 sim 어드민턴스 힘 입력 DR(배율 0.6~1.6 · 가산 ±40 g, grasping 10.12)로 덮는다.
 # RH56F1 빈손 힘 기준선 b(각도) — force_actual(g) 에서 빼는 값, 편 손 정지 = 0 기준.
 # 작성: 2026-10-12 (분석 세션 adm_base, 읽기 전용 분석 결과 — 배포 전 검토 필요)
-# 출처: arm4090 ~/rl_ws/motion_acq/logs/console/20261012_{033848,080941,103011,151733,154823,161923,161330,
+# 출처: arm4090 ~/r2s/tel_acq/logs/console/20261012_{033848,080941,103011,151733,154823,161923,161330,
 #        163946,164649,170427,173836,180757}/hand/hand_{left,right}_*.jsonl (약 120 Hz)
 # 방법: enabled 이고 arm in {path, home} 인 틱 중 손끝 tip_force_n 전부 < 0.3 N, palm_force_n < 0.3 N,
 #       driver_admittance_reg 전부 0 (None = 0) 인 빈손 틱만. 값 = joint_force - (같은 파일, 시간상 가장 가까운

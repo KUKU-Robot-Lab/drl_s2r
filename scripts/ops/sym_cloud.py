@@ -33,7 +33,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "deploy/policy_control"))
 from policy_control.fk_numpy import UrdfTree  # noqa: E402
 
-URDF = REPO.parent / "urdf/generated/rl/openarm_rh56f1_bi_rl.urdf"
+URDF = REPO.parent / "r2s/robot_descriptions/generated/rl/openarm_rh56f1_bi_rl.urdf"
 EXTR = REPO / "config/global_camera_extrinsics_arm4090.yaml"
 GROUPS = {
     "forearm": ("al_5", "al_6"),

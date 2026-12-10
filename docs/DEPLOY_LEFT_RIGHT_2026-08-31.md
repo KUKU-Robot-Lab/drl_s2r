@@ -40,7 +40,7 @@
 검증됨 — 순서: 좌 차렷 먼저, 그 다음 우팔).
 
 ```bash
-cd ~/rl_ws/sim2real && source /opt/ros/humble/setup.bash && . .venv/bin/activate
+cd ~/drl_s2r && source /opt/ros/humble/setup.bash && . .venv/bin/activate
 
 # ① 좌팔이 preset 에 있다면 먼저 차렷으로 (역재생, 52.1 s · peak 0.25 rad/s)
 python3 scripts/nodes/shadow_replay.py --sim logs/shadow/reset_both/reset_left_reverse.npz \
@@ -107,7 +107,7 @@ ip -br addr show eno1                       # 주소가 없으면 링크는 살�
 sudo ip addr add 169.254.186.1/16 dev eno1  # 손은 링크로컬 169.254.186.72:502
 ping -c2 169.254.186.72
 
-cd ~/rl_ws && source /opt/ros/humble/setup.bash && source robot_control/ros_ws/install/setup.bash
+cd ~/learning_ws && source /opt/ros/humble/setup.bash && source robot_control/ros_ws/install/setup.bash
 ros2 launch dg5f_driver dg5f_right_driver.launch.py delto_ip:=169.254.186.72
 # → "Connected to Delto Gripper (Model: DG5F-R (0x5F22), Motors: 20)" · FW v2.9
 ```
@@ -144,8 +144,8 @@ shadow_replay/정책 ─ROS /isaacsim/*_cmd─▶ 실기 JTC (기존)
 
 ```bash
 # ① Isaac 미러 (venv 없는 셸, GUI 상시 유지)
-cd ~/rl_ws/IsaacLab && ./isaaclab.sh -p ~/rl_ws/sim2real/scripts/probes/probe_sim_follower.py
+cd ~/learning_ws/IsaacLab && ./isaaclab.sh -p ~/drl_s2r/scripts/probes/probe_sim_follower.py
 # ② ROS→UDP 어댑터 (ROS 셸)
-python3 ~/rl_ws/sim2real/scripts/nodes/ros_cmd_to_udp.py
+python3 ~/drl_s2r/scripts/nodes/ros_cmd_to_udp.py
 # ③ 그 다음 shadow_replay --execute 를 돌리면 sim·실기가 같은 지령을 받는다
 ```

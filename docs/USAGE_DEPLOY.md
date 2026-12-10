@@ -11,7 +11,7 @@
 ## 0. 전제
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 source /opt/ros/humble/setup.bash          # ROS. PYTHONPATH 를 덮어쓰지 말고 앞에 붙일 것
 ./scripts/setup/setup_check.sh policy      # 이 PC 가 정책 배포에 필요한 것을 갖췄는지
 python3 -m pytest tests -q -m "not gpu"    # 실패 0 이어야 한다. GPU 를 쓰는 것은 뺀다
@@ -147,7 +147,7 @@ python3 scripts/ops/perception_ctl.py status
 python3 scripts/ops/perception_ctl.py stop --camera
 ```
 
-저 PC 에서 직접 봐야 할 때만: `ssh vision-3090 bash ~/rl_ws/sim2real/scripts/vision/status.sh`
+저 PC 에서 직접 봐야 할 때만: `ssh vision-3090 bash ~/drl_s2r/scripts/vision/status.sh`
 (`camera_up.sh` · `fpp_up.sh <이름> <yaml>` · `*_down.sh` 도 같은 곳에 있다. 전부 저 PC 경로다.)
 
 ## 7. 판정·기록

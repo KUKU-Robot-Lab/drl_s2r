@@ -65,27 +65,27 @@ launch 는 일부러 spawn 하지 않는다 — 토크 경로를 켜는 것은 �
 #    (모터 전원은 bringup 전에 켜 둘 것 — enable 은 활성화 시 1회만 나간다)
 
 # 1) 손 자세에 맞는 페이로드를 뽑는다
-cd ~/rl_ws/sim2real && . .venv/bin/activate
+cd ~/drl_s2r && . .venv/bin/activate
 python3 scripts/calib/hand_payload.py --pose config/right_hand_fist.yaml --format arg
 #   → --payload 0.8350,-0.00450,-0.01723,0.22147   (자세마다 다르다, 주먹/폄 각각)
 
 # 2) effort 컨트롤러를 켠다 (JTC 는 계속 position 을 잡고 있다)
-~/rl_ws/robot_control/ros_ws/load_effort_controllers.sh right
+~/robot_driver/ros_ws/load_effort_controllers.sh right
 
 # 3) 중력보상 발행 — 먼저 scale 0.5 로 시작해 처짐 감소를 확인
 robotctl pose gravity --group openarm_right_arm \
-    --urdf ~/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf \
+    --urdf ~/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf \
     --payload 0.8350,-0.00450,-0.01723,0.22147 \
     --scale 0.5 --execute
 
 # 4) 스케일 스윕으로 최적점을 찾는다
 robotctl pose gravity --group openarm_right_arm \
-    --urdf ~/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf \
+    --urdf ~/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf \
     --payload 0.8350,-0.00450,-0.01723,0.22147 \
     --sweep 0.0,0.3,0.6,0.9,1.0 --output logs/gravity_right.json --execute
 
 # 5) 끝나면 반드시 내린다
-~/rl_ws/robot_control/ros_ws/load_effort_controllers.sh --unload right
+~/robot_driver/ros_ws/load_effort_controllers.sh --unload right
 ```
 
 ★`--urdf` 는 **필수**다. 실기 description 에는 손이 아예 없다

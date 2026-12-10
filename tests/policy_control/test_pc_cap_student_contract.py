@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parents[2]
 BUNDLE = REPO / "deploy/policies/rh56f1/cap/right_student_h01"
 CONTRACT = BUNDLE / "rh_cap_contract.json"
 CARD = yaml.safe_load((BUNDLE / "student.yaml").read_text(encoding="utf-8"))
-HDGP = Path.home() / "rl_ws/hdgp"
+HDGP = Path.home() / "learning_ws/drl_ws"
 
 
 def _builder():

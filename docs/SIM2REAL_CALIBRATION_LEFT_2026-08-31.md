@@ -63,7 +63,7 @@ ros2 launch openarm_bringup openarm.bimanual.launch.py use_fake_hardware:=false 
     right_can_interface:=can0 left_can_interface:=can1
 # ★모터 전원을 활성화 뒤에 넣으면 enable 을 못 받아 무동작(실측) — 반드시 전원 먼저.
 
-cd ~/rl_ws/sim2real && source /opt/ros/humble/setup.bash && . .venv/bin/activate
+cd ~/drl_s2r && source /opt/ros/humble/setup.bash && . .venv/bin/activate
 # 2) bag
 ros2 bag record -o logs/shadow/rosbags/run_$(date +%H%M%S) /joint_states \
   /left_joint_trajectory_controller/joint_trajectory /left_gripper_controller/joint_trajectory \
@@ -77,9 +77,9 @@ python3 scripts/nodes/shadow_replay.py --sim logs/shadow/reset_both/reset_left.n
   --robot gripper_left --rate-scale 1.0 --allow-idle-arm-mismatch --execute   # 차렷에서
 python3 scripts/ops/reset_pose.py --robot gripper_left --sim logs/shadow/sim_v2H_wide.npz --execute  # 근처에서
 # 5) Isaac (★venv 없는 셸에서)
-cd ~/rl_ws/IsaacLab && ./isaaclab.sh -p ~/rl_ws/sim2real/scripts/probes/probe_v2_shadow_record.py \
-  --checkpoint ~/rl_ws/sim2real/logs/policy/left_v2H_wide/nn/v2H_wide_best.pth \
-  --steps 1500 --out ~/rl_ws/sim2real/logs/shadow/sim_live.npz \
+cd ~/learning_ws/IsaacLab && ./isaaclab.sh -p ~/drl_s2r/scripts/probes/probe_v2_shadow_record.py \
+  --checkpoint ~/drl_s2r/logs/policy/left_v2H_wide/nn/v2H_wide_best.pth \
+  --steps 1500 --out ~/drl_s2r/logs/shadow/sim_live.npz \
   --stream_udp 47311 --stream_rate_scale 0.25 --stream_meas --hold_open --gui
 # 6) 분석 — bag 하나로 실팔 vs sim팔 (docs 본문 §1 수치 재산출)
 #    (분석 스니펫: scripts/analysis/analyze_live_run.py + run6 판정 코드)

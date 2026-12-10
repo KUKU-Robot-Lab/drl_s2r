@@ -14,7 +14,7 @@ import pytest
 
 from left_gripper_fk import DEFAULT_URDF, LeftGripperFK, quat_from_matrix
 
-sys.path.insert(0, "/home/user/rl_ws/robot_control/src")
+sys.path.insert(0, "/home/user/robot_driver/src")
 
 pytestmark = pytest.mark.skipif(not Path(DEFAULT_URDF).exists(), reason="URDF 없음")
 

@@ -97,5 +97,5 @@ params:
             name: default
           regularizer:
             name: None
-    train_dir: /home/oem/rl_ws/hdgp/log/rl_games/open-short/both/pour-fab
+    train_dir: /home/oem/learning_ws/drl_ws/log/rl_games/open-short/both/pour-fab
     full_experiment_name: t2r_i11

@@ -281,19 +281,27 @@ def _side_cfg(contract: DeployContract, side: str | None) -> SideCfg:
         raise FKError(str(exc)) from exc
 
 
-def make_fk(contract: DeployContract, rl_ws: Path, palm_pose_fn: Callable | None = None,
+def _asset(home: Path, rel: str) -> Path:
+    """계약에 적힌 홈 기준 자산 경로. 기본(홈)이면 옛 최상위 이름(urdf/, hdgp/)을 새 배치로 옮겨 읽는다."""
+    p = Path(home) / rel
+    if p.exists() or Path(home).resolve() != _paths.RL_WS.resolve():
+        return p
+    return _paths.ws_path(rel)
+
+
+def make_fk(contract: DeployContract, home: Path, palm_pose_fn: Callable | None = None,
             tips_fn: Callable | None = None, side: str | None = None, kind: str | None = None):
     """계약 `obs.fk.kind`(또는 `kind` 인자)로 제공자를 고른다. `side` 기본 = 계약 primary_side."""
     kind = kind or contract.obs.fk.get("kind")
     if kind == "left_gripper":
-        return LeftFK(Path(rl_ws) / contract.obs.fk["urdf"])
+        return LeftFK(_asset(home, contract.obs.fk["urdf"]))
     if kind == "fabric":
         return _fabric_fk(contract, palm_pose_fn, tips_fn, side)
     if kind == "urdf_chain":
         urdf = contract.obs.fk.get("urdf")
         if not urdf:
             raise FKError("fk.kind=urdf_chain 은 obs.fk.urdf(자산 URDF 경로)가 필요하다")
-        return UrdfChainFK.from_side(Path(rl_ws) / urdf, _side_cfg(contract, side))
+        return UrdfChainFK.from_side(_asset(home, urdf), _side_cfg(contract, side))
     raise FKError(f"모르는 fk.kind {kind!r} (허용 {FK_KINDS})")
 
 

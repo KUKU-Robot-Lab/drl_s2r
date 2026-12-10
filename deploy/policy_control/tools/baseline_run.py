@@ -27,14 +27,16 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(0, str(REPO / "deploy" / "policy_control"))
 import run_paths  # noqa: E402
+from policy_control._paths import ws_path  # noqa: E402  pd 설정의 홈 기준 경로(옛 최상위 이름 urdf/ 등 포함) 해석 한 곳
 
 KIND = "stationary"
 RECORDER = REPO / "deploy/policy_control/tools/stationary_recorder.py"
 SECONDS = 3600                                   # stationary_recorder 상한. 보통 stop 이 먼저 끊는다
 POLICY_ID = re.compile(r"^rh56f1/[A-Za-z0-9_]+/[A-Za-z0-9_]+$")
 ROS_ENV = os.environ.get("RH56F1_RECORD_ENV") or (
-    f"source /opt/ros/humble/setup.bash; source $HOME/rl_ws/robot_control/ros_ws/install/setup.bash; "
+    f"source /opt/ros/humble/setup.bash; source $HOME/robot_driver/ros_ws/install/setup.bash; "
     f"source '{REPO}/config/ros_domain.env'; export ROS_DOMAIN_ID=${{ROS_DOMAIN_ID:-$S2R_REAL_DOMAIN}}")
 
 
@@ -75,10 +77,8 @@ def _git(*args: str) -> str:
 
 
 def _resolve_gains(rel: str) -> Path | None:
-    for root in (REPO.parent, Path.home() / "rl_ws"):
-        if (root / rel).is_file():
-            return root / rel
-    return None
+    path = ws_path(rel)
+    return path if path.is_file() else None
 
 
 def write_snapshot(out: Path, name: str, mission: Path, episode: Path | None) -> dict:

@@ -25,7 +25,7 @@ pytestmark = pytest.mark.unit
 
 SIM2REAL = Path(__file__).resolve().parents[2]
 RUN = SIM2REAL / "deploy/policies/dg5f_m/cup_pick/right_m15"
-HDGP = SIM2REAL.parent / "hdgp"
+HDGP = SIM2REAL.parent / "learning_ws/drl_ws"
 DEPLOY = "openarm_dg5f-m-short_bi_rl"
 
 needs_run = pytest.mark.skipif(not (RUN / "params/env.yaml").is_file() or not HDGP.is_dir(),

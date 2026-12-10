@@ -10,11 +10,11 @@ Run this with Isaac Sim's Python environment (or any Python with `pxr` schemas):
     ./python.sh copy_joint_physics_from_usd.py
 
 By default it copies joint drive attributes from the composed source assets:
-    - /home/user/rl_ws/openarm_bimanual/openarm_bimanual.usd
-    - /home/user/rl_ws/urdf/delto_m_ros2/dg_isaacsim/dg5f_right/dg5f_right.usd
+    - /home/user/learning_ws/openarm_bimanual/openarm_bimanual.usd
+    - /home/user/r2s/robot_descriptions/delto_m_ros2/dg_isaacsim/dg5f_right/dg5f_right.usd
 
 Into:
-    - /home/user/rl_ws/urdf/openarm_modular_dual/openarm_modular_dual.usd
+    - /home/user/r2s/robot_descriptions/openarm_modular_dual/openarm_modular_dual.usd
 
 Matching is done by joint prim name, not by prim path. That allows the target USD
 to keep a different hierarchy as long as the relevant joint names are preserved.
@@ -55,10 +55,10 @@ except ModuleNotFoundError:
     from pxr import PhysxSchema, Usd, UsdPhysics
 
 
-DEFAULT_TARGET_USD = Path("/home/user/rl_ws/urdf/openarm_modular_dual/openarm_modular_dual.usd")
+DEFAULT_TARGET_USD = Path("/home/user/r2s/robot_descriptions/openarm_modular_dual/openarm_modular_dual.usd")
 DEFAULT_SOURCE_USDS = [
-    Path("/home/user/rl_ws/openarm_bimanual/openarm_bimanual.usd"),
-    Path("/home/user/rl_ws/urdf/delto_m_ros2/dg_isaacsim/dg5f_right/dg5f_right.usd"),
+    Path("/home/user/learning_ws/openarm_bimanual/openarm_bimanual.usd"),
+    Path("/home/user/r2s/robot_descriptions/delto_m_ros2/dg_isaacsim/dg5f_right/dg5f_right.usd"),
 ]
 ATTR_PREFIXES = ("drive:angular:", "drive:linear:", "physxJoint:")
 DEFAULT_SOURCE_ALIASES = {

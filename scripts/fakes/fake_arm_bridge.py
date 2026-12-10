@@ -49,8 +49,8 @@ from fake_cm_stub import ControllerManagerStub, jtc_of  # noqa: E402,F401  (re-e
 #: 실측 캘리브레이션. `right_arm_best_calibration.json` 은 **우팔** 값이다 —
 #  좌팔에는 식별 캘리브가 없다(그 파일의 openarm_left_arm 400/80 은 sim 기본값이 남은 것).
 #  같은 팔 하드웨어라 예측용으로 쓰되, 실측이라고 부르지 않는다.
-CALIBRATION = Path.home() / "rl_ws/hdgp/log/logs/r2s_autotune/results/right_arm_best_calibration.json"
-DEFAULT_GAINS = Path.home() / "rl_ws/urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml"
+CALIBRATION = Path.home() / "learning_ws/drl_ws/log/logs/r2s_autotune/results/right_arm_best_calibration.json"
+DEFAULT_GAINS = Path.home() / "r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml"
 RL_WS = _SIM2REAL.parent
 STATE_TOPIC = "/joint_states"
 SIDE_ORDER = ("right", "left")
@@ -135,7 +135,8 @@ def build_contract(args) -> PlantSpec:
     if bad:
         raise SystemExit(f"[fake_arm_bridge] --sides {bad} 는 계약에 없다 (있는 팔 {contract.side_names})")
     sides = [s for s in SIDE_ORDER if s in wanted]
-    urdf = RL_WS / contract.asset.urdf
+    from policy_control._paths import ws_path   # 계약의 옛 최상위 이름(hdgp/ …) → 새 배치
+    urdf = ws_path(contract.asset.urdf)
     kp, kd = driver_gains(args.gains)
     fc = _friction(args)
     q_inertia = _inertia_q(args.inertia_q)

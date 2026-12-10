@@ -45,7 +45,7 @@ RL_WS = SIM2REAL.parent
 sys.path.insert(0, str(_HERE.parent))
 import run_paths  # noqa: E402
 
-ENV_USDA = RL_WS / "hdgp/assets/simulation_setting/env_v1/usd/env_v1.usda"
+ENV_USDA = RL_WS / "learning_ws/drl_ws/assets/simulation_setting/env_v1/usd/env_v1.usda"
 DEFAULT_INIT = SIM2REAL / "config/global_camera_extrinsics.yaml"
 TABLE_TOP_Z = 0.205
 TABLE_X = (0.07, 0.47)

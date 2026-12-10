@@ -25,7 +25,7 @@ from pathlib import Path
 
 SIM2REAL = Path(__file__).resolve().parents[2]
 RL_WS = SIM2REAL.parent
-REPOS = {"sim2real": "main", "robot_control": "humble", "hdgp": "main", "urdf": None}
+REPOS = {"drl_s2r": "main", "robot_driver": "main", "learning_ws/drl_ws": "main", "r2s/robot_descriptions": None}
 #: 5090 기준 버전(2026-09-29). 다르면 WARN — 학습 · 재생 결과가 달라질 수 있다
 VENV_PACKAGES = {"torch": "2.7.1+cu128", "rl-games": "1.6.1", "mujoco": "2.3.0", "numpy": "1.26.4",
                  "scipy": "1.13.1", "trimesh": None, "PyYAML": None,
@@ -76,11 +76,11 @@ def _git(repo: Path, *args: str) -> str:
 
 
 def check_repos(rep: Report, fetch: bool) -> None:
-    rep.section("저장소 배치 · 동기화 (~/rl_ws 에 나란히)")
+    rep.section("저장소 배치 · 동기화 (홈 아래 12.10 배치)")
     for name, branch in REPOS.items():
         repo = RL_WS / name
         if not (repo / ".git").exists():
-            rep.miss(f"{repo} 없음(git 저장소)", "INSTALL.md Step 3 — 네 저장소를 ~/rl_ws 에 나란히 clone")
+            rep.miss(f"{repo} 없음(git 저장소)", "INSTALL.md Step 3 — 저장소를 홈 아래 12.10 배치대로 clone")
             continue
         if fetch:
             _git(repo, "fetch", "-q")
@@ -96,9 +96,9 @@ def check_repos(rep: Report, fetch: bool) -> None:
         else:
             rep.ok(f"{name} {_git(repo, 'rev-parse', '--short', 'HEAD')} ({state}{', fetch 안 함' if not fetch else ''})")
     for rel in HDGP_FILES:
-        if not (RL_WS / "hdgp" / rel).exists():
+        if not (RL_WS / "learning_ws/drl_ws" / rel).exists():
             rep.miss(f"hdgp/{rel} 없음", "hdgp 를 pull — sim2real 은 이 자산 · 모듈을 읽는다")
-    gains = RL_WS / "urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml"
+    gains = RL_WS / "r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml"
     (rep.ok if gains.exists() else lambda w: rep.miss(w, "urdf 저장소 pull"))(f"팔 게인 {gains.relative_to(RL_WS)}")
 
 
@@ -148,7 +148,7 @@ def check_builds(rep: Report, robot: str) -> None:
                  "rm -rf build/policy_control install/policy_control 뒤 --symlink-install 로 다시")
     else:
         rep.ok("policy_control symlink 빌드")
-    ws = RL_WS / "robot_control/ros_ws/install"
+    ws = RL_WS / "robot_driver/ros_ws/install"
     if not (ws / "setup.bash").exists():
         rep.miss("robot_control ros_ws 빌드 없음", "INSTALL.md Step 3 — robot_control/ros_ws/build.sh")
         return
@@ -179,7 +179,7 @@ def check_policies(rep: Report, source_host: str) -> None:
         pth = e.path / "nn" / str(name)
         if not name or not pth.exists():
             rep.miss(f"{e.id}: nn/{name or '?'} 없음",
-                     f"rsync -av {source_host}:~/rl_ws/sim2real/deploy/policies/{e.id}/nn/ {e.path}/nn/")
+                     f"rsync -av {source_host}:~/drl_s2r/deploy/policies/{e.id}/nn/ {e.path}/nn/")
             continue
         md5 = ""
         if e.contract:
@@ -193,7 +193,7 @@ def check_policies(rep: Report, source_host: str) -> None:
             rep.ok(f"{e.id}: nn/{name}" + (" · md5 = 계약" if md5 else " · 계약 없음(md5 대조 없음)"))
         for issue in e.issues:
             if issue.startswith("매니페스트의"):         # trace.npz 처럼 git 에서 빠진 파일(골든 대조용)
-                rep.miss(f"{e.id}: {issue}", f"rsync -av {source_host}:~/rl_ws/sim2real/deploy/policies/{e.id}/ {e.path}/ "
+                rep.miss(f"{e.id}: {issue}", f"rsync -av {source_host}:~/drl_s2r/deploy/policies/{e.id}/ {e.path}/ "
                          "--include='*.npz' --exclude='*'")
 
 
@@ -241,7 +241,7 @@ def head_config_path(steps: list, repo: Path) -> Path | None:
     """미션 head_home 단계들의 argv 에서 --config 값(없으면 None).
 
     ★10.30 arm_v2 는 목 드라이버를 ssh 로 4090 에서 돌려 --config 가 argv 원소가 아니라 원격 셸 명령 문자열 안에 있다
-    (`cd rl_ws/sim2real && … --config config/head_camset_rh56f1_h2048.yaml`). 상대 경로는 같은 저장소의 이 PC 사본으로 읽는다."""
+    (`cd drl_s2r && … --config config/head_camset_rh56f1_h2048.yaml`). 상대 경로는 같은 저장소의 이 PC 사본으로 읽는다."""
     for step in steps:
         toks: list[str] = []
         for a in step.get("argv") or []:
@@ -305,7 +305,7 @@ def check_host_specific(rep: Report, robot: str) -> None:
             master = SIM2REAL / (ports.get("ethercat") or {}).get("master", "tools/ethercat/rh56f1_ecat_master")
             caps = subprocess.run(["getcap", str(master)], capture_output=True, text=True).stdout if master.exists() else ""
             if not master.exists():
-                rep.miss(f"EtherCAT 마스터 {master}", "bash tools/ethercat/build.sh (SOEM ~/rl_ws/SOEM)")
+                rep.miss(f"EtherCAT 마스터 {master}", "bash tools/ethercat/build.sh (SOEM ~/learning_ws/SOEM)")
             elif "cap_net_raw" not in caps:
                 rep.miss(f"EtherCAT 마스터 setcap {master}", f"운영자: sudo /usr/sbin/setcap cap_net_raw,cap_net_admin=eip {master}")
             else:

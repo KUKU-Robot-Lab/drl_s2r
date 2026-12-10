@@ -25,7 +25,7 @@ RL_WS = SIM2REAL.parent
 URDF_REL = "assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"      # hdgp 기준(policy.yaml 핀과 같은 파일)
 ENV_YAML = SIM2REAL / "deploy/policy_control/config/home_path/rh56f1_world_env.yaml"
 CONTRACT = SIM2REAL / "logs/policy/asset_openarm_rh56f1_bi_rl/deploy_contract.json"
-PROFILE = RL_WS / "robot_control/src/robot_control/profiles/openarm_rh56f1.yaml"
+PROFILE = RL_WS / "robot_driver/src/robot_control/profiles/openarm_rh56f1.yaml"
 WORLD_MARGIN_M = 0.02
 
 

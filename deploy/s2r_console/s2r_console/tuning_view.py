@@ -37,8 +37,8 @@ TESTS = (("F1offSw", "F1 끔 고속", "F1offSw", "off", "F1", "2.0", "1", 4, "sw
          ("F2x2", "F2 ×2", "F2x2", "fs_i200", "F2", "2.0", "3", 24))
 CONTRACT = "logs/policy/asset_openarm_rh56f1_bi_rl/deploy_contract.json"
 #: 셋 다 source 해야 pd_node 가 rh56f1_interfaces 를 찾는다(11.09 실측: 빠지면 ModuleNotFoundError)
-ROS_ENV = ("source /opt/ros/humble/setup.bash && source ~/rl_ws/robot_control/ros_ws/install/setup.bash && "
-           "source ~/rl_ws/sim2real/install/setup.bash && ")
+ROS_ENV = ("source /opt/ros/humble/setup.bash && source ~/robot_driver/ros_ws/install/setup.bash && "
+           "source ~/drl_s2r/install/setup.bash && ")
 DDS = ("ROS_DOMAIN_ID=50 ROS_LOCALHOST_ONLY=0 "
        "FASTRTPS_DEFAULT_PROFILES_FILE=/run/user/1000/s2r_fastdds_lan_192.168.0.50.xml")
 #: 다시 하면 이름 끝에 _b · _c(new_experiment.sh "use a new name, e.g. <name>_b")

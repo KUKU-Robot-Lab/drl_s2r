@@ -21,7 +21,7 @@ CONFIG = SIM2REAL / "deploy" / "policy_control" / "config"
 LEFT_CONTRACT = SIM2REAL / "logs/policy/left_v2B25/deploy_contract.json"
 RIGHT_CONTRACT = SIM2REAL / "logs/policy/right_g1/deploy_contract.json"
 D3_RUN = SIM2REAL / "logs/policy/right_d3"
-GAINS = RL_WS / "urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml"
+GAINS = RL_WS / "r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml"
 
 pytestmark = pytest.mark.unit
 needs_left = pytest.mark.skipif(not LEFT_CONTRACT.exists(), reason="left contract 없음")
@@ -155,7 +155,7 @@ def test_every_control_gains_copy_in_the_workspace_agrees():
     install 사본들)이 같은 값이어야 "벤더 게인만 쓴다"가 성립한다.
     """
     copies = sorted(RL_WS.rglob("control_gains.yaml"))
-    hdgp_copy = RL_WS / "hdgp/source/openarm/openarm/agnostic/modules/vendor_arm_control_gains.yaml"
+    hdgp_copy = RL_WS / "learning_ws/drl_ws/source/openarm/openarm/agnostic/modules/vendor_arm_control_gains.yaml"
     if hdgp_copy.exists():
         copies.append(hdgp_copy)
     assert len(copies) >= 2, f"사본이 하나뿐이다 — 경로 규칙이 바뀌었나: {copies}"
@@ -169,7 +169,7 @@ def test_every_control_gains_copy_in_the_workspace_agrees():
 
 def test_hand_pid_expectation_equals_the_dg5f_vendor_driver_file():
     """손 기대 PID 가 벤더 드라이버 yaml 과 같은가 — 팔과 같은 규칙을 손에도 적용한다."""
-    vendor = RL_WS / "urdf/vendor/delto_m_ros2/dg5f_driver/config/dg5f_both_pid_all_controller.yaml"
+    vendor = RL_WS / "r2s/robot_descriptions/vendor/delto_m_ros2/dg5f_driver/config/dg5f_both_pid_all_controller.yaml"
     if not vendor.is_file():
         pytest.skip(f"DG-5F 벤더 PID 원본 없음: {vendor}")
     import re

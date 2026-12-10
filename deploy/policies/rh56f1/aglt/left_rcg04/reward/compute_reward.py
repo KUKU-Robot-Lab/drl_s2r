@@ -196,7 +196,7 @@ def compute_reward(ctx: RewardContext) -> tuple[torch.Tensor, dict[str, torch.Te
     REACH_THUMB_SHARE = 0.3  # thumb part, rest averaged over the four fingers
     REACH_TOP = 0.8         # x mouth height: tips above it (over the rim / at the neck) count as away
     REACH_PAD = 0.008       # m: the tip point sits off the pad (rg3wi touching tips: r - R median -1..+5 mm, thumb +9..+18 mm)
-    # iter_06 (rg3wm ep600-1400, 10.15 deterministic replays 64 env x 900, ~/rl_ws/videos/grasp_hw_1015_wm_reset): the grasp was
+    # iter_06 (rg3wm ep600-1400, 10.15 deterministic replays 64 env x 900, ~/learning_ws/videos/grasp_hw_1015_wm_reset): the grasp was
     # found (both hands by ep500-700) and then dropped by the left hand (ep1025 on: contact 0.8 -> 0.04, 300 epochs).
     # (1) the held grasp paid little: fingers = 9 x finger_q x cmd_f x depth_f x height_f, five floored factors. Right hand,
     #     all five fingers on the object: thumb flexion command -0.83 (cmd_f ~0.2) and palm +3 mm above the origin
@@ -214,7 +214,7 @@ def compute_reward(ctx: RewardContext) -> tuple[torch.Tensor, dict[str, torch.Te
     THUMB_FLOOR = 0.5       # quality factor without the thumb on the object (thumb tip not required, user 10.14)
     MORE_3 = 0.4            # quality factor at 3 kinds of fingers, 1.0 at 5 (iter_07: 0.7 -> 0.6, iter_09: 0.4, user 10.17 "5점 파지")
     LIFT_DEAD = 0.005       # m: rise below this is pushing / tilting on the table, not a lift
-    # iter_07 (rg3wn ep4900, 10.16 replays 64 env x 900 with substep 4, ~/rl_ws/videos/grasp_hw_1016_wn_pen/_raw/phys): with
+    # iter_07 (rg3wn ep4900, 10.16 replays 64 env x 900 with substep 4, ~/learning_ws/videos/grasp_hw_1016_wn_pen/_raw/phys): with
     # physics faults ending the episode again (terminated, as in the earlier runs), the right hand's "touching, not yet
     # held" state is worth less than the closed hand hovering without contact (two fingers on V 532-561 vs 569): touching
     # ends 0.35-0.43 % of steps, hovering 0 %. Contact itself must clearly pay. User 10.16: (1) a closing guide that ends at

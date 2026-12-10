@@ -13,11 +13,11 @@
 
 실기 통합 런치:
 
-- [openarm_left_gripper_right_dg5_real.launch.py](/home/user/rl_ws/sim2real/robot/integrated_control/launch/openarm_left_gripper_right_dg5_real.launch.py)
+- [openarm_left_gripper_right_dg5_real.launch.py](/home/user/drl_s2r/robot/integrated_control/launch/openarm_left_gripper_right_dg5_real.launch.py)
 
 OpenArm 컨트롤러 설정:
 
-- [openarm_left_gripper_bimanual_controllers.yaml](/home/user/rl_ws/sim2real/robot/integrated_control/config/openarm_left_gripper_bimanual_controllers.yaml)
+- [openarm_left_gripper_bimanual_controllers.yaml](/home/user/drl_s2r/robot/integrated_control/config/openarm_left_gripper_bimanual_controllers.yaml)
 
 실제 팔 제어 토픽:
 

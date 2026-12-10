@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-DEFAULT_URDF = Path("/home/user/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf")
+DEFAULT_URDF = Path("/home/user/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf")
 ARM_JOINTS = tuple(f"l_aj_{i}" for i in range(1, 8))
 BASE_LINK = "l_hl_gripper_base"
 GRIPPER_JOINTS = ("l_hj_gripper_mount", "l_hj_gripper_tcp",
@@ -108,7 +108,7 @@ class LeftGripperFK:
     def __init__(self, urdf_path: Path | str = DEFAULT_URDF,
                  robot_control_src: str | None = None) -> None:
         import sys
-        sys.path.insert(0, robot_control_src or "/home/user/rl_ws/robot_control/src")
+        sys.path.insert(0, robot_control_src or "/home/user/robot_driver/src")
         from robot_control.kinematics import chain_from_urdf
 
         self.urdf_path = Path(urdf_path)

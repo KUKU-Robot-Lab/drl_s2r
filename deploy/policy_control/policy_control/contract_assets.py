@@ -25,9 +25,9 @@ from .contract import (SCHEMA, ActionCfg, AssetInfo, ContractError, DeployContra
                        from_dict, legacy_sides, load_driver_gains, to_dict, validate)
 
 RL_WS = _paths.RL_WS
-ASSET_ROOT = RL_WS / "hdgp/assets/robot"
+ASSET_ROOT = RL_WS / "learning_ws/drl_ws/assets/robot"
 DEFAULT_ASSET = "openarm_dg5f-m_bi_rl"
-GAINS_YAML = RL_WS / "urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml"
+GAINS_YAML = RL_WS / "r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml"
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 #: control-only cadence: the grasp_s2r fabric loop (60 Hz, 2 sub-steps, damping 10) — the same numbers
 #: every DG-5F run dump carried; a policy contract overrides them from its own dump.

@@ -43,7 +43,7 @@ public:
   : Node("right_arm_eef_controller")
   {
     declare_parameter<std::string>(
-      "urdf_path", "/home/user/rl_ws/sim2real/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf");
+      "urdf_path", "/home/user/drl_s2r/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf");
     declare_parameter<std::string>("root_link", "openarm_right_link0");
     declare_parameter<std::string>("tip_link", "palm_ee");
     declare_parameter<std::string>("joint_state_topic", "/joint_states");

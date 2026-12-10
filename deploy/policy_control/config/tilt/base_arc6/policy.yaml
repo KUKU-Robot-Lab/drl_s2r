@@ -33,7 +33,7 @@ hdgp:
     source/openarm/openarm/agnostic/modules/ready_carry/mover.py: 5c8f015fda6cdb3e7ae590abf5ba6e25
     assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf: f338d043ce3481f72e37ec4c79e20d43
 # 학습 정책이 아니라 궤적 자산이라 deploy/policies(정책 등록부)가 아니라 여기 둔다. ref/ 는 홈 경로 npz(deploy/policy_control/paths)
-# 처럼 저장소에 추적한다(합 0.7 MB). 원본: ~/rl_ws/s2r_2nd/replay_chain/pour/ref/
+# 처럼 저장소에 추적한다(합 0.7 MB). 원본: ~/learning_ws/s2r_2nd/replay_chain/pour/ref/
 #   (server · arm4090 에도 같은 폴더). D4 teach/arc6_meta.json 이 쓴 것과 같은 파일(뱅크 원본 md5 4d85d657…).
 #   bank_env17_startdr_x4.npz 는 범위 검사(export_s2r_traj.bank_box)에 쓰는 키만 남긴 사본:
 #     python3 -c "import numpy as np; d=np.load('<원본>'); np.savez_compressed('ref/bank_env17_startdr_x4.npz',

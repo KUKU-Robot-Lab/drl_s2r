@@ -19,9 +19,9 @@ from pathlib import Path
 parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 parser.add_argument("--task", default="open-sens_r_grasp_s2r-play-lstm")
 parser.add_argument("--checkpoint", type=Path, default=Path(
-    "/home/user/rl_ws/sim2real/logs/policy/right_m1/nn/m1_final.pth"))
+    "/home/user/drl_s2r/logs/policy/right_m1/nn/m1_final.pth"))
 parser.add_argument("--out", type=Path, default=Path(
-    "/home/user/rl_ws/sim2real/logs/shadow/sim_m1_right"))
+    "/home/user/drl_s2r/logs/shadow/sim_m1_right"))
 parser.add_argument("--num_envs", type=int, default=4)
 parser.add_argument("--success_episodes", type=int, default=3)
 parser.add_argument("--max_steps", type=int, default=4000)
@@ -34,7 +34,7 @@ parser.add_argument("--stochastic", action="store_true",
                          "goal 3~7cm 못 미칠 때의 대조 실험용")
 parser.add_argument("--gui", action="store_true")
 
-_HDGP = Path("/home/user/rl_ws/hdgp")
+_HDGP = Path("/home/user/learning_ws/drl_ws")
 sys.path.insert(0, str(_HDGP / "source" / "openarm"))
 sys.path.insert(0, str(_HDGP / "scripts" / "tools"))
 

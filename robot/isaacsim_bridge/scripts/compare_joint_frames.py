@@ -5,8 +5,8 @@ This is for diagnosing cases where a joint has the same drive settings but a dif
 "zero pose" because the joint frame itself was authored differently.
 
 Default comparison:
-    source: /home/user/rl_ws/openarm_bimanual/openarm_bimanual.usd
-    target: /home/user/rl_ws/urdf/openarm_modular_dual/openarm_modular_dual.usd
+    source: /home/user/learning_ws/openarm_bimanual/openarm_bimanual.usd
+    target: /home/user/r2s/robot_descriptions/openarm_modular_dual/openarm_modular_dual.usd
     joints: openarm_left_joint1
 
 Run inside Isaac Sim Script Editor:
@@ -14,7 +14,7 @@ Run inside Isaac Sim Script Editor:
     import sys, runpy
     sys.argv = ["compare_joint_frames.py"]
     runpy.run_path(
-        "/home/user/rl_ws/sim2real_control/isaacsim_bridge/scripts/compare_joint_frames.py",
+        "/home/user/drl_s2r/isaacsim_bridge/scripts/compare_joint_frames.py",
         run_name="__main__",
     )
 
@@ -23,7 +23,7 @@ Or with specific joints:
     import sys, runpy
     sys.argv = ["compare_joint_frames.py", "--joint", "openarm_left_joint1", "--joint", "openarm_left_joint2"]
     runpy.run_path(
-        "/home/user/rl_ws/sim2real_control/isaacsim_bridge/scripts/compare_joint_frames.py",
+        "/home/user/drl_s2r/isaacsim_bridge/scripts/compare_joint_frames.py",
         run_name="__main__",
     )
 """
@@ -62,8 +62,8 @@ except ModuleNotFoundError:
     from pxr import Usd, UsdPhysics
 
 
-DEFAULT_SOURCE_USD = Path("/home/user/rl_ws/openarm_bimanual/openarm_bimanual.usd")
-DEFAULT_TARGET_USD = Path("/home/user/rl_ws/urdf/openarm_modular_dual/openarm_modular_dual.usd")
+DEFAULT_SOURCE_USD = Path("/home/user/learning_ws/openarm_bimanual/openarm_bimanual.usd")
+DEFAULT_TARGET_USD = Path("/home/user/r2s/robot_descriptions/openarm_modular_dual/openarm_modular_dual.usd")
 DEFAULT_JOINTS = ["openarm_left_joint1"]
 COMPARE_ATTRS = [
     "physics:axis",

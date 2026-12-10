@@ -27,9 +27,9 @@ from arm_pd_model import (  # noqa: E402
     load_arm_pd,
     second_order_characteristics,
 )
-WS_ROOT = Path(__file__).resolve().parents[2]          # ~/rl_ws
+WS_ROOT = Path(__file__).resolve().parents[2]          # ~/learning_ws
 
-URDF = WS_ROOT / "urdf/generated/rl/openarm_tesollo_bi_s_rl.urdf"
+URDF = WS_ROOT / "r2s/robot_descriptions/generated/rl/openarm_tesollo_bi_s_rl.urdf"
 ARM = [f"r_aj_{i}" for i in range(1, 8)]
 
 needs_urdf = pytest.mark.skipif(not URDF.exists(), reason="자산 URDF 없음")

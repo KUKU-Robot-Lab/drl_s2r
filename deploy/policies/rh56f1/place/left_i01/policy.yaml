@@ -6,7 +6,7 @@ side: left
 checkpoint: last_open-rh_l_place-lstm_ep_800_rew_935.48755.pth
 summary: 우 place i09 ep4000 거울 → 보상 iter_01 로 이어 학습 ep800
 eval: 결정론 128 env × 1800 스텝(2511 에피소드) 완벽 0.851 · 부분 0.066 · 실패 0.084 · 같은 조건 거울 원본 0.306
-source: 'arm4090:~/rl_ws/our_source/policy/place_l_i01_ep800 (md5 22c186e46518fc955b5be8f6299b0a6a)'
+source: 'arm4090:~/learning_ws/our_source/policy/place_l_i01_ep800 (md5 22c186e46518fc955b5be8f6299b0a6a)'
 interface: obs 96 · critic 128 · action 13 (rh_aglt 와 같은 차원 · 디코더)
 note: >-
   server GPU0 place_l_i01(보상 reward_gen/rh_place_l/iter_01). 평가는 홀더 고정 배치(holder_y_shift_fixed 0 · DR 축소),

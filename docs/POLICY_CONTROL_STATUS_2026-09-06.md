@@ -103,7 +103,7 @@ fake 플랜트의 **파지 성공은 미달**: MockArm(관절별 2차 PD+마찰+
 | sim2real 계약 게이트 | kp 만 대조, kd 는 정보 | **kp·kd 둘 다** 대조 |
 | 실기 손 PID | bringup 마다 4.5 재적용 | 벤더 1.5(드라이버 기본과 같음) |
 
-- 단일 출처 `hdgp/…/agnostic/modules/vendor_gains.py` + 패키지 안 yaml 사본 2개(★학습 서버에는 `rl_ws/urdf` 가 없다). 강제 테스트 hdgp 쪽 `source/openarm/openarm/agnostic/modules/tests/test_vendor_gains.py` 20개 (이 저장소 파일이 아니다)가 값·소비처·드리프트 3축을 잠근다. 폐지 트랙 13개는 `LEGACY_ALLOWED` 로 동결.
+- 단일 출처 `hdgp/…/agnostic/modules/vendor_gains.py` + 패키지 안 yaml 사본 2개(★학습 서버에는 `r2s/robot_descriptions` 가 없다). 강제 테스트 hdgp 쪽 `source/openarm/openarm/agnostic/modules/tests/test_vendor_gains.py` 20개 (이 저장소 파일이 아니다)가 값·소비처·드리프트 3축을 잠근다. 폐지 트랙 13개는 `LEGACY_ALLOWED` 로 동결.
 - `test_pc_pd_gains.py` 가 워크스페이스 `control_gains.yaml` 사본 6개 일치와 손 PID ↔ 벤더 파일 일치를 잠근다.
 - 자산 USD 는 이미 벤더값이라 **재빌드 불필요**(build_usd.py 가 벤더 파일에서 이식: 팔 14 + 손 40 관절).
 

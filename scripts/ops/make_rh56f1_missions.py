@@ -292,7 +292,7 @@ PLACE_FIXED = (("blue", "right"), ("pink", "right"), ("shaker", "left"))
 # ★11.19 act 세션: 목 포함 16차원 run(팔 14 + head_pan · head_tilt). md5 050000 4c7656ad… · 010000 2c2d4df3…
 #   브리지(motion_acq a98208f~)가 dataset 이름으로 16차원을 알아보고 --execute 때만 /head/target_stream 발행.
 #   --max-head-vel(기본 60 deg/s) · --max-head-start-gap(기본 30 deg, motion_acq ecba4b0) 은 브리지 기본값을 쓴다. 이전 14차원 run: …_v3090_1119_1512
-ACT_TILT_RUN = "$HOME/rl_ws/ril/runs/act_train_tilt_35seg_head_1119b_val3_1119_2154"
+ACT_TILT_RUN = "$HOME/learning_ws/il_ws/runs/act_train_tilt_35seg_head_1119b_val3_1119_2154"
 ACT_TILT_CKPTS = ("010000", "050000")
 ACT_TILT_TEMPORAL_ENSEMBLE = "0.1"   # ★11.20 act 확정(motion_acq 35ac30d, sim 64 env x 시드 3): 목표 변화 최대 2.2°/스텝 · 흘림 1.07(없이 10.2)
 ACT_TILT_MAX_VEL = "1.0"                              # rad/s — 허용 (0, 1.5]. 11.19 사용자: act 세션 권장 1.0(0.5 면 시연 속도 p90 0.57 이라 클립 15프레임 연속 abort 가능)
@@ -630,7 +630,7 @@ RECALIB_HINT = (f"scripts/calib/table_cad_extrinsics.py --init {CAMERA_EXTRINSIC
                 f"--head-config {HEAD_CONFIG}. 바꾸려면 s2r:vision 의 ChArUco 재보정"
                 " logs/runs/261115/head_2048/charuco/charuco_cap.py · fit_charuco.py")
 #: 원격 인지 PC 에서 도는 명령 — 홈에서 시작하는 ssh(사용자 이름이 PC 마다 달라 상대 경로, perception_launcher 와 같은 규약)
-REMOTE_SIM2REAL = "rl_ws/sim2real"
+REMOTE_SIM2REAL = "drl_s2r"
 #: 인지 PC 의 sim2real 전용 파이썬 — ★10.13 vision-3090 시스템 python3 는 ~/.local numpy 2.2 가 scipy 1.8 을 깨서
 #  홀더 노드(scipy.optimize) · 영상 기록기(scipy.spatial)가 시작하자마자 죽는다. scripts/vision/venv_setup.sh 가 만든다
 REMOTE_PY = ".venv/bin/python"
@@ -1371,7 +1371,7 @@ def _run(kind: str) -> dict:
              + (" · bag tilt_pour" if real else ""),
              ["python3", f"{PC}/tools/tilt_pour.py", *([] if real else ["--no-record"])], execute_args=["--execute"]),
     ]
-    # $1 = 체크포인트(ACT_TILT_CKPTS) — actions.py 가 카드 선택으로 바꾼다. 실행 기록: ~/rl_ws/ril/_work/act_tilt_runs/<시각>/summary.json
+    # $1 = 체크포인트(ACT_TILT_CKPTS) — actions.py 가 카드 선택으로 바꾼다. 실행 기록: ~/learning_ws/il_ws/_work/act_tilt_runs/<시각>/summary.json
     # ★11.19 act: 정책이 목(pan · tilt)도 움직이고 브리지는 목을 되돌리지 않는다(정본 = head_home). abort(시작 차이 · 속도 ·
     # 추종 오차 · 지연)면 브리지가 0 이 아닌 값으로 끝나 runner 가 다음 명령을 건너뛰므로, 목 복귀는 같은 셸 안에서
     # 브리지 종료 코드와 상관없이 --execute 일 때만 하고 브리지 종료 코드를 그대로 돌려준다(dry run 은 목을 안 움직인다).
@@ -1391,7 +1391,7 @@ def _run(kind: str) -> dict:
     cam_note = (f" · 머리 카메라 bag({PERCEPTION_HOST} logs/runs/<날짜>/bags/<시각>_act_tilt/camera, "
                 "브리지가 끝나면 정상 · abort 모두 끊고 camera.mp4)")
     act = ["bash", "-lc", f'c="{ACT_TILT_RUN}/checkpoints/$1/pretrained_model"; shift; {cam}'
-                          'python3 "$HOME/rl_ws/ril/act_tilt_bridge.py" --ckpt "$c" "$@"; rc=$?; '
+                          'python3 "$HOME/learning_ws/il_ws/act_tilt_bridge.py" --ckpt "$c" "$@"; rc=$?; '
                           + ('kill $B; ' if cam else '') +
                           'case " $* " in *" --execute "*) echo "[act_tilt] 브리지 종료 $rc — 목을 head_home 자세로"; '
                           f'{head_back} --execute; h=$?; [ $rc -eq 0 ] && rc=$h;; esac; exit $rc',
@@ -1400,7 +1400,7 @@ def _run(kind: str) -> dict:
     run["act_tilt_dry"] = [
         _cmd("오른팔 → ACT 시작 자세 — 계획 · 검사만(이동 없음) · 시연 시작 자세 중 무작위 하나"
              + (" · 목 목표(시연 head)는 출력만" if real else "") + " · 걸리면 브리지 안 띄움", act_start),
-        _cmd("ACT tilt dry run — 추론만(발행 없음) · 기록 ~/rl_ws/ril/_work/act_tilt_runs/<시각>/"
+        _cmd("ACT tilt dry run — 추론만(발행 없음) · 기록 ~/learning_ws/il_ws/_work/act_tilt_runs/<시각>/"
              + (cam_note if cam_on else ""), act),
     ]
     run["act_tilt"] = [
@@ -1410,7 +1410,7 @@ def _run(kind: str) -> dict:
         _cmd("오른팔만 ACT 시작 자세로(왼팔 · 두 손 그대로) — 시연 시작 자세 중 무작위 하나 · plan_carry 계획 · 검사 → "
              "replay_to_pd" + (" → 목을 같은 자세의 시연 head 로(head_move)" if real else "")
              + " · 걸리거나 도착 못 하면 브리지 안 띄움", act_start, execute_args=["--execute"]),
-        _cmd("ACT tilt 붓기 — 두 팔 정책 목표 발행 → 끝에 두 팔 episode stop · 기록 ~/rl_ws/ril/_work/act_tilt_runs/<시각>/"
+        _cmd("ACT tilt 붓기 — 두 팔 정책 목표 발행 → 끝에 두 팔 episode stop · 기록 ~/learning_ws/il_ws/_work/act_tilt_runs/<시각>/"
              + (" → 정상 · abort 모두 목을 head_home 자세로(다음 FP++ · 놓기 좌표는 이 자세 기준)" if real else "")
              + (cam_note if cam_on else ""),
              act, execute_args=["--execute"]),

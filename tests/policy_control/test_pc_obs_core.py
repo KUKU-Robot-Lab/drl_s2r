@@ -61,7 +61,7 @@ def test_unknown_builder_is_an_error():
 @pytest.fixture(scope="module")
 def left_fk():
     c = C.load_contract(LEFT_CONTRACT)
-    return fk_numpy.make_fk(c, rl_ws=RL_WS)
+    return fk_numpy.make_fk(c, home=RL_WS)
 
 
 @needs_left
@@ -107,7 +107,7 @@ def test_fabric_fk_adapter_converts_euler_zyx_and_orders_tips():
 def test_make_fk_fabric_kind_requires_callables():
     c = C.load_contract(RIGHT_CONTRACT)
     with pytest.raises(fk_numpy.FKError):
-        fk_numpy.make_fk(c, rl_ws=RL_WS)
+        fk_numpy.make_fk(c, home=RL_WS)
 
 
 # ------------------------------------------------------------------ left core
@@ -254,7 +254,7 @@ def right_parts():
     c = C.load_contract(RIGHT_CONTRACT)
     cfg = sources.load_robot_cfg(ROBOTS / "right_dg5f_real.yaml")
     stub = _StubFK()
-    fk = fk_numpy.make_fk(c, rl_ws=RL_WS, palm_pose_fn=stub.palm, tips_fn=stub.tip)
+    fk = fk_numpy.make_fk(c, home=RL_WS, palm_pose_fn=stub.palm, tips_fn=stub.tip)
     return c, cfg, stub, obs_core.ObsCore(c, cfg, fk)
 
 
@@ -368,7 +368,7 @@ needs_dg5fm = pytest.mark.skipif(not (DG5FM_CONTRACT.exists() and ASSET_CONTRACT
 @pytest.fixture(scope="module")
 def dg5fm():
     c = C.load_contract(DG5FM_CONTRACT)
-    return c, fk_numpy.make_fk(c, rl_ws=RL_WS, kind="urdf_chain")
+    return c, fk_numpy.make_fk(c, home=RL_WS, kind="urdf_chain")
 
 
 @needs_dg5fm
@@ -408,8 +408,8 @@ def test_obs_core_refuses_wrong_side_control_only_and_foreign_palm(dg5fm):
         obs_core.ObsCore(c, sources.load_robot_cfg(ROBOTS / "dg5f_m_left_fake.yaml"), fk, side="right")
     ctl = C.load_contract(ASSET_CONTRACT)
     with pytest.raises(obs_core.ObsError, match="control-only"):
-        obs_core.ObsCore(ctl, bi, fk_numpy.make_fk(ctl, rl_ws=RL_WS), side="right")
-    left_fk = fk_numpy.make_fk(ctl, rl_ws=RL_WS, side="left")            # 왼손 FK 를 우팔 계약에 꽂으면 거부
+        obs_core.ObsCore(ctl, bi, fk_numpy.make_fk(ctl, home=RL_WS), side="right")
+    left_fk = fk_numpy.make_fk(ctl, home=RL_WS, side="left")            # 왼손 FK 를 우팔 계약에 꽂으면 거부
     with pytest.raises(obs_core.ObsError, match="palm_body"):
         obs_core.ObsCore(c, bi, left_fk, side="right")
     old_gripper = sources.load_robot_cfg(ROBOTS / "left_gripper_fake.yaml")

@@ -21,7 +21,7 @@ from policy_control import pour_fj as F  # noqa: E402
 from policy_control.pour_profiles import load_mimic_pair  # noqa: E402
 
 ASSET = "openarm_rh56f1_bi_rl"
-URDF = _paths.RL_WS / "hdgp" / "assets" / "robot" / ASSET / f"{ASSET}.urdf"
+URDF = _paths.RL_WS / "learning_ws/drl_ws" / "assets" / "robot" / ASSET / f"{ASSET}.urdf"
 
 
 def hand_obs_order_from_meta(meta: dict) -> dict | None:
@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--run", required=True, help="params/{env,agent}.yaml 이 있는 런 폴더")
     ap.add_argument("--checkpoint", help="nn/ 에 하나가 아니면 명시")
     ap.add_argument("--hand-obs-order", help="trace_meta.json — 손 관측(PhysX) 순서 실측")
-    ap.add_argument("--hdgp", default=str(_paths.RL_WS / "hdgp"))
+    ap.add_argument("--hdgp", default=str(_paths.RL_WS / "learning_ws/drl_ws"))
     ap.add_argument("--out", help="기본 <run>/pour_fj_contract.json")
     args = ap.parse_args(argv)
     run = Path(args.run).resolve()

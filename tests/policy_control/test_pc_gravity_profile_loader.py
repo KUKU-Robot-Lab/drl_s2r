@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 SIM2REAL = Path(__file__).resolve().parents[2]
-PROFILE = Path("/home/user/rl_ws/robot_control/src/robot_control/profiles/openarm_tesollo.yaml")
+PROFILE = Path("/home/user/robot_driver/src/robot_control/profiles/openarm_tesollo.yaml")
 needs_profile = pytest.mark.skipif(not PROFILE.exists(), reason="robot_control 프로필 없음")
 
 

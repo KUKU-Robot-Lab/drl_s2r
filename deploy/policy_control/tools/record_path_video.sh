@@ -3,9 +3,9 @@
 #
 #   deploy/policy_control/tools/record_path_video.sh deploy/policy_control/paths/home_right.npz
 #   REVERSE=1 deploy/policy_control/tools/record_path_video.sh logs/policy_control/reset_right.npz   # 리셋(되짚기)
-#   SPEED=2 OUT=~/rl_ws/our_source/x.mp4 ...
+#   SPEED=2 OUT=~/learning_ws/our_source/x.mp4 ...
 #
-# env: REVERSE(0|1) · SPEED(기본 1) · OUT(기본 ~/rl_ws/our_source/<npz 이름>_<날짜>.mp4) · CUP · POLICY_DIR
+# env: REVERSE(0|1) · SPEED(기본 1) · OUT(기본 ~/learning_ws/our_source/<npz 이름>_<날짜>.mp4) · CUP · POLICY_DIR
 #      HAND(keep|pd|contract|CSV — 이동 중 손 자세) · HAND_FROM(주면 맨 앞에서 손이 그 자세에서 HAND 로 움직인다)
 #
 # 손을 빼면(HAND 기본 keep) 화면의 손은 **정책 리셋 자세로 굳어 있다** — 실기의 손 모양이 아니다.
@@ -21,7 +21,7 @@ cd "$SIM2REAL"
 
 STAMP="$(date +%Y%m%d_%H%M%S)"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/path_video_XXXXXX")"
-OUT="${OUT:-$HOME/rl_ws/our_source/$(basename "${NPZ%.npz}")_${STAMP}.mp4}"
+OUT="${OUT:-$HOME/learning_ws/our_source/$(basename "${NPZ%.npz}")_${STAMP}.mp4}"
 LOG="$WORK/viewer.log"
 mkdir -p "$(dirname "$OUT")" "$WORK/frames"
 

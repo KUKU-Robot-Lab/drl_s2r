@@ -23,7 +23,7 @@ done
 if [ -z "$side" ]; then side=right; case "$(basename "$plan")" in *left*) side=left ;; esac; fi
 case "$side" in right|left) ;; *) echo "--side 는 right|left: $side" >&2; exit 2 ;; esac
 name="touch_$(basename "${out%.npz}")"
-export RH56F1_RECORD_ENV="${RH56F1_RECORD_ENV:-source /opt/ros/humble/setup.bash; source \$HOME/rl_ws/robot_control/ros_ws/install/setup.bash; source $SIM2REAL/config/ros_domain.env; export ROS_DOMAIN_ID=\$S2R_REAL_DOMAIN ROS_LOCALHOST_ONLY=0; source $SIM2REAL/config/dds/lan_profile.sh}"
+export RH56F1_RECORD_ENV="${RH56F1_RECORD_ENV:-source /opt/ros/humble/setup.bash; source \$HOME/robot_driver/ros_ws/install/setup.bash; source $SIM2REAL/config/ros_domain.env; export ROS_DOMAIN_ID=\$S2R_REAL_DOMAIN ROS_LOCALHOST_ONLY=0; source $SIM2REAL/config/dds/lan_profile.sh}"
 export CAMERA="${CAMERA:-/camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info /policy_control/joint_target}"
 export CAMERA_HZ="${CAMERA_HZ:-10}" HAND_SIDES="${HAND_SIDES:-$side}"
 REC=deploy/policy_control/tools/rh56f1_record.sh

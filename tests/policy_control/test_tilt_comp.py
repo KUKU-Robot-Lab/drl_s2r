@@ -9,7 +9,7 @@ import pytest
 from policy_control import pd_law as L
 from policy_control.tilt_comp import TiltComp, TiltCompCfg
 
-URDF = Path(__file__).resolve().parents[3] / "hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF = Path(__file__).resolve().parents[3] / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 JOINTS = [f"l_aj_{i}" for i in range(1, 8)]
 
 

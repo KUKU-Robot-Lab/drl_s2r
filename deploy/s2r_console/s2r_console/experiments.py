@@ -238,7 +238,7 @@ ACT_TILT_ITEM = ("act_tilt_dry", "act_tilt")
 ACT_TILT_CKPTS = ("010000", "050000")
 ACT_TILT_MAX_VEL = (0.0, 1.5)
 ACT_TILT_DEFAULT_VEL = 1.0                     # ★11.19 사용자: act 권장 1.0 (미션 argv 기본과 같게)
-ACT_TILT_RUNS = Path(os.environ.get("ACT_TILT_RUNS", Path.home() / "rl_ws/ril/_work/act_tilt_runs"))
+ACT_TILT_RUNS = Path(os.environ.get("ACT_TILT_RUNS", Path.home() / "learning_ws/il_ws/_work/act_tilt_runs"))
 _ACT_KEYS = ("result", "error", "steps", "published", "seconds", "latency_ms", "max_target_minus_measured_rad",
              "max_image_age_s", "max_state_age_s", "max_vel",
              "max_head_target_minus_measured_deg")    # ★11.19 목 포함(16차원) run 만 — 기록만 하고 abort 는 안 한다

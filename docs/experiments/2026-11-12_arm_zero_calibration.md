@@ -23,7 +23,7 @@
 
 요청에 포함된 [제조사 절차](https://docs.openarm.dev/setup/openarm-setup/motor-config#step-2-zero-position-calibration)는 최초 웹 도구에서 404를 반환했으나 이후 curl로 HTTP 200 본문을 읽었다(공식 페이지 갱신일 2026-11-10). 기준 영점 근처의 물리 시작 자세와 한 팔씩 자동 보정 요구를 확인했다. 상세 순서·임계값은 **로컬 제조사 소스에서 직접 확인**했다.
 
-- `../robot_control/ros_ws/src/openarm_can/setup/openarm-can-zero-position-calibration`
+- `../robot_driver/ros_ws/src/openarm_can/setup/openarm-can-zero-position-calibration`
 - 저장소 HEAD: `396cf537752641b8d0fc782dd08853d8fa0a2cc4`
 - 파일 SHA256: `c6cdda3b1ee3d44637fc08a6c28724d90ce2b45cb0969c8092f31c7baee80423`
 - 상태/단일 모터 패킷 근거: 같은 저장소 `python/src/openarm_can.cpp`, `src/openarm/damiao_motor/dm_motor_control.cpp`, `include/openarm/damiao_motor/dm_motor_constants.hpp`.
@@ -60,10 +60,10 @@
 - `config/arm_zero_calibration.yaml`: CAN·기준각·한계·준비 상태·경유점. null은 미확인이지 기본 승인값이 아니다.
 
 URDF 원본:
-`../urdf/generated/rl/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf`
+`../r2s/robot_descriptions/generated/rl/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf`
 SHA256: `c3809752c5dd6013ca9a6266bd904583ff223a728c8e6f9c1f093af8ee141d32`.
 
-제거 모델은 확인된 자산 `../hdgp/assets/robot/openarm_rh56f1_bi_v2_rl/openarm_rh56f1_bi_v2_rl.urdf`에서
+제거 모델은 확인된 자산 `../learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_v2_rl/openarm_rh56f1_bi_v2_rl.urdf`에서
 `r_hj_mount/l_hj_mount` 자식 subtree만 제외하고 `r_al_7/l_al_7`을 보존한다. 원본 해시
 `87009f2c70a28890a616fe972df8569a062b7d2d2ba43a2b984bd09381eb868f`를 설정과 실험 기록에 고정한다.
 URDF에서 양쪽 L7 질량이 `0.4659771327380578 kg`, L7 collision mesh가 `link7_flange_cut.stl`임을 확인했다.

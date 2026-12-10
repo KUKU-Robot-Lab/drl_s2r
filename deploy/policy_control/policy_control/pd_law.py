@@ -393,7 +393,7 @@ _OPTIONAL = {"home_hand", "hand_path_pose", "stationary_compensation", "qd_targe
 
 
 def load_pd_config(path: Path) -> PdConfig:
-    """Strict loader: every key known, every knob typed, paths resolved against rl_ws."""
+    """Strict loader: every key known, every knob typed, paths resolved against home (_paths.ws_path)."""
     path = Path(path)
     try:
         raw = yaml.safe_load(path.read_text())
@@ -523,7 +523,7 @@ def _gravity_block(raw: Mapping) -> GravityBlock:
 
 def _path(text: str) -> Path:
     p = Path(str(text)).expanduser()
-    return p if p.is_absolute() else _paths.RL_WS / p
+    return _paths.ws_path(p)
 
 
 # ------------------------------------------------------------------ derived

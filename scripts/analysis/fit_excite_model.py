@@ -38,12 +38,12 @@ import numpy as np
 import yaml
 from scipy.optimize import least_squares
 
-sys.path.insert(0, "/home/user/rl_ws/robot_control/src")
+sys.path.insert(0, "/home/user/robot_driver/src")
 
-R2S = Path("/home/user/rl_ws/sim2real/logs/r2s")
-URDF = Path("/home/user/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf")
-PROFILE = Path("/home/user/rl_ws/robot_control/src/robot_control/profiles/openarm_tesollo.yaml")
-FIST = Path("/home/user/rl_ws/sim2real/config/right_hand_fist.yaml")
+R2S = Path("/home/user/drl_s2r/logs/r2s")
+URDF = Path("/home/user/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf")
+PROFILE = Path("/home/user/robot_driver/src/robot_control/profiles/openarm_tesollo.yaml")
+FIST = Path("/home/user/drl_s2r/config/right_hand_fist.yaml")
 ARM = [f"r_aj_{i}" for i in range(1, 8)]
 R3 = np.array([0.038, 0.9, 0.6015, 2.0, 0.0294, 0.706, 0.4213])
 #: 적분 격자. 실기 지령 100 Hz 보다 촘촘해야 2차계가 제대로 선다.

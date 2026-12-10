@@ -1,6 +1,6 @@
 {
  "host": "local",
- "remote_dir": "/home/user/rl_ws/our_source/pour_bi_runs_0926/s2r/pour_i24_best",
+ "remote_dir": "/home/user/learning_ws/our_source/pour_bi_runs_0926/s2r/pour_i24_best",
  "run_commit": "8cc6c6c6",
  "reward_body_commit": "d66e4df5",
  "files": [

@@ -35,7 +35,7 @@ WAIT_SEC = 5.0
 #  09.01 에 그렇게 했다가 12관절 측정을 버렸다. 엄지 `_2` 는 [-3.142, 0] 인데
 #  검지·중지·약지 `_2` 는 [0, +2.0] 이고 소지 `_2` 는 [-0.419, +0.611] 이다.
 #  탐색을 [-3.142, 0] 으로 하면 실하한이 0 인 관절은 **아예 움직이지 않는다**.
-PROFILE_YAML = Path("/home/user/rl_ws/robot_control/src/robot_control/profiles"
+PROFILE_YAML = Path("/home/user/robot_driver/src/robot_control/profiles"
                     "/openarm_tesollo.yaml")
 
 

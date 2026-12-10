@@ -62,7 +62,7 @@ def inertia_at(urdf: Path, spec: SideSpec, q: np.ndarray | None = None) -> np.nd
 
 def gravity_from_urdf(urdf: Path, spec: SideSpec, tip_link: str) -> Callable[[np.ndarray], np.ndarray]:
     """자산 URDF 팔 체인의 g(q) (robot_control.kinematics). 손 페이로드는 안 넣는다(레거시 --gravity)."""
-    sys.path.insert(0, str(_SIM2REAL.parent / "robot_control" / "src"))
+    sys.path.insert(0, str(_SIM2REAL.parent / "robot_driver" / "src"))
     from robot_control.kinematics import chain_from_urdf
 
     chain = chain_from_urdf(Path(urdf).read_text(), list(spec.canonical), tip_link)

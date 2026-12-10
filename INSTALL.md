@@ -78,8 +78,8 @@ echo $ROS_DOMAIN_ID               # 126
 
 ## Step 3. 저장소 네 개 + 빌드
 
-sim2real 혼자로는 돌지 않는다. **네 저장소를 `~/rl_ws` 에 나란히** 둔다 — 코드가 이 상대 위치를 전제한다
-(`sim2real/../robot_control` 등).
+sim2real 혼자로는 돌지 않는다. **네 저장소를 홈 아래 12.10 배치**(`~/drl_s2r` · `~/robot_driver` · `~/learning_ws/drl_ws` · `~/r2s/robot_descriptions`)로 둔다 — 코드가 이 상대 위치를 전제한다
+(`drl_s2r/../robot_driver` 등).
 
 | 저장소 | 브랜치 | sim2real 이 쓰는 것 |
 |---|---|---|
@@ -89,21 +89,22 @@ sim2real 혼자로는 돌지 않는다. **네 저장소를 `~/rl_ws` 에 나란�
 | `KUKU-Robot-Lab/urdf` | main | 팔 PD 게인 `vendor/openarm_description/config/arm/v10/control_gains.yaml` |
 
 ```bash
-mkdir -p ~/rl_ws && cd ~/rl_ws
-git clone https://github.com/KUKU-Robot-Lab/sim2real.git
-git clone -b humble https://github.com/KUKU-Robot-Lab/robot_control.git
-git clone https://github.com/KUKU-Robot-Lab/hdgp.git
-git clone https://github.com/KUKU-Robot-Lab/urdf.git
+cd ~
+git clone https://github.com/KUKU-Robot-Lab/drl_s2r.git
+git clone https://github.com/KUKU-Robot-Lab/robot_driver.git
+mkdir -p ~/learning_ws ~/r2s
+git clone https://github.com/KUKU-Robot-Lab/drl_ws.git learning_ws/drl_ws
+git clone https://github.com/KUKU-Robot-Lab/robot_descriptions.git r2s/robot_descriptions
 # 이미 있으면 네 곳 모두 git pull
 ```
 
 > hdgp 는 비공개라 https 로는 `could not read Username` 에서 멈춘다. GitHub ssh 키가 있는 PC 는 ssh 주소로 받는다:
-> `git -C ~/rl_ws/hdgp fetch git@github.com:KUKU-Robot-Lab/hdgp.git main:refs/remotes/origin/main && git -C ~/rl_ws/hdgp merge --ff-only origin/main`
+> `git -C ~/learning_ws/drl_ws fetch git@github.com:KUKU-Robot-Lab/hdgp.git main:refs/remotes/origin/main && git -C ~/learning_ws/drl_ws merge --ff-only origin/main`
 
 ### Step 3-A. robot_control 드라이버 빌드
 
 ```bash
-cd ~/rl_ws/robot_control/ros_ws
+cd ~/robot_driver/ros_ws
 # 빌드 의존성 — 5090 에 깔린 것과 같게(09.29 arm4090 에서 빠져 있던 목록). openarm_can 은 CLI11 이 없으면 cmake 에서 멈춘다.
 sudo apt install -y build-essential cmake libboost-system-dev libboost-thread-dev libboost-dev libyaml-cpp-dev \
     libcli11-dev libspdlog-dev python3.10-venv \
@@ -122,8 +123,8 @@ cp src/delto_m_ros2/dg_sdk_ros2_bridge/libs/libDGSDK_171.so src/delto_m_ros2/dg_
 ### Step 3-B. sim2real policy_control 빌드 (★symlink 필수)
 
 ```bash
-cd ~/rl_ws/sim2real
-source /opt/ros/humble/setup.bash && source ../robot_control/ros_ws/install/setup.bash
+cd ~/drl_s2r
+source /opt/ros/humble/setup.bash && source ../robot_driver/ros_ws/install/setup.bash
 PYTHONNOUSERSITE=1 colcon build --packages-select policy_control --base-paths deploy --symlink-install
 readlink -f build/policy_control/policy_control     # → …/sim2real/deploy/policy_control/policy_control 이어야 한다
 ```
@@ -145,12 +146,12 @@ ros2 pkg list | grep -E "openarm_bringup|dg5f_driver|rh56f1_driver|policy_contro
 ROS(rclpy)가 보인다. 버전은 local5090 기준(2026-09-29) — 다르면 `check_host.py` 가 WARN 을 낸다.
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 python3 -m venv --system-site-packages .venv
 .venv/bin/pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128   # Blackwell=cu128+
 .venv/bin/pip install rl-games==1.6.1 mujoco==2.3.0 numpy==1.26.4 scipy==1.13.1 trimesh pyyaml pytest shapely==2.1.2 h5py==3.14.0
 # FABRICS(DG-5F fabric 단계): hdgp 안의 소스를 venv 에 연결
-echo "$HOME/rl_ws/hdgp/source/FABRICS/src" > .venv/lib/python3.10/site-packages/fabrics_sim.pth
+echo "$HOME/learning_ws/drl_ws/source/FABRICS/src" > .venv/lib/python3.10/site-packages/fabrics_sim.pth
 ```
 
 > `~/.local` 에 pydantic · flask 같은 사용자 패키지가 있으면 venv 로 새어 들어온다(include-system-site-packages).
@@ -162,7 +163,7 @@ echo "$HOME/rl_ws/hdgp/source/FABRICS/src" > .venv/lib/python3.10/site-packages/
 아래 rsync 의 `nn/*.pth` 는 끝 경로로 맞춰 손 · 과제 폴더 깊이와 상관없이 잡힌다. 빠진 것은 `scripts/setup/check_host.py` 가 정책마다 받는 명령을 알려 준다.
 
 ```bash
-rsync -av <5090 PC>:~/rl_ws/sim2real/deploy/policies/ ~/rl_ws/sim2real/deploy/policies/ \
+rsync -av <5090 PC>:~/drl_s2r/deploy/policies/ ~/drl_s2r/deploy/policies/ \
       --include='*/' --include='nn/*.pth' --include='trace.npz' --exclude='*'     # trace.npz: 골든 대조(dg5f_m/pour_fab/both_i24)
 ```
 
@@ -180,7 +181,7 @@ rsync -av <5090 PC>:~/rl_ws/sim2real/deploy/policies/ ~/rl_ws/sim2real/deploy/po
 ## Step 5. 점검 · 회귀 테스트 게이트
 
 ```bash
-cd ~/rl_ws/sim2real && source /opt/ros/humble/setup.bash
+cd ~/drl_s2r && source /opt/ros/humble/setup.bash
 python3 scripts/setup/check_host.py --robot dg5f       # 또는 --robot rh56f1 (arm4090) · --fetch 로 원격 비교
 python3 scripts/setup/check_host.py --robot rh56f1 --only cpu   # CPU 만 — 실기 미션 preflight 가 매번 부른다
 .venv/bin/python -m pytest tests -q -m "not gpu"        # 실패 0 이어야 실기

@@ -1,8 +1,8 @@
 {
   "schema": "policy_control/pour_fj_contract/v1",
   "task": "open-rh_b_pour_fj",
-  "run_dir": "/home/user/rl_ws/sim2real/deploy/policies/rh56f1/pour_fj/both_f01",
-  "checkpoint": "/home/user/rl_ws/sim2real/deploy/policies/rh56f1/pour_fj/both_f01/nn/last_open-rh_b_pour_fj-lstm_ep_2300_rew_1107.8425.pth",
+  "run_dir": "/home/user/drl_s2r/deploy/policies/rh56f1/pour_fj/both_f01",
+  "checkpoint": "/home/user/drl_s2r/deploy/policies/rh56f1/pour_fj/both_f01/nn/last_open-rh_b_pour_fj-lstm_ep_2300_rew_1107.8425.pth",
   "checkpoint_md5": "5102001cdd1eaca3f43060d8f4f486c3",
   "env_yaml_sha1": "bc6fcfac1ae1ccfd58d369ec5fe11c6b756dc7a4",
   "agent_yaml_sha1": "5aeba3bc782a40a0e338d356d4037b2b0b1cae5f",

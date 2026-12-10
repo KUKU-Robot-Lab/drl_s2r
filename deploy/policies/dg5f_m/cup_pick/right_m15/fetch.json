@@ -1,6 +1,6 @@
 {
  "host": "local",
- "remote_dir": "/home/user/rl_ws/our_source/cup_pick_runs_0926/runs/right/cp_r_m15",
+ "remote_dir": "/home/user/learning_ws/our_source/cup_pick_runs_0926/runs/right/cp_r_m15",
  "hdgp_head_at_fetch": "633e46e32ed62d36e86a002b0649fc3c16c6393e",
  "run_commit": "d38b4346",
  "files": [

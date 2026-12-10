@@ -21,7 +21,7 @@ F2 integral_rate j1~j4 = 0.1 / 0.2 / 0.4 N·m/s, 상한 1.0 N·m. F1 끔·F3·F4
 ## 1. 준비 (오프라인, 명령 0개)
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 analysis/friction/common/scripts/new_experiment.sh 261109_F1off_right right off F1 2.0 3
 ```
 

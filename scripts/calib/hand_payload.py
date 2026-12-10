@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 
 _HERE = Path(__file__).resolve().parent
-DEFAULT_URDF = Path("/home/user/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf")
+DEFAULT_URDF = Path("/home/user/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf")
 #: 손가락 관절 순서 규약(sim canonical) — 드라이버 이름 rj_dg_<f>_<j> 와 1:1.
 _FINGER_OF_INDEX = {1: "thumb", 2: "index", 3: "middle", 4: "ring", 5: "pinky"}
 #: grasp_s2r init 손자세(엄지 대향). 나머지 관절 0.

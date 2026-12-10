@@ -97,7 +97,7 @@ def _main_joint(args) -> int:
             side = "r" if "right" in str(args.run) or "_r_" in str(args.run) else None
             order = [n for n in names if "_hj_" in n and (side is None or n.startswith(f"{side}_hj_"))]
         source = f"measured: {spec}"
-    hdgp = Path(__file__).resolve().parents[4] / "hdgp"
+    hdgp = Path(__file__).resolve().parents[4] / "learning_ws/drl_ws"
     c = build_joint_contract(args.run, hdgp, args.asset or JOINT_DEPLOY_ASSET, hand_obs_order=order,
                              order_source=source, checkpoint=args.checkpoint)
     out = args.out or (args.run / JOINT_OUT_NAME)

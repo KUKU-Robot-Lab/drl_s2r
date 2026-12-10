@@ -36,7 +36,7 @@
 - d/1.5 정규화 · 0.2~1.5 m 자르기 · 3 채널 복제는 정책 쪽 전처리라 여기서 하지 않는다.
 - 헤더 stamp 는 원본 깊이 stamp 를 그대로 둔다. 지연은 /head_depth 수신 시각과 stamp 차이로 잰다.
 - 줄이기 함수(블록 중앙값 · K 축소)는 sim 학습과 같은 hdgp real_depth.py 를 고정 커밋 사본에서 읽는다
-  (policy_control.student_policy.load_pinned, config/hdgp_student_snapshot.yaml · HDGP_DIR 기본 ~/rl_ws/hdgp).
+  (policy_control.student_policy.load_pinned, config/hdgp_student_snapshot.yaml · HDGP_DIR 기본 ~/learning_ws/drl_ws).
 - 시작 때 설정(블록 · 바닥 컷 · K · 외부 파라미터 md5 · real_depth 출처)을 JSON 으로 /head_depth/config 에 한 번 낸다
   (transient_local). 정책은 ckpt depth_pre 와 student_policy.check_depth_config 로 대조한다.
 """

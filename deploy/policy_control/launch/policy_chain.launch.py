@@ -6,7 +6,7 @@
         robot:=dg5f_m_bi_fake side:=both fake:=true use_source:=true       # 제어 전용: fabric_node_{right,left} (direct 모드) 만
 
 인자
-  contract     deploy_contract.json 경로 (필수; rl_ws 기준 상대 또는 절대)
+  contract     deploy_contract.json 경로 (필수; 홈(~) 기준 상대 또는 절대)
   robot        config/robots/<name>.yaml 의 이름 또는 yaml 경로
   side         left | right | both | '' (기본 = 계약 primary_side). obs/fabric 노드의 ROS 파라미터 `side` 로 넘긴다.
                both 는 fabric 노드를 팔마다 하나씩(`fabric_node_right`, `fabric_node_left` — fabrics_sim 은 프로세스당 1개) 띄운다.
@@ -52,7 +52,7 @@ def check_domain(fake: bool) -> None:
 
 
 def resolve_path(value: str, base: Path | None = None) -> Path:
-    """절대경로 그대로; 상대경로는 cwd → sim2real → rl_ws 순으로 **존재하는 첫 것**(노드와 같은 규칙)."""
+    """절대경로 그대로; 상대경로는 cwd → drl_s2r → 홈 순으로 **존재하는 첫 것**(노드와 같은 규칙, 홈은 _paths.ws_path)."""
     p = Path(value).expanduser()
     if p.is_absolute():
         return p
@@ -60,7 +60,12 @@ def resolve_path(value: str, base: Path | None = None) -> Path:
     for b in bases:
         if (b / p).exists():
             return b / p
-    return bases[-1] / p
+    if base is not None:
+        return base / p
+    import sys
+    sys.path.insert(0, str(SIM2REAL / "deploy" / "policy_control"))
+    from policy_control._paths import ws_path   # 옛 최상위 이름(hdgp/, urdf/ …) → 새 배치
+    return ws_path(p)
 
 
 def resolve_robot(value: str) -> Path:

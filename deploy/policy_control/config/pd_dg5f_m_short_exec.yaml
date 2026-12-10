@@ -6,7 +6,7 @@
 #   gravity.urdf 와 payload 둘뿐이다 — 게인·발열·손 PID·리미터는 같은 손·같은 팔이라 그대로다.
 # 한 파일이 두 팔을 다 덮는다: pd 노드는 ROS 파라미터 `sides`(기본 = robot yaml ∩ 계약의 팔 전부, 우 → 좌)로
 # 팔을 고르고, 팔별 값(tip_link·payload)은 {left: …, right: …} 매핑이다. 태스크 값(홈·게인·vel_ff_scale)은 계약에서 읽는다.
-# 상대 경로는 rl_ws 루트 기준. 실기용 — execute false. 발행 = launch execute:=true AND yaml execute — 이 파일로는 켜지지 않는다.
+# 상대 경로는 홈(~) 기준(옛 최상위 이름은 _paths.ws_path 가 새 배치로 옮긴다). 실기용 — execute false. 발행 = launch execute:=true AND yaml execute — 이 파일로는 켜지지 않는다.
 #   발행은 사본 pd_dg5f_m_short_exec.yaml(execute 한 줄만 다름)로만, 콘솔 미션의 pd_arm_<side> 단계(승인)에서 띄운다.
 side: both
 execute: true                  # true 여야 컨트롤러 토픽·controller_manager 를 건드린다
@@ -100,7 +100,7 @@ gravity:
     right: [0.8128000, -0.005267, -0.016409, 0.181734]
   cap_nm: 20.0                 # gravity_comp_node TORQUE_CAP_NM
 gains:
-  yaml: urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml
+  yaml: r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml
   accept_sim_mismatch: false
 thermal:                       # j7 과열: preset 자세 대기 3.17 N·m 연속이 관절을 태운다(우 09.05)
   # ★2026-09-07 근거 교체 — 토크×시간 대리지표를 은퇴시키고 **실제 모터 온도**로 판정한다.

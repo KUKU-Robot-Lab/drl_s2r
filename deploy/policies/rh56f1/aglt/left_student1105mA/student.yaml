@@ -40,5 +40,5 @@ hdgp:
   mask_ref: 78e75059b75e3754733e34182fefc5569b7fd0a6:scripts/tools/student_adapters/mask_scene.py
 source:
   host: server
-  run: ~/rl_ws/our_source/student_grasp/1105m_A_l/s1
+  run: ~/learning_ws/our_source/student_grasp/1105m_A_l/s1
   spec: student/spec.json

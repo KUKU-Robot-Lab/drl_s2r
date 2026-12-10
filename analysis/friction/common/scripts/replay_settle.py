@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path.home() / "rl_ws/sim2real/deploy/policy_control"))
+sys.path.insert(0, str(Path.home() / "drl_s2r/deploy/policy_control"))
 from policy_control.pd_law import PdCommand  # noqa: E402
 from policy_control.pd_stationary import StationaryRuntime  # noqa: E402
 from policy_control import stationary_tracking as S  # noqa: E402

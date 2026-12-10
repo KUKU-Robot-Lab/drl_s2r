@@ -85,7 +85,7 @@
 ### 1) 트랙 설계만 확인 (아무것도 안 움직인다)
 
 ```bash
-R=/home/user/rl_ws/robot_control
+R=/home/user/robot_driver
 $R/.venv/bin/robotctl r2s collect --group openarm_right_arm \
     --amplitude-scale 0.65 --dry-run
 ```
@@ -94,7 +94,7 @@ $R/.venv/bin/robotctl r2s collect --group openarm_right_arm \
 ### 2) R3 까지 이동 (차렷 → R3, 811 프레임 = 16 s)
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 # 터미널 A — 연속 중력보상 (Ctrl-C 시 0 송출)
 python3 scripts/nodes/gravity_comp_node.py --payload 0.9130,-0.00450,-0.01723,0.22147 \
     --scale 1.0 --execute
@@ -112,7 +112,7 @@ python3 scripts/nodes/shadow_replay.py --sim logs/shadow/reset_both/reset_right_
 ```bash
 $R/.venv/bin/robotctl r2s collect --group openarm_right_arm \
     --amplitude-scale 0.65 --repetitions 3 \
-    --output /home/user/rl_ws/sim2real/logs/r2s/right_R3_s065.npz --execute
+    --output /home/user/drl_s2r/logs/r2s/right_R3_s065.npz --execute
 ```
 중력보상은 **켠 채로 둔다** — `gravity_comp_node` 는 `/joint_states` 를 읽어 매 20 ms
 다시 계산하므로 여진 중에도 따라간다. JTC 는 position 을, 보상은 effort 를 잡으므로

@@ -26,7 +26,7 @@
 
 실행:
     python3 probe_policy_on_sim_states.py \\
-        --traj ../../hdgp/log/grasp_traj/g1/g1_y00.hdf5 --run logs/policy/right_g1
+        --traj ~/learning_ws/drl_ws/log/grasp_traj/g1/g1_y00.hdf5 --run logs/policy/right_g1
 """
 
 from __future__ import annotations

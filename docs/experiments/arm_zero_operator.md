@@ -34,7 +34,7 @@ RH56F1와 ADAPTOR를 함께 분리하고 bare L7을 유지한다.
 ## 1. 손·ADAPTOR 제거 상태
 
 ```bash
-cd ~/rl_ws/sim2real
+cd ~/drl_s2r
 # 설정 생성/갱신만 한다. 장치 접근 없음.
 bash scripts/ops/arm_zero.sh setup --side right --hand detached
 bash scripts/ops/arm_zero.sh setup --side left --hand detached
@@ -80,7 +80,7 @@ bash scripts/ops/arm_zero.sh run --side left --hand attached --execute
 완료된 detached 검증 bag과 같은 목표·영점 이력이 있어야 enable한다.
 검증 기준을 기록한 뒤 영점을 변경했다면 detached 검증을 다시 해야 한다.
 
-**현재 부착 단계의 미확인 항목:** 지정 URDF에는 별도 어댑터 모델이 없다(`../urdf/URDF_LAYOUT.md`의 link7 설명).
+**현재 부착 단계의 미확인 항목:** 지정 URDF에는 별도 어댑터 모델이 없다(`../r2s/robot_descriptions/URDF_LAYOUT.md`의 link7 설명).
 따라서 팔별 설정 `model.adaptor_payloads`, `attached_payload_audit`, 실제 `finger_positions`가 확인되기 전에는 부착 상태 구동을 차단한다.
 어댑터 필드 형식은 [실험 문서](2026-11-12_arm_zero_calibration.md)에 있다. 손가락 지령을 보내거나 미확인 질량을 0으로 채우지 않는다.
 

@@ -16,8 +16,8 @@ sim 홈은 좌우 거울(오른쪽 = 왼쪽 부호 반대, j4 만 같음)이다.
 사진을 기다리는 동안에도 같은 검사를 하며 자세를 붙든다.
 
 인터프리터: openarm_can 은 motion_acq venv 에만 있다. 목·카메라는 기본 arm4090-lan 의 sim2real/.venv python 도우미(SSH JSON)로 연다. --head-host/--cam-host local 로 로컬 선택.
-  ~/rl_ws/motion_acq/.venv/bin/python scripts/ops/sym_check.py --dry          # 로봇 · 목 · 카메라를 열지 않음
-  ~/rl_ws/motion_acq/.venv/bin/python scripts/ops/sym_check.py                # 실기(사용자 승인 뒤에만)
+  ~/r2s/tel_acq/.venv/bin/python scripts/ops/sym_check.py --dry          # 로봇 · 목 · 카메라를 열지 않음
+  ~/r2s/tel_acq/.venv/bin/python scripts/ops/sym_check.py                # 실기(사용자 승인 뒤에만)
 """
 from __future__ import annotations
 
@@ -244,7 +244,7 @@ def print_plan(p):
 # =========================== 실기 ===========================
 SSH_OPTIONS = ["-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
                "-o", "ServerAliveInterval=3", "-o", "ServerAliveCountMax=2"]
-REMOTE_ROOT = "~/rl_ws/sim2real"
+REMOTE_ROOT = "~/drl_s2r"
 
 
 def ssh_command(host, command):

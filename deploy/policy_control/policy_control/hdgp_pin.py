@@ -5,7 +5,7 @@ ready_carry(hdgp agnostic/modules/ready_carry)로 한다. hdgp 공유 작업 트
 policy.yaml 의 hdgp.md5 와 지금 파일이 하나라도 다르면 계획하지 않는다(움직이기 전에 멈춘다). 핀을 바꾸는 것은
 사람이 diff 를 보고 policy.yaml 을 고치는 일이다.
 
-hdgp 위치 = 환경변수 HDGP_DIR, 없으면 ~/rl_ws/hdgp.
+hdgp 위치 = 환경변수 HDGP_DIR, 없으면 ~/learning_ws/drl_ws.
 
 ★10.20 커밋 고정 읽기(사용자 "권장방법으로 진행"): 10.20 02:03 aglt_new 가 공유 작업 트리의 ready_approach.py 를 고친 순간
 실기 1-B reach 가 md5 핀에 걸려 두 번 멈췄다. 이제 다른 세션이 자주 고치는 코드(config/hdgp_snapshot.yaml 의 paths)는
@@ -44,7 +44,7 @@ SNAPSHOT_LINKS = ("assets",)
 
 def hdgp_tree() -> Path:
     """hdgp 작업 트리(공유) 루트."""
-    return Path(os.environ.get("HDGP_DIR", "~/rl_ws/hdgp")).expanduser().resolve()
+    return Path(os.environ.get("HDGP_DIR", "~/learning_ws/drl_ws")).expanduser().resolve()
 
 
 def hdgp_dir() -> "HdgpView":

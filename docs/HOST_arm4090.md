@@ -17,8 +17,8 @@ OpenArm 양팔 + Inspire RH56F1 양손 + 머리(XC330 ×2) + RealSense 가 모�
 
 - ★10.02 손은 RS485 에서 EtherCAT 으로 바꿨다(사용자). 손 하나에 NIC 하나 — 일반 스위치로 묶으면 0 slave + 브로드캐스트 폭주(10.01).
   마스터 `tools/ethercat/rh56f1_ecat_master` 는 raw socket 이라 빌드 뒤 운영자가
-  `sudo setcap cap_net_raw,cap_net_admin=ep ~/rl_ws/sim2real/tools/ethercat/rh56f1_ecat_master` (다시 빌드하면 다시).
-  SOEM v1.4.0 은 `~/rl_ws/SOEM`(사용자 빌드). 옛 RS485 포트(FTDI BG0327KL 오른손 · BG033STU 왼손)는 rh56f1_ports.yaml 주석에 남겼다.
+  `sudo setcap cap_net_raw,cap_net_admin=ep ~/drl_s2r/tools/ethercat/rh56f1_ecat_master` (다시 빌드하면 다시).
+  SOEM v1.4.0 은 `~/learning_ws/SOEM`(사용자 빌드). 옛 RS485 포트(FTDI BG0327KL 오른손 · BG033STU 왼손)는 rh56f1_ports.yaml 주석에 남겼다.
 - ★10.03 CPU: Ryzen 9 5950X 16 코어 · 32 스레드(형제 i · i+16), 일반 커널(PREEMPT_DYNAMIC) · governor schedutil.
   실시간 한도 0 → 운영자 `sudo bash scripts/setup/rt_setup.sh` → 재부팅. 코어 배치는 자동 — EtherCAT 마스터 오른손 cpu15 · 왼손 cpu14
   (형제 31 · 30 까지 비켜 둠), 나머지 노드는 28 스레드 자리. enp6s0 IRQ 는 cpu23(irqbalance).
@@ -102,7 +102,7 @@ OpenArm 양팔 + Inspire RH56F1 양손 + 머리(XC330 ×2) + RealSense 가 모�
 
 - 저장소 네 개(sim2real main · robot_control humble · hdgp main · urdf main) — hdgp 는 비공개라 ssh 주소로 받는다.
 - robot_control 23 패키지 · policy_control symlink(`PYTHONNOUSERSITE=1` 로 빌드) · `.venv`(torch 2.7.1+cu128 등) · 정책 가중치 md5 = 5090.
-- `~/rl_ws/dynamixel-tools`(머리 `scripts/calib/dxl.sh` 가 쓴다).
+- `~/robot_driver/oa_neck`(머리 `scripts/calib/dxl.sh` 가 쓴다).
 - 09.30: `check_host.py --robot rh56f1` MISS 0, `pytest -m "not gpu"` 1906 passed · 실패 0.
 
 ## 인지(FP++) — 10.01

@@ -18,7 +18,7 @@ from policy_control import rh_place as P
 
 REPO = Path(__file__).resolve().parents[2]
 POL = REPO / "deploy/policies/rh56f1/place"
-HDGP = REPO.parent / "hdgp"
+HDGP = REPO.parent / "learning_ws/drl_ws"
 CUP_EST = "source/openarm/openarm/agnostic/tasks/rh_place_r/cup_est.py"
 
 

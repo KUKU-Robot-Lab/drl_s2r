@@ -23,7 +23,7 @@ RL_WS = SIM2REAL.parent
 LEFT_RUN = SIM2REAL / "logs/policy/left_v2B25"
 RIGHT_RUN = SIM2REAL / "logs/policy/right_g1"
 ASSET = A.ASSETS["openarm_dg5f-m_bi_rl"]
-FABRIC_ROOT = RL_WS / "hdgp/source/FABRICS/src/fabrics_sim"
+FABRIC_ROOT = RL_WS / "learning_ws/drl_ws/source/FABRICS/src/fabrics_sim"
 
 needs_left = pytest.mark.skipif(not (LEFT_RUN / "nn").exists(), reason="left_v2B25 run dir 없음")
 needs_right = pytest.mark.skipif(not (RIGHT_RUN / "nn").exists(), reason="right_g1 run dir 없음")

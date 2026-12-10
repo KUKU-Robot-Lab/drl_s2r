@@ -2947,7 +2947,7 @@ run:
     - right
     - --goal-poses
     - config/act_tilt_start_poses_demo.yaml
-  - note: ACT tilt dry run — 추론만(발행 없음) · 기록 ~/rl_ws/ril/_work/act_tilt_runs/<시각>/
+  - note: ACT tilt dry run — 추론만(발행 없음) · 기록 ~/learning_ws/il_ws/_work/act_tilt_runs/<시각>/
     argv: &id002
     - bash
     - -lc
@@ -2963,7 +2963,7 @@ run:
     argv: *id001
     execute_args:
     - --execute
-  - note: ACT tilt 붓기 — 두 팔 정책 목표 발행 → 끝에 두 팔 episode stop · 기록 ~/rl_ws/ril/_work/act_tilt_runs/<시각>/
+  - note: ACT tilt 붓기 — 두 팔 정책 목표 발행 → 끝에 두 팔 episode stop · 기록 ~/learning_ws/il_ws/_work/act_tilt_runs/<시각>/
     argv: *id002
     execute_args:
     - --execute
@@ -9375,7 +9375,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -9385,8 +9385,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: '[right] rh_aglt_r 노드(학생 rh56f1/aglt/right_student1105mA · 계약 rh56f1/aglt/right_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지
       자리에 멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -9536,7 +9535,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -9546,8 +9545,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/left_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
     background: true
   - note: '[left] rh_aglt_l 노드(학생 rh56f1/aglt/left_student1105mA · 계약 rh56f1/aglt/left_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지 자리에
       멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -9697,7 +9695,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -9707,8 +9705,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: '[right] rh_aglt_r 노드(학생 rh56f1/aglt/right_student1105mA · 계약 rh56f1/aglt/right_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지
       자리에 멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -9858,7 +9855,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -9868,8 +9865,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: '[right] rh_aglt_r 노드(학생 rh56f1/aglt/right_student1105mA · 계약 rh56f1/aglt/right_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지
       자리에 멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -10019,7 +10015,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -10029,8 +10025,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/left_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
     background: true
   - note: '[left] rh_aglt_l 노드(학생 rh56f1/aglt/left_student1105mA · 계약 rh56f1/aglt/left_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지 자리에
       멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -10251,8 +10246,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/right_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/right_student_place
     background: true
   - note: '[right] rh_place_r 노드(rh56f1/place/right_n10_e4000) — 홀더 1 · 학생 rh56f1/place/right_student_place(머리 look_at → /head/target_stream)
       · 놓은 뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -10442,8 +10436,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/left_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/left_student_place
     background: true
   - note: '[left] rh_place_l 노드(rh56f1/place/left_n09_e3800) — 홀더 0 · 학생 rh56f1/place/left_student_place(머리 look_at → /head/target_stream) · 놓은
       뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -10631,8 +10624,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/right_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/right_student_place
     background: true
   - note: '[right] rh_place_r 노드(rh56f1/place/right_n10_e4000) — 홀더 2 · 학생 rh56f1/place/right_student_place(머리 look_at → /head/target_stream)
       · 놓은 뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -10820,8 +10812,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/right_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/right_student_place
     background: true
   - note: '[right] rh_place_r 노드(rh56f1/place/right_n10_e4000) — 홀더 1 · 학생 rh56f1/place/right_student_place(머리 look_at → /head/target_stream)
       · 놓은 뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -11009,8 +11000,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/right_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/right_student_place
     background: true
   - note: '[right] rh_place_r 노드(rh56f1/place/right_n10_e4000) — 홀더 2 · 학생 rh56f1/place/right_student_place(머리 look_at → /head/target_stream)
       · 놓은 뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'

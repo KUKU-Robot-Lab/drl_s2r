@@ -39,8 +39,8 @@ from policy_control import rh_aglt as A  # noqa: E402
 import run_paths  # noqa: E402
 
 SERVER = "server"
-HDGP = "~/rl_ws/our_source/s2r_simtraj/hdgp_51094780"      # neo03 학습 커밋 고정본(README 참고)
-JOBS = "rl_ws/sim2real/logs/s2r_simtraj"     # server 홈 기준(ssh · scp 는 홈에서 시작한다)
+HDGP = "~/learning_ws/our_source/s2r_simtraj/hdgp_51094780"      # neo03 학습 커밋 고정본(README 참고)
+JOBS = "drl_s2r/logs/s2r_simtraj"     # server 홈 기준(ssh · scp 는 홈에서 시작한다)
 OUT = run_paths.day_dir("sim_traj")      # 콘솔은 --out-root 로 카드 폴더를 준다
 SIDE_KEY = {"left": "l", "right": "r"}
 CLOSE_RISE_RAD = 0.08        # 손가락(검지~새끼) 목표가 접근 중 값보다 이만큼 굽기 시작하면 닫기 시작
@@ -230,7 +230,7 @@ def ssh(cmd: str, timeout: float = 120, check: bool = True) -> str:
 
 
 PREP_GRID = 2                # prep 격자 최소(1 은 0 나누기) — respec 이 덮어쓴다
-CKPT_ROOTS = ("~/rl_ws/hdgp/log/rl_games", "~/rl_ws/our_source")   # server 에 이미 있는 학습 런 — 같은 md5 면 복사로 대신
+CKPT_ROOTS = ("~/learning_ws/drl_ws/log/rl_games", "~/learning_ws/our_source")   # server 에 이미 있는 학습 런 — 같은 md5 면 복사로 대신
 
 
 def _remote_md5(path: str) -> str | None:

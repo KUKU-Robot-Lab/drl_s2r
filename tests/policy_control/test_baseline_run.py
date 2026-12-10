@@ -24,6 +24,8 @@ def test_snapshot_records_policies_pd_and_commit(tmp_path):
     assert "rh56f1/aglt/right_approach_ap05" in snap["policies"]
     exec_pd = yaml.safe_load((ROOT / "deploy/policy_control/config/pd_rh56f1_exec.yaml").read_text())
     assert snap["pd_configs"]["pd_exec"]["gains"] == exec_pd["gains"]
+    assert snap["pd_configs"]["pd_exec"]["gains_file"] == str(br.ws_path(exec_pd["gains"]["yaml"]))   # urdf/… → r2s/robot_descriptions/…
+    assert snap["pd_configs"]["pd_exec"]["gains_values"]
     copies = {p.name for p in (out / "copies").iterdir()}
     assert "mission__mission_rh56f1_control.yaml" in copies and "pd_exec__pd_rh56f1_exec.yaml" in copies
     assert "episode__grasp_f_right.yaml" in copies

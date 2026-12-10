@@ -12,7 +12,7 @@ from jtc_bridge_core import (
 )
 
 # 로컬 robot_control profile (있으면 실제 매핑으로 통합 검증)
-_PROFILE = Path("/home/user/rl_ws/robot_control/src/robot_control/profiles/openarm_tesollo.yaml")
+_PROFILE = Path("/home/user/robot_driver/src/robot_control/profiles/openarm_tesollo.yaml")
 
 ARM_CANON = [f"r_aj_{i}" for i in range(1, 8)]
 ARM_SOURCE = [f"openarm_right_joint{i}" for i in range(1, 8)]

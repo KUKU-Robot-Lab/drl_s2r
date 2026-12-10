@@ -42,8 +42,8 @@ params/agent.yaml              ← 네트워크 설정
 ```
 
 ```bash
-AGENT=/home/user/rl_ws/hdgp/log/rl_games/pipeline/right/5g_grasp_right_v7/test4/params/agent.yaml
-CKPT=/home/user/rl_ws/hdgp/log/rl_games/pipeline/right/5g_grasp_right_v7/test4/nn/5g_grasp_right-v7.pth
+AGENT=/home/user/learning_ws/drl_ws/log/rl_games/pipeline/right/5g_grasp_right_v7/test4/params/agent.yaml
+CKPT=/home/user/learning_ws/drl_ws/log/rl_games/pipeline/right/5g_grasp_right_v7/test4/nn/5g_grasp_right-v7.pth
 ```
 
 ---
@@ -216,7 +216,7 @@ ros2 launch openarm_control openarm_left_gripper_bimanual_real.launch.py use_fak
 ros2 launch isaacsim_bridge isaacsim_bridge.launch.py
 
 # 터미널 3: dry-run 노드
-python3 /home/user/rl_ws/sim2real/legacy/scripts/deprecated/sim2real_dryrun.py \
+python3 /home/user/drl_s2r/legacy/scripts/deprecated/sim2real_dryrun.py \
     --agent  $AGENT \
     --ckpt   $CKPT \
     --cup_x 0.40 --cup_y -0.15 --cup_z 0.38
@@ -240,7 +240,7 @@ ros2 launch integrated_control openarm_left_gripper_right_dg5_real.launch.py
 ros2 launch isaacsim_bridge isaacsim_bridge.launch.py
 
 # 터미널 3: 추론 노드
-python3 /home/user/rl_ws/sim2real/legacy/scripts/deprecated/sim2real_inference.py \
+python3 /home/user/drl_s2r/legacy/scripts/deprecated/sim2real_inference.py \
     --agent  $AGENT \
     --ckpt   $CKPT \
     --settle_time 4.0
@@ -270,7 +270,7 @@ ros2 topic pub /cup_pose geometry_msgs/msg/PoseStamped \
 ### 단계 1 — policy_loader 단독 테스트
 
 ```bash
-python3 /home/user/rl_ws/sim2real/scripts/policy_loader.py \
+python3 /home/user/drl_s2r/scripts/policy_loader.py \
     --agent $AGENT --ckpt $CKPT
 # 예상: action 11D 출력, 약 ±0.X 범위
 ```
@@ -280,7 +280,7 @@ python3 /home/user/rl_ws/sim2real/scripts/policy_loader.py \
 ```bash
 python3 - <<'EOF'
 import sys
-sys.path.insert(0, "/home/user/rl_ws/hdgp/source/FABRICS/src")
+sys.path.insert(0, "/home/user/learning_ws/drl_ws/source/FABRICS/src")
 from fabrics_sim.fabrics.openarm_tesollo_pose_fabric import OpenArmTeoslloPoseFabric
 from fabrics_sim.utils.utils import initialize_warp
 import torch

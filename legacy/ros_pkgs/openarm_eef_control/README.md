@@ -4,7 +4,7 @@
 
 오른팔 기본 설정:
 
-- URDF: `/home/user/rl_ws/sim2real/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
+- URDF: `/home/user/drl_s2r/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
 - root link: `openarm_right_link0`
 - tip link: `palm_ee`
 - 입력 pose topic: `/openarm/right_arm/eef_target`
@@ -12,7 +12,7 @@
 
 왼팔 기본 설정:
 
-- URDF: `/home/user/rl_ws/sim2real/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
+- URDF: `/home/user/drl_s2r/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf`
 - root link: `openarm_left_link0`
 - tip link: `openarm_left_hand_tcp`
 - 입력 pose topic: `/openarm/left_arm/eef_target`
@@ -21,7 +21,7 @@
 빌드:
 
 ```bash
-cd /home/user/rl_ws/sim2real
+cd /home/user/drl_s2r
 source /opt/ros/humble/setup.bash
 colcon build --packages-select openarm_eef_control
 source install/setup.bash

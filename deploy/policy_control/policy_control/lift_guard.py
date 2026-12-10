@@ -29,9 +29,8 @@ class LiftGuardError(ValueError):
 
 
 def mesh_path(filename: str) -> Path:
-    """URDF mesh filename → 파일. 'file:///<어느 홈>/rl_ws/…' 는 이 호스트 rl_ws 루트(_paths.RL_WS) 기준으로 푼다."""
-    s = filename.replace("file://", "")
-    return _paths.RL_WS / s.split("/rl_ws/", 1)[1] if "/rl_ws/" in s else Path(s)
+    """URDF mesh filename → 파일. 다른 홈·옛 배치 경로는 이 호스트 기준으로 푼다(_paths.rebase_recorded)."""
+    return _paths.rebase_recorded(filename)
 
 
 def read_stl(path: Path) -> np.ndarray:

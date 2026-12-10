@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     src.add_argument("--run", help="params/{env,agent}.yaml 이 있는 런 폴더")
     src.add_argument("--student-dir", help="학생 묶음(student.yaml · params/{env,agent}.yaml · ckpt) — 교사 ckpt 검사 대신 md5 대조")
     ap.add_argument("--checkpoint", help="nn/ 에 하나가 아니면 명시")
-    ap.add_argument("--hdgp", default=str(_paths.RL_WS / "hdgp"))
+    ap.add_argument("--hdgp", default=str(_paths.RL_WS / "learning_ws/drl_ws"))
     ap.add_argument("--out", help="기본 <run>/rh_cap_contract.json")
     ap.add_argument("--skip-admittance-check", action="store_true", help="실기 드라이버 설정 파일이 없는 호스트(fake)")
     args = ap.parse_args(argv)

@@ -106,7 +106,7 @@ hdgp 의 미러 스크립트는 건드리지 않고, sim2real 이 필요한 것�
 
 ```
 fetch_run.py --run t2r_i18 [--host server]
-             [--root ~/rl_ws/hdgp/log/rl_games/open-short/both/pour-fab]
+             [--root ~/learning_ws/drl_ws/log/rl_games/open-short/both/pour-fab]
              [--out logs/policy/<run>]
              --checkpoint best|last|ep:2500|<filename>      # 자동선택 금지, 명시 요구
              [--sim-meta auto|<name>] [--trace none|auto]   # trace 기본 none (143 MB)
@@ -522,7 +522,7 @@ fabric 에 넘긴다.** fj 는 팔을 **관절 증분 7** 로 직접 지령한�
 
 | 어디서 도는가 | 무엇 |
 |---|---|
-| **vision-3090** | RealSense 노드 · `fpp_<물체>` docker 컨테이너. `scripts/vision/*.sh` 가 저 PC 에서 돈다(`/home/usr/rl_ws`, 도메인 126) |
+| **vision-3090** | RealSense 노드 · `fpp_<물체>` docker 컨테이너. `scripts/vision/*.sh` 가 저 PC 에서 돈다(`/home/usr/learning_ws`, 도메인 126) |
 | 이 PC | `scripts/nodes/perception_launcher_node.py` — tailscale ssh 로 저 스크립트를 부르고, 저 PC 의 `docker ps`·프로세스를 읽어 `/perception/status` 를 1 Hz 로 낸다. 스스로는 아무것도 켜지 않는다 |
 | 이 PC | `object_pose_node` — `/perception_plus_plus/<이름>/pose` → base_link → `/objects/<이름>/pose` |
 | 이 PC | `scripts/ops/perception_ctl.py` — `/perception/cmd` 로 start/stop 을 보내는 사용자 면 |

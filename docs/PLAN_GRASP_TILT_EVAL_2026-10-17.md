@@ -1,7 +1,7 @@
 # 실기 파지 s2r 확인 → tilt(붓기) 실기 평가 10회
 
 > 작성 2026-10-17 (s2r_1st). 사용자 승인 "권장대로 진행" (2026-10-17 21:20 KST).
-> 근거: `~/rl_ws/handoff/2026-10-16_codex_to_claude_rg3_console.md`, 사용자 요청(10.17 /ecc:plan), 경로 C 추가 요청(10.17).
+> 근거: `~/learning_ws/report/handoff/2026-10-16_codex_to_claude_rg3_console.md`, 사용자 요청(10.17 /ecc:plan), 경로 C 추가 요청(10.17).
 
 ## 목표
 

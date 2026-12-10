@@ -9,7 +9,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TOOLS="$HERE/../../../dynamixel-tools/src"
+TOOLS="$HERE/../../../robot_driver/oa_neck/src"
 PY="$HERE/../../.venv/bin/python"
 
 [ -d "$TOOLS" ] || { echo "dynamixel-tools 가 없다: $TOOLS" >&2; exit 2; }

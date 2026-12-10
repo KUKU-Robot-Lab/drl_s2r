@@ -24,7 +24,7 @@ sys.path.insert(0, str(S2R / "deploy/policy_control"))
 import board_packet  # noqa: E402
 from policy_control.fk_numpy import UrdfTree  # noqa: E402
 
-URDF = S2R.parent / "hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF = S2R.parent / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 CONTRACT = S2R / "logs/policy/asset_openarm_rh56f1_bi_rl/deploy_contract.json"
 ARM = [f"r_aj_{i}" for i in range(1, 8)]
 HAND = ["r_hj_thumb_1", "r_hj_thumb_2", "r_hj_index_1", "r_hj_middle_1", "r_hj_ring_1", "r_hj_pinky_1"]

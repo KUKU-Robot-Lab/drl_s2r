@@ -16,7 +16,7 @@ from policy_control import rh_aglt as A
 from policy_control import rh_cap as C
 
 FIX = Path(__file__).resolve().parent / "fixtures"
-URDF = Path.home() / "rl_ws/hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF = Path.home() / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 #: 사전 파지 뱅크 근처의 오른팔 자세(home 근처 — 손바닥이 테이블 위)
 Q_PRE = np.array([-1.2127, 0.2026, 0.6538, 1.7608, 0.3791, 0.5785, 0.6646])
 #: IK 들기 검사용 — 관절 한계에서 먼 자세(home 은 들기 중 j1 이 하한 -1.4 에 닿아 방향 · 수평을 조금 내준다, sim DLS 도 같다)

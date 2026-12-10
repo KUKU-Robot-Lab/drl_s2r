@@ -10,7 +10,7 @@ sim meta(`<trace>_meta.json`)가 필요하다. hdgp 는 건드리지 않고 여�
     # ep_2500 과 그 trace 의 meta 를 deploy/policies/dg5f_m/pour_fab/both_i18 로(--out 은 등록부 규칙 경로, 10.06)
     python3 deploy/policy_control/tools/fetch_run.py --run t2r_i18 --checkpoint ep:2500 --out deploy/policies/dg5f_m/pour_fab/both_i18
     # 이미 이 PC 에 골라 둔 한 벌에서 (ssh 없음) — 체크포인트는 파일명으로 **지정**한다
-    python3 deploy/policy_control/tools/fetch_run.py --host local --root ~/rl_ws/our_source --run s2r_init_right \
+    python3 deploy/policy_control/tools/fetch_run.py --host local --root ~/learning_ws/our_source --run s2r_init_right \
         --checkpoint fj_rand_i01_best_ep5000.pth --sim-meta none --out deploy/policies/dg5f_m/grasp_fj_rand/right_i01
     # 그대로 계약 생성
     python3 deploy/policy_control/tools/build_deploy_contract.py --run deploy/policies/dg5f_m/pour_fab/both_i18 \
@@ -47,8 +47,8 @@ POLICIES = Path(__file__).resolve().parents[3] / "deploy" / "policies"
 CARD = "policy.yaml"
 NOTES = "README.md"              # 출처에 사람이 쓴 설명이 있으면 같이 가져온다
 NOTES_LOCAL = "SOURCE_README.md"
-DEFAULT_ROOT = "~/rl_ws/hdgp/log/rl_games/open-short/both/pour-fab"
-HDGP_REMOTE = "~/rl_ws/hdgp"
+DEFAULT_ROOT = "~/learning_ws/drl_ws/log/rl_games/open-short/both/pour-fab"
+HDGP_REMOTE = "~/learning_ws/drl_ws"
 META_LOCAL = "trace_meta.json"
 TRACE_LOCAL = "trace.npz"
 MANIFEST = "fetch.json"

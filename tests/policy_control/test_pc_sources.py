@@ -17,7 +17,7 @@ pytestmark = pytest.mark.unit
 
 SIM2REAL = Path(__file__).resolve().parents[2]
 ROBOTS = SIM2REAL / "deploy/policy_control/config/robots"
-PROFILE = SIM2REAL.parent / "robot_control/src/robot_control/profiles/openarm_tesollo.yaml"
+PROFILE = SIM2REAL.parent / "robot_driver/src/robot_control/profiles/openarm_tesollo.yaml"
 
 LEFT_ARM = [f"l_aj_{i}" for i in range(1, 8)]
 RIGHT_ARM = [f"r_aj_{i}" for i in range(1, 8)]
@@ -245,7 +245,7 @@ def test_profile_has_both_hands_and_merging_refuses_duplicates(tmp_path):
 #:   CAD_DG5F   = Tesollo CAD 릴리스. 학습 자산(USD)의 출처다.
 #:   DRIVER_DG5F= dg5f_ros2 가 설치하는 dg5f_description. **실물 손과 Modbus 로 말하는 그 패키지**다.
 #: 09.23 실기: 손가락이 한계 밖으로 밀려 드라이버가 error 423 을 냈다 — 프로파일을 드라이버 URDF 로 맞췄다
-#: (사용자: "/home/user/rl_ws/repo/tesollo/dg5f_ros2 이걸 참고해서 만든 거라서, 제대로 다시 확인해봐").
+#: (사용자: "/home/user/learning_ws/repo/tesollo/dg5f_ros2 이걸 참고해서 만든 거라서, 제대로 다시 확인해봐").
 #: 차이나는 9관절은 드라이버 쪽이 **좁다**(엄지 IP 1개만 넓다) — 지령 클램프는 좁은 쪽이 안전하다.
 #: ★열린 물음: sim(USD·CAD)과 실기(드라이버)의 한계가 다르다. 정책이 CAD 끝까지 지령하면 실기는 클램프된다.
 CAD_DG5F = SIM2REAL.parent / "repo/tesollo/tesollo_model/dg5f"

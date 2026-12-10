@@ -40,7 +40,7 @@ SIM2REAL = Path(__file__).resolve().parents[2]
 RL_WS = SIM2REAL.parent
 ROBOTS = SIM2REAL / "deploy/policy_control/config/robots"
 CONFIG = SIM2REAL / "deploy/policy_control/config"
-PROFILE = RL_WS / "robot_control/src/robot_control/profiles/openarm_tesollo.yaml"
+PROFILE = RL_WS / "robot_driver/src/robot_control/profiles/openarm_tesollo.yaml"
 LEFT_JSON = SIM2REAL / "logs/policy/left_v2B25/deploy_contract.json"
 RIGHT_E1_RUN = SIM2REAL / "logs/policy/right_e1"
 FX = SIM2REAL / "tests/fixtures/policy_control"
@@ -92,7 +92,7 @@ def _left_worker(contract: C.DeployContract, fixtures: Path) -> dict:
     stream = LS.load_stream(fixtures / "stream_left_v2b25.npz")
     states = LS.stream_states(stream, contract, unify_ee=True)
     cfg = sources.with_object_mode(sources.load_robot_cfg(ROBOTS / "left_gripper_real.yaml"), "live")
-    fk = fk_numpy.make_fk(contract, rl_ws=RL_WS)
+    fk = fk_numpy.make_fk(contract, home=RL_WS)
     core = F.FabricCore(contract, DEVICE)
     gp = contract.obs.segment("gripper_gate").params
     run = SIM2REAL / contract.run.dir
@@ -231,7 +231,7 @@ def _right_worker(run_dir: Path, fixtures: Path) -> dict:
     states = LS.stream_states(stream, contract)
     cfg = sources.with_object_mode(sources.load_robot_cfg(ROBOTS / "right_dg5f_real.yaml"), "live")
     core = F.FabricCore(contract, DEVICE)
-    fk = fk_numpy.make_fk(contract, rl_ws=RL_WS, palm_pose_fn=core.palm_pose, tips_fn=core.tips)
+    fk = fk_numpy.make_fk(contract, home=RL_WS, palm_pose_fn=core.palm_pose, tips_fn=core.tips)
     soft = np.asarray(contract.action.hand.params["soft_limits"], dtype=np.float64)
     actions = stream.actions.astype(np.float64)
     hand_names = list(stream.hand_names)

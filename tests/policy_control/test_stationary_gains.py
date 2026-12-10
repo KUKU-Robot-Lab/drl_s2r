@@ -58,7 +58,7 @@ def test_experiment_override_requires_explicit_profile(tmp_path):
 def helper():
     path = (
         Path(__file__).resolve().parents[3]
-        / "robot_control/ros_ws/src/openarm_ros2/openarm_bringup/launch/arm_gains.py"
+        / "robot_driver/ros_ws/src/openarm_ros2/openarm_bringup/launch/arm_gains.py"
     )
     spec = importlib.util.spec_from_file_location("launch_arm_gains", path)
     module = importlib.util.module_from_spec(spec)

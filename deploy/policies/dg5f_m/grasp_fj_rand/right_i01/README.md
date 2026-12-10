@@ -17,8 +17,8 @@ sha256 (best_ep5000) 앞 16자리 `e76f9c6079663b61` — 서버 원본과 일치
 
 `fj_rand_i01` 런이 저장한 그대로. play.py 는 이 `env.yaml` 을 복원하므로 CLI 오버라이드가 덮인다.
 
-- `reward_code_path` 가 **서버 절대경로**(`/home/oem/rl_ws/hdgp/...`)다. 로컬에서 재생하려면
-  `/home/user/rl_ws/hdgp/reward_gen/grasp_fj_rand/iter_01/compute_reward.py` 로 고쳐야 한다(보상 코드 자체는 git 으로 이미 로컬에 있다).
+- `reward_code_path` 가 **서버 절대경로**(`/home/oem/learning_ws/drl_ws/...`)다. 로컬에서 재생하려면
+  `/home/user/learning_ws/drl_ws/reward_gen/grasp_fj_rand/iter_01/compute_reward.py` 로 고쳐야 한다(보상 코드 자체는 git 으로 이미 로컬에 있다).
 - `profile_name: tesollo_right_short_tl` · `episode_length_s: 15.0` · `tol_floor: 0.015`
 - agent: PPO-LSTM(`units 1024`, `horizon_length 16`, `minibatch_size 16384`, `seq_length 16`, `zero_rnn_on_done: true`),
   task id `open-short_r_grasp_fj_t2r_rand-lstm`. 불러올 때 vendor `rl_games_sapg` 가 PYTHONPATH 에 있어야 한다(없으면 `KeyError: 'model'`).

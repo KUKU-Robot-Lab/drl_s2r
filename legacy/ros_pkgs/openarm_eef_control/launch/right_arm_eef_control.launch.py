@@ -8,7 +8,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             "urdf_path",
-            default_value="/home/user/rl_ws/sim2real/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf",
+            default_value="/home/user/drl_s2r/urdf/openarm_tesollo_sensor/openarm_tesollo_sensor.urdf",
         ),
         DeclareLaunchArgument("root_link", default_value="openarm_right_link0"),
         DeclareLaunchArgument("tip_link", default_value="palm_ee"),

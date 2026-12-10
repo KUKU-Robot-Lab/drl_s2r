@@ -2,7 +2,7 @@
 # null means UNKNOWN, never approval. plan lists blockers without opening CAN.
 version: 1
 model:
-  urdf: ../hdgp/assets/robot/openarm_rh56f1_bi_v2_rl/openarm_rh56f1_bi_v2_rl.urdf
+  urdf: ../learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_v2_rl/openarm_rh56f1_bi_v2_rl.urdf
   remove_at: [r_hj_mount, l_hj_mount]
   physical_removal: rh56f1_and_adaptor
   # Confirm CAD mass/geometry matches bare L7; original URDF is never edited.

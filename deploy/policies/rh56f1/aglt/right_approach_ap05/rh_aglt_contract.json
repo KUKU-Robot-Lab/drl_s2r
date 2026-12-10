@@ -1,8 +1,8 @@
 {
   "schema": "policy_control/rh_aglt_contract/v1",
   "task": "open-rh_r_aglt",
-  "run_dir": "/home/user/rl_ws/sim2real/deploy/policies/rh56f1/aglt/right_approach_ap05",
-  "checkpoint": "/home/user/rl_ws/sim2real/deploy/policies/rh56f1/aglt/right_approach_ap05/nn/last_open-rh_r_aglt-lstm_ep_2300_rew_2408.0603.pth",
+  "run_dir": "/home/user/drl_s2r/deploy/policies/rh56f1/aglt/right_approach_ap05",
+  "checkpoint": "/home/user/drl_s2r/deploy/policies/rh56f1/aglt/right_approach_ap05/nn/last_open-rh_r_aglt-lstm_ep_2300_rew_2408.0603.pth",
   "checkpoint_md5": "bb9a19516296a03cde68244ac62fc4cd",
   "env_yaml_sha1": "86e3964598cd0d3cb26b0fba08b41f125b79cae5",
   "agent_yaml_sha1": "ee4bced3b292a7fc140d15035ae23077ff8b9c86",

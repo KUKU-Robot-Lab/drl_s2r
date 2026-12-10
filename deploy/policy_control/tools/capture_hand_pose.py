@@ -32,7 +32,7 @@ SIM2REAL = HERE.parents[2]
 SAMPLE = SIM2REAL / "deploy" / "s2r_console" / "tools" / "sample_joints.py"
 CONFIG_DIR = SIM2REAL / "deploy" / "policy_control" / "config"
 CONFIGS = ("pd_dg5f_m_short.yaml", "pd_dg5f_m_short_exec.yaml", "pd_dg5f_m_short_fake.yaml")
-PROFILE = SIM2REAL.parent / "robot_control" / "src" / "robot_control" / "profiles" / "openarm_tesollo.yaml"
+PROFILE = SIM2REAL.parent / "robot_driver" / "src" / "robot_control" / "profiles" / "openarm_tesollo.yaml"
 MARGIN = 0.05                   # [rad] 관절 한계에서 물릴 거리
 
 

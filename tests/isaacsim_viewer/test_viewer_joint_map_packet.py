@@ -15,7 +15,7 @@ from joint_state_relay import DEFAULT_TOPICS, parse_args, require_ros_domain
 
 pytestmark = pytest.mark.unit
 
-ASSET_URDF = (Path(__file__).resolve().parents[3] / "hdgp" / "assets" / "robot"
+ASSET_URDF = (Path(__file__).resolve().parents[3] / "learning_ws/drl_ws" / "assets" / "robot"
               / "openarm_dg5f-m-short-tl_bi_rl" / "openarm_dg5f-m-short-tl_bi_rl.urdf")
 POLICY_ENV_YAML = (Path(__file__).resolve().parents[2] / "deploy" / "policies" / "dg5f_m/grasp_fj_rand/right_i01"
                    / "params" / "env.yaml")
@@ -179,7 +179,7 @@ def test_relay_source_has_no_publisher_calls():
     assert "create_client(" not in src and "ActionClient" not in src
 
 
-RH56F1_PROFILE = Path(__file__).resolve().parents[3] / "robot_control/src/robot_control/profiles/openarm_rh56f1.yaml"
+RH56F1_PROFILE = Path(__file__).resolve().parents[3] / "robot_driver/src/robot_control/profiles/openarm_rh56f1.yaml"
 
 
 @pytest.mark.skipif(not RH56F1_PROFILE.is_file(), reason="robot_control 없음")

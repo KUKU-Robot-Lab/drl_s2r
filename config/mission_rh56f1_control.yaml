@@ -1105,8 +1105,8 @@ run:
     argv:
     - bash
     - -lc
-    - R=$(ssh -o BatchMode=yes -o ConnectTimeout=5 arm4090-lan 'cd rl_ws/sim2real && git rev-parse HEAD') && L=$(git -C {repo} rev-parse HEAD)
-      && echo "remote $R" && echo "local  $L" && { [ "$R" = "$L" ] && echo '커밋 같음' || echo '커밋 다름(참고 — 4090 은 FP++ 전용이라 막지 않음)'; }
+    - R=$(ssh -o BatchMode=yes -o ConnectTimeout=5 arm4090-lan 'cd drl_s2r && git rev-parse HEAD') && L=$(git -C {repo} rev-parse HEAD) && echo
+      "remote $R" && echo "local  $L" && { [ "$R" = "$L" ] && echo '커밋 같음' || echo '커밋 다름(참고 — 4090 은 FP++ 전용이라 막지 않음)'; }
   - note: arm4090-lan 에 손 마스터가 없는가 — 한 손에 마스터는 한 PC(이 PC). 저 PC 의 rh56f1 드라이버 · motion_acq 손 노드가 떠 있으면 멈춘다
     argv:
     - ssh
@@ -1513,7 +1513,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && python3 scripts/head_home.py --config config/head_camset_rh56f1_h2048.yaml
+    - cd drl_s2r && source scripts/vision/common.sh && python3 scripts/head_home.py --config config/head_camset_rh56f1_h2048.yaml
     - --release
     execute_args:
     - --execute
@@ -1562,7 +1562,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && bash scripts/vision/camera_up.sh
+    - cd drl_s2r && source scripts/vision/common.sh && bash scripts/vision/camera_up.sh
   - note: 컵홀더 자세 노드(arm4090-lan 에서, 영상을 그 PC 안에서 읽는다) — ArUco → 직전 자세 추적 → 놓친 id 만 무늬 전체 탐색(첫 장 ~6 s). x 공유 · 상판 z 고정 · 5장 중앙값, 세 홀더가 안정되면 저 PC
       의 config/cup_holder_poses_5090_v1.yaml 을 갱신. 파이썬은 저 PC 의 .venv/bin/python(없으면 scripts/vision/venv_setup.sh)
     argv:
@@ -1571,7 +1571,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && mkdir -p logs/runs/$(date +%y%m%d)/perception; .venv/bin/python scripts/nodes/cup_holder_pose_node.py
+    - cd drl_s2r && source scripts/vision/common.sh && mkdir -p logs/runs/$(date +%y%m%d)/perception; .venv/bin/python scripts/nodes/cup_holder_pose_node.py
       --write --out config/cup_holder_poses_5090_v1.yaml --extrinsics config/global_camera_extrinsics_arm4090_m1117.yaml > logs/runs/$(date +%y%m%d)/perception/cup_holders.log
       2>&1 & P=$!; trap 'kill -TERM $P; wait $P' HUP TERM INT; wait $P
     background: true
@@ -1586,17 +1586,17 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && timeout 15 ros2 topic echo --once /cup_holders/status std_msgs/msg/String
+    - cd drl_s2r && source scripts/vision/common.sh && timeout 15 ros2 topic echo --once /cup_holders/status std_msgs/msg/String
     manual: true
   - note: ★홀더 자리 확정(최대 30 s) — 세 홀더가 안정되면 config/cup_holder_poses_5090_v1.yaml 와 비교해 xy 3 cm · yaw 10° 안이면 확정, 넘거나 못 재면(가림 · 카메라 · ssh · scp 실패
       포함) 파일은 그대로 두고 '⚠ ' 경고 — 그 홀더를 쓰는 에피소드는 시작 검사에서 막힌다(어느 홀더인지 보인다) · 파일과 결과는 arm4090-lan 에서 이 PC 로 가져온다
     argv:
     - bash
     - -lc
-    - 'cd {repo} && timeout 120 ssh -o BatchMode=yes -o ConnectTimeout=10 arm4090-lan ''cd rl_ws/sim2real && source scripts/vision/common.sh &&
-      bash scripts/vision/camera_up.sh && .venv/bin/python scripts/nodes/cup_holder_pose_node.py --write --timeout-s 30 --max-jump-m 0.03 --max-yaw-deg
+    - 'cd {repo} && timeout 120 ssh -o BatchMode=yes -o ConnectTimeout=10 arm4090-lan ''cd drl_s2r && source scripts/vision/common.sh && bash
+      scripts/vision/camera_up.sh && .venv/bin/python scripts/nodes/cup_holder_pose_node.py --write --timeout-s 30 --max-jump-m 0.03 --max-yaw-deg
       10 --out config/cup_holder_poses_5090_v1.yaml --extrinsics config/global_camera_extrinsics_arm4090_m1117.yaml''; rc=$?; if [ $rc -eq 0 ];
-      then scp -o BatchMode=yes arm4090-lan:rl_ws/sim2real/config/cup_holder_poses_5090_v1.yaml arm4090-lan:rl_ws/sim2real/config/cup_holder_poses_5090_v1.yaml.last_check.json
+      then scp -o BatchMode=yes arm4090-lan:drl_s2r/config/cup_holder_poses_5090_v1.yaml arm4090-lan:drl_s2r/config/cup_holder_poses_5090_v1.yaml.last_check.json
       config/; rc=$?; if [ $rc -ne 0 ]; then echo "⚠ 홀더 다시 재기 실패 — scp(arm4090-lan → 이 PC) rc=$rc · cup_holder_poses_5090_v1.yaml 안 바꿈 · 홀더를 쓰는
       에피소드 시작 검사가 막는다"; printf ''\173"time": "%s", "epoch": %s, "result": "failed", "rc": %d, "what": "scp(arm4090-lan → 이 PC)"\175\n'' "$(date
       +%Y-%m-%dT%H:%M:%S)" "$(date +%s)" $rc > config/cup_holder_poses_5090_v1.yaml.last_check.json; fi; else if [ $rc -ne 0 ]; then echo "⚠ 홀더
@@ -1611,9 +1611,8 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config
-      config/head_camset_rh56f1_h2048.yaml --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids
-      1,2
+    - cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1_h2048.yaml
+      --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids 1,2
     background: true
   - note: 목 관절 토픽이 이 PC 에 오는가 — arm4090-lan 드라이버 → 랜 DDS(도메인 50 · 양쪽 ROS_LOCALHOST_ONLY 0). 안 오면 이 PC 의 ROS_DOMAIN_ID · ROS_LOCALHOST_ONLY 와 저
       PC 드라이버 출력(바로 위 스텝)을 본다
@@ -1633,19 +1632,19 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && bash scripts/vision/camera_up.sh
+    - cd drl_s2r && source scripts/vision/common.sh && bash scripts/vision/camera_up.sh
   - note: 외부 파라미터 자동 갱신 — camset 에서 테이블 고정 마커(70 · 71 · 73)로 카메라 자세를 다시 풀어 config/global_camera_extrinsics_arm4090_live.yaml 에 쓴다(base config/global_camera_extrinsics_arm4090_m1117.yaml
       는 읽기만, 대비 20 mm · 2° 넘게 다르거나 마커가 화면 밖 · 가림이면 실패하고 live 를 지운다). 실패하면 카메라 마운트를 보고 scripts/head_view_feedback.py --help 끝
     argv:
     - bash
     - -lc
     - L='{repo}/config/global_camera_extrinsics_arm4090_live.yaml'; R='{repo}/config/head_view_ref_arm4090_live.yaml'; rm -f "$L" "$L.tmp" "$R"
-      "$R.tmp" && ssh -tt -o BatchMode=yes arm4090-lan "cd rl_ws/sim2real && source scripts/vision/common.sh && python3 scripts/head_view_feedback.py
-      --auto-extrinsics --extrinsics config/global_camera_extrinsics_arm4090_m1117.yaml $*" && ssh -o BatchMode=yes arm4090-lan "cat rl_ws/sim2real/config/global_camera_extrinsics_arm4090_live.yaml"
-      > "$L.tmp" && ssh -o BatchMode=yes arm4090-lan "cat rl_ws/sim2real/config/head_view_ref_arm4090_live.yaml" > "$R.tmp" && [ -s "$L.tmp" ]
-      && python3 -c "import sys; sys.path.insert(0, sys.argv[1]); import head_view_feedback as h; sys.exit(h.live_cli(sys.argv[2:]))" '{repo}/scripts'
-      "$L.tmp" "$R.tmp" '{repo}/config/global_camera_extrinsics_arm4090_m1117.yaml' && mv "$R.tmp" "$R" && mv "$L.tmp" "$L" || { rm -f "$L.tmp"
-      "$R.tmp"; false; }
+      "$R.tmp" && ssh -tt -o BatchMode=yes arm4090-lan "cd drl_s2r && source scripts/vision/common.sh && python3 scripts/head_view_feedback.py
+      --auto-extrinsics --extrinsics config/global_camera_extrinsics_arm4090_m1117.yaml $*" && ssh -o BatchMode=yes arm4090-lan "cat drl_s2r/config/global_camera_extrinsics_arm4090_live.yaml"
+      > "$L.tmp" && ssh -o BatchMode=yes arm4090-lan "cat drl_s2r/config/head_view_ref_arm4090_live.yaml" > "$R.tmp" && [ -s "$L.tmp" ] && python3
+      -c "import sys; sys.path.insert(0, sys.argv[1]); import head_view_feedback as h; sys.exit(h.live_cli(sys.argv[2:]))" '{repo}/scripts' "$L.tmp"
+      "$R.tmp" '{repo}/config/global_camera_extrinsics_arm4090_m1117.yaml' && mv "$R.tmp" "$R" && mv "$L.tmp" "$L" || { rm -f "$L.tmp" "$R.tmp";
+      false; }
     - head_view_check
     execute_args:
     - --execute
@@ -3269,15 +3268,15 @@ run:
     - config/act_tilt_start_poses_demo.yaml
     - --head-argv
     - python3 '{repo}/scripts/head_move.py' --config '{repo}/config/head_camset_rh56f1_h2048.yaml'
-  - note: ACT tilt dry run — 추론만(발행 없음) · 기록 ~/rl_ws/ril/_work/act_tilt_runs/<시각>/ · 머리 카메라 bag(arm4090-lan logs/runs/<날짜>/bags/<시각>_act_tilt/camera,
+  - note: ACT tilt dry run — 추론만(발행 없음) · 기록 ~/learning_ws/il_ws/_work/act_tilt_runs/<시각>/ · 머리 카메라 bag(arm4090-lan logs/runs/<날짜>/bags/<시각>_act_tilt/camera,
       브리지가 끝나면 정상 · abort 모두 끊고 camera.mp4)
     argv: &id003
     - bash
     - -lc
-    - c="$HOME/rl_ws/ril/runs/act_train_tilt_35seg_head_1119b_val3_1119_2154/checkpoints/$1/pretrained_model"; shift; bash -c 'ssh -tt -o BatchMode=yes
-      arm4090-lan '"'"'cd rl_ws/sim2real && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_act_tilt; mkdir
-      -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz
-      5 -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
+    - c="$HOME/learning_ws/il_ws/runs/act_train_tilt_35seg_head_1119b_val3_1119_2154/checkpoints/$1/pretrained_model"; shift; bash -c 'ssh -tt
+      -o BatchMode=yes arm4090-lan '"'"'cd drl_s2r && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_act_tilt;
+      mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw
+      --hz 5 -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
       /camera/camera/aligned_depth_to_color/camera_info /perception_plus_plus/shaker_closed/live_pose /perception_plus_plus/cup_big_s100/live_pose
       /perception_plus_plus/aglt_cup_s065/live_pose /perception_plus_plus/cyl60/live_pose /perception_plus_plus/cyl60_blue/live_pose /perception_plus_plus/cyl60_pink/live_pose
       /perception_plus_plus/cup_holder/live_pose /perception_plus_plus/cardboard_box_orange/live_pose /perception_plus_plus/jeju_juice_green/live_pose
@@ -3287,8 +3286,8 @@ run:
       /perception_plus_plus/source240_pink/live_pose > logs/runs/$(date +%y%m%d)/perception/camera_bag_act_tilt.log 2>&1 & P=$!; set +e; trap
       '"'"'"'"'"'"'"'"'kill -TERM $P; wait $P'"'"'"'"'"'"'"'"' HUP TERM INT; wait $P; setsid -w nice -n 19 ionice -c3 python3 scripts/analysis/camera_bag_to_mp4.py
       $O/camera >> logs/runs/$(date +%y%m%d)/perception/camera_bag_act_tilt.log 2>&1 || true'"'"' ; echo "[camera bag act_tilt] 끝남 rc=$? — 영상
-      없이 계속"; trap '"'"'exit 0'"'"' HUP TERM INT; while :; do sleep 1; done' & B=$!; python3 "$HOME/rl_ws/ril/act_tilt_bridge.py" --ckpt "$c"
-      "$@"; rc=$?; kill $B; case " $* " in *" --execute "*) echo "[act_tilt] 브리지 종료 $rc — 목을 head_home 자세로"; "python3" "{repo}/scripts/head_move.py"
+      없이 계속"; trap '"'"'exit 0'"'"' HUP TERM INT; while :; do sleep 1; done' & B=$!; python3 "$HOME/learning_ws/il_ws/act_tilt_bridge.py" --ckpt
+      "$c" "$@"; rc=$?; kill $B; case " $* " in *" --execute "*) echo "[act_tilt] 브리지 종료 $rc — 목을 head_home 자세로"; "python3" "{repo}/scripts/head_move.py"
       "--config" "{repo}/config/head_camset_rh56f1_h2048.yaml" "--extrinsics" "{repo}/config/global_camera_extrinsics_arm4090_live.yaml" --execute;
       h=$?; [ $rc -eq 0 ] && rc=$h;; esac; exit $rc
     - act_tilt
@@ -3310,8 +3309,8 @@ run:
     argv: *id002
     execute_args:
     - --execute
-  - note: ACT tilt 붓기 — 두 팔 정책 목표 발행 → 끝에 두 팔 episode stop · 기록 ~/rl_ws/ril/_work/act_tilt_runs/<시각>/ → 정상 · abort 모두 목을 head_home 자세로(다음 FP++
-      · 놓기 좌표는 이 자세 기준) · 머리 카메라 bag(arm4090-lan logs/runs/<날짜>/bags/<시각>_act_tilt/camera, 브리지가 끝나면 정상 · abort 모두 끊고 camera.mp4)
+  - note: ACT tilt 붓기 — 두 팔 정책 목표 발행 → 끝에 두 팔 episode stop · 기록 ~/learning_ws/il_ws/_work/act_tilt_runs/<시각>/ → 정상 · abort 모두 목을 head_home 자세로(다음
+      FP++ · 놓기 좌표는 이 자세 기준) · 머리 카메라 bag(arm4090-lan logs/runs/<날짜>/bags/<시각>_act_tilt/camera, 브리지가 끝나면 정상 · abort 모두 끊고 camera.mp4)
     argv: *id003
     execute_args:
     - --execute
@@ -3483,11 +3482,11 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - 'cd rl_ws/sim2real && source scripts/vision/common.sh && P=; for q in $( { pgrep -u "$(id -u)" -x ''python3(\.[0-9]+)?''; true; } ); do
-      a1=$(tr ''\0'' ''\n'' 2>/dev/null </proc/$q/cmdline | awk ''NR > 1 { if ($0 == "-m" || $0 == "-c") exit; if (substr($0, 1, 1) == "-") next;
-      print; exit }''; true); case "$a1" in */head_joint_publisher.py|head_joint_publisher.py) P="$P $q";; esac; done; P=$(echo $P); if [ "$(echo
-      $P | wc -w)" -gt 1 ]; then echo "❌ 목 드라이버로 보이는 프로세스가 여럿이다(PID $P) — 아무것도 내리지 않는다. 사람이 확인할 것"; exit 1; fi; p=$P; if [ -n "$p" ]; then echo
-      "목 드라이버 PID $p 가 포트를 쥐고 있다(뒤 단계 · 앞 회가 남김) — SIGTERM 후 이 단계 인자로 띄운다: $(tr ''\0'' '' '' 2>/dev/null </proc/$p/cmdline)"; kill -TERM $p 2>/dev/null
+    - 'cd drl_s2r && source scripts/vision/common.sh && P=; for q in $( { pgrep -u "$(id -u)" -x ''python3(\.[0-9]+)?''; true; } ); do a1=$(tr
+      ''\0'' ''\n'' 2>/dev/null </proc/$q/cmdline | awk ''NR > 1 { if ($0 == "-m" || $0 == "-c") exit; if (substr($0, 1, 1) == "-") next; print;
+      exit }''; true); case "$a1" in */head_joint_publisher.py|head_joint_publisher.py) P="$P $q";; esac; done; P=$(echo $P); if [ "$(echo $P
+      | wc -w)" -gt 1 ]; then echo "❌ 목 드라이버로 보이는 프로세스가 여럿이다(PID $P) — 아무것도 내리지 않는다. 사람이 확인할 것"; exit 1; fi; p=$P; if [ -n "$p" ]; then echo "목
+      드라이버 PID $p 가 포트를 쥐고 있다(뒤 단계 · 앞 회가 남김) — SIGTERM 후 이 단계 인자로 띄운다: $(tr ''\0'' '' '' 2>/dev/null </proc/$p/cmdline)"; kill -TERM $p 2>/dev/null
       || true; for i in $(seq 50); do { ! kill -0 $p 2>/dev/null || [ "$(sed -n ''s/^.*) \(.\).*$/\1/p'' /proc/$p/stat 2>/dev/null; true)" = Z
       ]; } && break; sleep 0.1; done; { ! kill -0 $p 2>/dev/null || [ "$(sed -n ''s/^.*) \(.\).*$/\1/p'' /proc/$p/stat 2>/dev/null; true)" = Z
       ]; } || { echo "❌ 목 드라이버 PID $p 가 SIGTERM 5 s 안에 끝나지 않았다 — 포트를 확인할 것"; exit 1; }; fi; exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py
@@ -3501,7 +3500,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - 'cd rl_ws/sim2real && source scripts/vision/common.sh && for t in $(seq 80); do P=; for q in $( { pgrep -u "$(id -u)" -x ''python3(\.[0-9]+)?'';
+    - 'cd drl_s2r && source scripts/vision/common.sh && for t in $(seq 80); do P=; for q in $( { pgrep -u "$(id -u)" -x ''python3(\.[0-9]+)?'';
       true; } ); do a1=$(tr ''\0'' ''\n'' 2>/dev/null </proc/$q/cmdline | awk ''NR > 1 { if ($0 == "-m" || $0 == "-c") exit; if (substr($0, 1,
       1) == "-") next; print; exit }''; true); case "$a1" in */head_joint_publisher.py|head_joint_publisher.py) P="$P $q";; esac; done; P=$(echo
       $P); n=$(echo $P | wc -w); a=; if [ "$n" = 1 ]; then a=$(tr ''\0'' '' '' 2>/dev/null </proc/$P/cmdline; true); case " $a " in *'' --max-tilt
@@ -3515,7 +3514,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --free-head
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --free-head
     background: true
   - note: '[right] cap 학생 노드(rh_cap_node_right · ns right_cap) — search → approach → 하강(자동) → grasp → 이송(자동) → seat, 학생 구간 넘김은 사람이 stage/next
       · 리시버 = FP++ 쉐이커'
@@ -3607,7 +3606,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - 'cd rl_ws/sim2real && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
+    - 'cd drl_s2r && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
       {print $1; exit}''); a=; if [ -n "$p" ]; then a=$(tr ''\0'' '' '' 2>/dev/null </proc/$p/cmdline); [ -n "$a" ] || echo "목 드라이버 PID $p 가 방금
       끝났다(cmdline 없음) — 새로 띄운다"; fi; if [ -n "$a" ]; then case "$a" in *--max-tilt*) echo "목 드라이버 PID $p 가 기본과 다른 인자로 떠 있다 — SIGTERM 후 기본으로 다시:
       $a"; kill -TERM $p; for i in $(seq 50); do kill -0 $p 2>/dev/null || break; sleep 0.1; done; if kill -0 $p 2>/dev/null; then echo "❌ 목 드라이버
@@ -5850,7 +5849,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7
       python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right --gate-start scene -o
       $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -6023,7 +6022,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7 python3
       scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start scene -o $O/camera
       /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -6194,7 +6193,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source240_orange_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -6366,7 +6365,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source240_pink_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -6538,7 +6537,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source200_orange_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -6710,7 +6709,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source200_pink_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -6882,7 +6881,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_shaker_c_orange_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -7054,7 +7053,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_powerade_blue_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice
       -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -7226,7 +7225,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_jeju_juice_green_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -7398,7 +7397,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_cardboard_box_orange_right; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice
       -n 19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_right
       --gate-start scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth
@@ -7572,7 +7571,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source240_blue_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice
       -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -7746,7 +7745,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source240_orange_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -7920,7 +7919,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source240_pink_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice
       -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -8094,7 +8093,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source200_orange_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -8268,7 +8267,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_source200_pink_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice
       -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -8442,7 +8441,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_powerade_blue_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice
       -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -8616,7 +8615,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_jeju_juice_green_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19
       ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -8790,7 +8789,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && T=$(date +%y%m%d_%H:%M); S=$(date +%S); O=logs/runs/$(date
       +%y%m%d)/bags/$(date +%H%M%S)_episode_grasp_f_cardboard_box_orange_left; mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n
       19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw --hz 5 --gate /policy_control/status/episode_runner_left --gate-start
       scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth /camera/camera/color/camera_info
@@ -8984,7 +8983,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_pick_place_f_right;
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_pick_place_f_right;
       mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw
       --hz 5 --gate /policy_control/status/episode_runner_right --gate-start scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth
       /camera/camera/color/camera_info /camera/camera/aligned_depth_to_color/camera_info /perception_plus_plus/shaker_closed/live_pose /perception_plus_plus/cup_big_s100/live_pose
@@ -9178,7 +9177,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_pick_place_f_left;
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_pick_place_f_left;
       mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw
       --hz 5 --gate /policy_control/status/episode_runner_left --gate-start scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth
       /camera/camera/color/camera_info /camera/camera/aligned_depth_to_color/camera_info /perception_plus_plus/shaker_closed/live_pose /perception_plus_plus/cup_big_s100/live_pose
@@ -10269,7 +10268,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_cocktail_1c_e1000;
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_cocktail_1c_e1000;
       mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw
       --hz 5 --gate /policy_control/status/episode_runner --gate-start scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth
       /camera/camera/color/camera_info /camera/camera/aligned_depth_to_color/camera_info /perception_plus_plus/shaker_closed/live_pose /perception_plus_plus/cup_big_s100/live_pose
@@ -10581,7 +10580,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_cocktail_e2e;
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_cocktail_e2e;
       mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw
       --hz 5 --gate /policy_control/status/episode_runner --gate-start scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth
       /camera/camera/color/camera_info /camera/camera/aligned_depth_to_color/camera_info /perception_plus_plus/shaker_closed/live_pose /perception_plus_plus/cup_big_s100/live_pose
@@ -10892,7 +10891,7 @@ run:
     argv:
     - bash
     - -c
-    - ssh -tt -o BatchMode=yes arm4090-lan 'cd rl_ws/sim2real && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_cocktail_1c_n07b;
+    - ssh -tt -o BatchMode=yes arm4090-lan 'cd drl_s2r && source scripts/vision/common.sh && O=logs/runs/$(date +%y%m%d)/bags/$(date +%H%M%S)_episode_cocktail_1c_n07b;
       mkdir -p logs/runs/$(date +%y%m%d)/perception $O; setsid nice -n 19 ionice -c2 -n7 python3 scripts/nodes/camera_bag_recorder.py --encode-raw
       --hz 5 --gate /policy_control/status/episode_runner --gate-start scene -o $O/camera /camera/camera/color/image_raw/compressed /camera/camera/aligned_depth_to_color/image_raw/compressedDepth
       /camera/camera/color/camera_info /camera/camera/aligned_depth_to_color/camera_info /perception_plus_plus/shaker_closed/live_pose /perception_plus_plus/cup_big_s100/live_pose
@@ -11017,7 +11016,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -11027,8 +11026,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: '[right] rh_aglt_r 노드(학생 rh56f1/aglt/right_student1105mA · 계약 rh56f1/aglt/right_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지
       자리에 멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -11218,7 +11216,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -11228,8 +11226,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/left_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
     background: true
   - note: '[left] rh_aglt_l 노드(학생 rh56f1/aglt/left_student1105mA · 계약 rh56f1/aglt/left_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지 자리에
       멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -11419,7 +11416,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -11429,8 +11426,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: '[right] rh_aglt_r 노드(학생 rh56f1/aglt/right_student1105mA · 계약 rh56f1/aglt/right_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지
       자리에 멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -11620,7 +11616,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -11630,8 +11626,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/right_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/right_student1105mA
     background: true
   - note: '[right] rh_aglt_r 노드(학생 rh56f1/aglt/right_student1105mA · 계약 rh56f1/aglt/right_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지
       자리에 멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -11821,7 +11816,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec .venv-student/bin/python scripts/nodes/head_depth_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
     background: true
   - note: 머리 마스크 노드(YOLO11s-seg → 160x90 클래스 비트, /head_mask/image · /head_mask/config) — 묶음 mask.yolo md5 · conf · 인스턴스 규칙. 64 MB SHM 프로파일이 없으면
       시작 거부. 양손 미션에도 하나만
@@ -11831,8 +11826,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/aglt/left_student1105mA
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/aglt/left_student1105mA
     background: true
   - note: '[left] rh_aglt_l 노드(학생 rh56f1/aglt/left_student1105mA · 계약 rh56f1/aglt/left_approach_ap05) — 경로 M: 홈에서 접근 · 잡기(접근 15 s 안에 사전 파지 자리에
       멈추지 못하면 멈춤) → 첫 목표(컵 + 10 cm) 성공 또는 7 cm 위 2 s 쥠 유지에 끝남 · 깊이가 0.2 s 넘게 낡으면 멈춤 · 컵 = FP++ live(래치 · lift_hold 판정에만)'
@@ -12080,9 +12074,8 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config
-      config/head_camset_rh56f1_h2048.yaml --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids
-      1,2
+    - cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1_h2048.yaml
+      --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids 1,2
     - --max-tilt
     - '82'
     background: true
@@ -12094,8 +12087,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/right_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/right_student_place
     background: true
   - note: '[right] rh_place_r 노드(rh56f1/place/right_n10_e4000) — 홀더 1 · 학생 rh56f1/place/right_student_place(머리 look_at → /head/target_stream)
       · 놓은 뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -12196,7 +12188,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - 'cd rl_ws/sim2real && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
+    - 'cd drl_s2r && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
       {print $1; exit}''); a=; if [ -n "$p" ]; then a=$(tr ''\0'' '' '' 2>/dev/null </proc/$p/cmdline); [ -n "$a" ] || echo "목 드라이버 PID $p 가 방금
       끝났다(cmdline 없음) — 새로 띄운다"; fi; if [ -n "$a" ]; then case "$a" in *--max-tilt*) echo "목 드라이버 PID $p 가 기본과 다른 인자로 떠 있다 — SIGTERM 후 기본으로 다시:
       $a"; kill -TERM $p; for i in $(seq 50); do kill -0 $p 2>/dev/null || break; sleep 0.1; done; if kill -0 $p 2>/dev/null; then echo "❌ 목 드라이버
@@ -12340,9 +12332,8 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config
-      config/head_camset_rh56f1_h2048.yaml --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids
-      1,2
+    - cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1_h2048.yaml
+      --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids 1,2
     - --max-tilt
     - '82'
     background: true
@@ -12354,8 +12345,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/left_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/left_student_place
     background: true
   - note: '[left] rh_place_l 노드(rh56f1/place/left_n09_e3800) — 홀더 0 · 학생 rh56f1/place/left_student_place(머리 look_at → /head/target_stream) · 놓은
       뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -12456,7 +12446,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - 'cd rl_ws/sim2real && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
+    - 'cd drl_s2r && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
       {print $1; exit}''); a=; if [ -n "$p" ]; then a=$(tr ''\0'' '' '' 2>/dev/null </proc/$p/cmdline); [ -n "$a" ] || echo "목 드라이버 PID $p 가 방금
       끝났다(cmdline 없음) — 새로 띄운다"; fi; if [ -n "$a" ]; then case "$a" in *--max-tilt*) echo "목 드라이버 PID $p 가 기본과 다른 인자로 떠 있다 — SIGTERM 후 기본으로 다시:
       $a"; kill -TERM $p; for i in $(seq 50); do kill -0 $p 2>/dev/null || break; sleep 0.1; done; if kill -0 $p 2>/dev/null; then echo "❌ 목 드라이버
@@ -12600,9 +12590,8 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config
-      config/head_camset_rh56f1_h2048.yaml --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids
-      1,2
+    - cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1_h2048.yaml
+      --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids 1,2
     - --max-tilt
     - '82'
     background: true
@@ -12614,8 +12603,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/right_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/right_student_place
     background: true
   - note: '[right] rh_place_r 노드(rh56f1/place/right_n10_e4000) — 홀더 2 · 학생 rh56f1/place/right_student_place(머리 look_at → /head/target_stream)
       · 놓은 뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -12716,7 +12704,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - 'cd rl_ws/sim2real && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
+    - 'cd drl_s2r && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
       {print $1; exit}''); a=; if [ -n "$p" ]; then a=$(tr ''\0'' '' '' 2>/dev/null </proc/$p/cmdline); [ -n "$a" ] || echo "목 드라이버 PID $p 가 방금
       끝났다(cmdline 없음) — 새로 띄운다"; fi; if [ -n "$a" ]; then case "$a" in *--max-tilt*) echo "목 드라이버 PID $p 가 기본과 다른 인자로 떠 있다 — SIGTERM 후 기본으로 다시:
       $a"; kill -TERM $p; for i in $(seq 50); do kill -0 $p 2>/dev/null || break; sleep 0.1; done; if kill -0 $p 2>/dev/null; then echo "❌ 목 드라이버
@@ -12862,9 +12850,8 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config
-      config/head_camset_rh56f1_h2048.yaml --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids
-      1,2
+    - cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1_h2048.yaml
+      --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids 1,2
     - --max-tilt
     - '82'
     background: true
@@ -12876,8 +12863,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/right_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/right_student_place
     background: true
   - note: '[right] rh_place_r 노드(rh56f1/place/right_n10_e4000) — 홀더 1 · 학생 rh56f1/place/right_student_place(머리 look_at → /head/target_stream)
       · 놓은 뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -12978,7 +12964,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - 'cd rl_ws/sim2real && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
+    - 'cd drl_s2r && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
       {print $1; exit}''); a=; if [ -n "$p" ]; then a=$(tr ''\0'' '' '' 2>/dev/null </proc/$p/cmdline); [ -n "$a" ] || echo "목 드라이버 PID $p 가 방금
       끝났다(cmdline 없음) — 새로 띄운다"; fi; if [ -n "$a" ]; then case "$a" in *--max-tilt*) echo "목 드라이버 PID $p 가 기본과 다른 인자로 떠 있다 — SIGTERM 후 기본으로 다시:
       $a"; kill -TERM $p; for i in $(seq 50); do kill -0 $p 2>/dev/null || break; sleep 0.1; done; if kill -0 $p 2>/dev/null; then echo "❌ 목 드라이버
@@ -13126,9 +13112,8 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config
-      config/head_camset_rh56f1_h2048.yaml --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids
-      1,2
+    - cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1_h2048.yaml
+      --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids 1,2
     - --max-tilt
     - '82'
     background: true
@@ -13140,8 +13125,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir
-      deploy/policies/rh56f1/place/right_student_place
+    - cd drl_s2r && source scripts/vision/common.sh && exec nice -n 5 .venv-yolo/bin/python scripts/nodes/head_mask_node.py --policy-dir deploy/policies/rh56f1/place/right_student_place
     background: true
   - note: '[right] rh_place_r 노드(rh56f1/place/right_n10_e4000) — 홀더 2 · 학생 rh56f1/place/right_student_place(머리 look_at → /head/target_stream)
       · 놓은 뒤 스스로 끝남 · 붙인 자세 = 잡기 노드의 grasp_state 넘김 묶음(bundle:=auto)'
@@ -13242,7 +13226,7 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - 'cd rl_ws/sim2real && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
+    - 'cd drl_s2r && source scripts/vision/common.sh && p=$(pgrep -u "$(id -u)" -a -x ''python3(\.[0-9]+)?'' | awk ''/head_joint_publisher[.]py/
       {print $1; exit}''); a=; if [ -n "$p" ]; then a=$(tr ''\0'' '' '' 2>/dev/null </proc/$p/cmdline); [ -n "$a" ] || echo "목 드라이버 PID $p 가 방금
       끝났다(cmdline 없음) — 새로 띄운다"; fi; if [ -n "$a" ]; then case "$a" in *--max-tilt*) echo "목 드라이버 PID $p 가 기본과 다른 인자로 떠 있다 — SIGTERM 후 기본으로 다시:
       $a"; kill -TERM $p; for i in $(seq 50); do kill -0 $p 2>/dev/null || break; sleep 0.1; done; if kill -0 $p 2>/dev/null; then echo "❌ 목 드라이버
@@ -13287,9 +13271,8 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config
-      config/head_camset_rh56f1_h2048.yaml --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids
-      1,2
+    - cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1_h2048.yaml
+      --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids 1,2
     - --max-tilt
     - '82'
     background: true
@@ -13311,9 +13294,8 @@ run:
     - -o
     - BatchMode=yes
     - arm4090-lan
-    - cd rl_ws/sim2real && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config
-      config/head_camset_rh56f1_h2048.yaml --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids
-      1,2
+    - cd drl_s2r && source scripts/vision/common.sh && exec env ROS_LOCALHOST_ONLY=0 python3 scripts/nodes/head_joint_publisher.py --config config/head_camset_rh56f1_h2048.yaml
+      --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0 --baud 1000000 --ids 1,2
     background: true
   - note: 머리를 카메라 캘리브 자세(camset)로 — 머리가 움직인다
     argv:

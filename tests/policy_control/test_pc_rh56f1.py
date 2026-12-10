@@ -29,8 +29,8 @@ from policy_control.rh56f1_state_node import HandStateCore  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 HMAP = M.load()
-PROFILE = RL_WS / "robot_control/src/robot_control/profiles/openarm_rh56f1.yaml"
-MANIFEST = RL_WS / "hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl_manifest.yaml"
+PROFILE = RL_WS / "robot_driver/src/robot_control/profiles/openarm_rh56f1.yaml"
+MANIFEST = RL_WS / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl_manifest.yaml"
 CONTRACT = SIM2REAL / "logs/policy/asset_openarm_rh56f1_bi_rl/deploy_contract.json"
 OPEN = [1.57, 0.0, 0.0, 0.0, 0.0, 0.0]          # hdgp RH56F1 hand_open_pose (joint_order)
 

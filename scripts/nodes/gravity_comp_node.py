@@ -20,7 +20,7 @@
 
 실행 (★사용자 승인 후):
     # effort 컨트롤러가 먼저 떠 있어야 한다
-    ~/rl_ws/robot_control/ros_ws/load_effort_controllers.sh right
+    ~/robot_driver/ros_ws/load_effort_controllers.sh right
 
     python3 gravity_comp_node.py --scale 1.0 \\
         --payload 0.9130,-0.00450,-0.01723,0.22147 --execute
@@ -39,9 +39,9 @@ import numpy as np
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
-sys.path.insert(0, "/home/user/rl_ws/robot_control/src")
+sys.path.insert(0, "/home/user/robot_driver/src")
 
-DEFAULT_URDF = Path("/home/user/rl_ws/urdf/generated/rl/openarm_tesollo_sensor_rl.urdf")
+DEFAULT_URDF = Path("/home/user/r2s/robot_descriptions/generated/rl/openarm_tesollo_sensor_rl.urdf")
 #: 08.31 관절별 스윕 결과. 1 을 넘는 값은 URDF 손 질량이 실제보다 가벼워서였다 —
 #  페이로드를 실질량에 맞추면 1.0 근처로 내려와야 한다(검증 대기).
 DEFAULT_SCALE = "1.0"
@@ -224,7 +224,7 @@ def _release(node, width: int, message_type, rclpy) -> bool:
             rclpy.shutdown(context=context)
     except Exception as exc:              # noqa: BLE001 — 여기서 죽으면 토크가 남는다
         print(f"⚠ 0 송출 실패({exc}) — effort 컨트롤러를 unload 해서 풀 것:\n"
-              "  ~/rl_ws/robot_control/ros_ws/load_effort_controllers.sh --unload right")
+              "  ~/robot_driver/ros_ws/load_effort_controllers.sh --unload right")
         return False
 
 

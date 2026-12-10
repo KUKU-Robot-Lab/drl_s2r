@@ -239,14 +239,14 @@ def _six(value, name: str, valid) -> list[int]:
     return vals
 
 
-RL_WS = Path(__file__).resolve().parents[4]   # sim2real 의 부모(rl_ws) — robot_control 이 옆에 있다
+RL_WS = Path(__file__).resolve().parents[4]   # drl_s2r 의 부모(홈) — robot_driver 가 옆에 있다
 REPO = Path(__file__).resolve().parents[3]    # sim2real — adm_baseline 등 sim2real 기준 경로
 
 
 def _hand_module():
-    """robot_control.rh56f1_hand(정본 어드민턴스 · 계약 읽기) — 설치 없이 rl_ws/robot_control/src 에서."""
+    """robot_control.rh56f1_hand(정본 어드민턴스 · 계약 읽기) — 설치 없이 robot_driver/src 에서."""
     import sys
-    src = str(RL_WS / "robot_control" / "src")
+    src = str(RL_WS / "robot_driver" / "src")
     if src not in sys.path:
         sys.path.insert(0, src)
     try:
@@ -262,7 +262,8 @@ def with_contract(cfg: dict) -> dict:
     rel = cfg.get("contract")
     if not rel:
         return dict(cfg)
-    path = RL_WS / str(rel)
+    from . import _paths
+    path = _paths.ws_path(rel)
     if not path.is_file():
         raise EcatError(f"손 계약 {path} 이 없다 — robot_control 을 pull 했는지")
     hand = _hand_module()

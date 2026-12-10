@@ -33,7 +33,7 @@ id | grep dialout                   # 확인
 ls -l /dev/ttyUSB* /dev/ttyACM*
 
 # 3) 파이썬 — sim2real/.venv 에 dynamixel_sdk 가 이미 있다
-cd ~/rl_ws/sim2real/scripts
+cd ~/drl_s2r/scripts
 ../.venv/bin/python -c "import dynamixel_sdk; print('OK')"
 ```
 
@@ -45,7 +45,7 @@ RealSense 는 **local5090 에 없다**(Intel USB 장치 0개). 화면은 vision-
 ## 1.5 버스 상태 — 2026-09-01 실측
 
 ```
-$ cd ~/rl_ws/sim2real/scripts && ./dxl.sh scan --port /dev/ttyUSB0
+$ cd ~/drl_s2r/scripts && ./dxl.sh scan --port /dev/ttyUSB0
 baud=1000000 id=1 model=1240 firmware=52
 baud=1000000 id=2 model=1240 firmware=52
 ```
@@ -177,7 +177,7 @@ python head_compliant_hold.py --ids 1 --names tilt --goal-current 10
 절차:
 
 ```bash
-cd ~/rl_ws/sim2real/scripts
+cd ~/drl_s2r/scripts
 # 계획만 확인 (포트를 열지 않는다)
 ../.venv/bin/python head_compliant_hold.py --dry-run --names pan,tilt
 
@@ -214,7 +214,7 @@ pan 은 수직축이라 중력 부하가 없다 — tilt 보다 훨씬 낮은 �
 **화면은 따로 띄워야 한다.**
 
 ```bash
-cd ~/rl_ws/sim2real/scripts
+cd ~/drl_s2r/scripts
 ./head_view_up.sh          # 배포 → 원격 기동 → SSH 터널
 #   ▶ 브라우저에서 http://127.0.0.1:8080
 ./head_view_up.sh down     # 정리
@@ -254,7 +254,7 @@ MJPEG + 터널은 sudo 도, 설정 변경도, 네트워크 노출도 없다.
 ```
 
 ```bash
-cd ~/rl_ws/sim2real/scripts
+cd ~/drl_s2r/scripts
 ./head_view_up.sh                                    # 화면 먼저
 ./dxl.sh scan --port /dev/ttyUSB0                    # ★baud 를 먼저 확인
 ../.venv/bin/python head_compliant_hold.py \
@@ -292,7 +292,7 @@ pan   +12.40°(cur  +8.1mA) [HOLD] · tilt  +31.02°(cur +19.4mA) [FOLLOW]
 **`config/head_home.yaml` 이 단일 진실원천이다.** 자세·baud·게인이 한곳에 있다.
 
 ```bash
-cd ~/rl_ws/sim2real/scripts
+cd ~/drl_s2r/scripts
 ./head_home.py                # 계획만 (아무것도 쓰지 않는다)
 sg dialout -c "../.venv/bin/python head_home.py --execute"    # 적용 + 검증
 ```

@@ -10,14 +10,14 @@
 ## 1. 정책 산출물 (hdgp/log → sim2real)
 
 - **grasp-v1 체크포인트(.pth)**:
-  `/home/user/rl_ws/hdgp/log/rl_games/open-tesol/right/grasp-v1/lstm_test1/nn/FINAL_frozen_ep1000_abd600.pth`
+  `/home/user/learning_ws/drl_ws/log/rl_games/open-tesol/right/grasp-v1/lstm_test1/nn/FINAL_frozen_ep1000_abd600.pth`
   → sim2real 실행 시 `--ckpt` 로 지정.
   - 같은 디렉토리에 중간 체크포인트도 존재: `last_..._ep_500_rew_7460.3354.pth`,
     `last_..._ep_1000_rew_11157.004.pth`, `open-tesol_r_grasp_v1-lstm.pth`.
     `FINAL_frozen_ep1000_abd600.pth` 가 가장 최신(2026-07-01 14:15)이며 이름상
     "frozen" 배포용 산출물이라 이것을 기본값으로 채택.
 - **agent.yaml(params)**:
-  `/home/user/rl_ws/hdgp/log/rl_games/open-tesol/right/grasp-v1/lstm_test1/params/agent.yaml`
+  `/home/user/learning_ws/drl_ws/log/rl_games/open-tesol/right/grasp-v1/lstm_test1/params/agent.yaml`
   → `--agent` 로 지정. `network.rnn.name: lstm, units: 1024, layers: 1` /
   `network.mlp.units: [512, 512]` — `RLGamesLstmActorPolicy` 대상(MLP 전용
   `RLGamesActorPolicy` 아님).
@@ -90,7 +90,7 @@ Step 1~3,5 = control 역할).
   robot_control install 을 오버레이로 source 하며, 없으면 무엇을 해야 하는지
   말하고 종료한다. `scripts/setup/setup_check.sh control` 로 사전 점검.
 - **위치**: 로봇제어 PC 에는 **sim2real 과 robot_control 을 나란히** 배치한다
-  (기본 탐색 경로 `../robot_control/ros_ws/install`, `ROBOT_CONTROL_INSTALL`
+  (기본 탐색 경로 `../robot_driver/ros_ws/install`, `ROBOT_CONTROL_INSTALL`
   로 변경 가능). Tesollo 드라이버가 robot_control 로 옮겨간 만큼 sim2real 은
   더 이상 자기 완결적이지 않다.
 
@@ -98,7 +98,7 @@ Step 1~3,5 = control 역할).
 
 ## 3. 비전 (perception → sim2real)
 
-- `/home/user/rl_ws/perception` 이 컵 6-DOF pose 를 생산한다. 두 모드가 계약
+- `/home/user/learning_ws/perception` 이 컵 6-DOF pose 를 생산한다. 두 모드가 계약
   동일(`/cup_pose`, `geometry_msgs/PoseStamped`, robot base frame):
   - **현행/레거시**: Isaac ROS FoundationPose(NITROS, pseudo-tracking) —
     arm3070 PC 에 배포·동작 중.
