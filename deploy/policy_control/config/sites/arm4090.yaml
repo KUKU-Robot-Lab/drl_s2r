@@ -1,0 +1,14 @@
+# 사이트 arm4090 — 10.28 재배선(사용자): 각 팔의 손 EtherCAT 선을 스위치에 꽂고, 스위치에서 각 PC 로 트렁크.
+# 손 프로토콜 값은 ../rh56f1_ports.yaml.
+# 고르기: export S2R_SITE=arm4090 또는 echo arm4090 > ~/.config/s2r/site (policy_control/site_ports.py)
+# PC 쪽 = 내장 랜 enp6s0 트렁크(VLAN 10·20). NetworkManager 연결 rh56f1_r(enp6s0.10) · rh56f1_l(enp6s0.20).
+# 스위치에서 이 PC 로 가는 포트가 VLAN 10·20 을 둘 다 tagged 로 실어야 한다. 한 손에 마스터는 한 PC 만.
+site: arm4090
+rh56f1:
+  # ★10.30 사용자(4 번): v2 에서 이 PC 는 카메라 · 목 · FP++ 전용이고 손 마스터는 5090 뿐이다. 손 NIC 를 비워
+  #   sim2real 손 드라이버가 이 PC 에서 뜨면 site_ports.check_side 가 "손 NIC 미정" 으로 거부한다.
+  #   enp6s0.10 · .20(NM rh56f1_r · _l)은 motion_acq 쪽 용도로 남겨 둔다. 전 값: /tmp/arm4090.yaml.bak_1030.
+  right: {ifname: null}
+  left:  {ifname: null}
+can: {right: can0, left: can1}          # PCAN-USB Pro FD, FD 1M/5M
+head_port: /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0   # Dynamixel U2D2(목)

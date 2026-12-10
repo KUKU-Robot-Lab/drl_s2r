@@ -1,0 +1,9 @@
+# 사이트 arm4090_macq — motion_acq(macq 콘솔) 텔레옵 전용, 로컬 파일(git 밖). 10.30 bumsu.
+# arm4090.yaml 은 10.30 결정대로 손 NIC 를 비워 둔다(sim2real 손 마스터는 5090 만).
+# macq 콘솔을 S2R_SITE=arm4090_macq 로 띄웠을 때만 이 PC 가 손 마스터가 된다 — 그동안 5090 손 드라이버는 꺼 둘 것.
+site: arm4090_macq
+rh56f1:
+  right: {ifname: enp6s0.10}   # VLAN 10, NM rh56f1_r
+  left:  {ifname: enp6s0.20}   # VLAN 20, NM rh56f1_l
+can: {right: can0, left: can1}
+head_port: /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT763P8T-if00-port0

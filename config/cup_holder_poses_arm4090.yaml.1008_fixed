@@ -1,0 +1,7 @@
+# 컵홀더 STL 원점의 base_link 자세 — scripts/calib/cup_holder_pose.py 가 쓴다(손으로 고치지 않는다).
+# 원점 = 컵 축 · 받침 윗면(z=0 of cup_holder.stl). yaw = base z 둘레(rad), roll·pitch 0(upright).
+# cup_holder_pose_node · extrinsics=global_camera_extrinsics_arm4090.yaml · shared=x · window=5
+holders:
+  cup_holder_0: {marker_id: 0, position: [0.3865, 0.1591, 0.2350], yaw_rad: 0.0934, yaw_deg: 5.35}
+  cup_holder_1: {marker_id: 1, position: [0.3865, -0.0006, 0.2350], yaw_rad: 0.0002, yaw_deg: 0.01}
+  cup_holder_2: {marker_id: 2, position: [0.3865, -0.1592, 0.2350], yaw_rad: -0.0011, yaw_deg: -0.06}
