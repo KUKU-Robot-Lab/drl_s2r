@@ -1,0 +1,22 @@
+camera:
+  frame: camera_color_optical_frame
+  position:
+  - 0.0674838252
+  - 0.038116775
+  - 0.841995575
+  orientation_wxyz:
+  - 0.115742074
+  - -0.690661053
+  - 0.70416182
+  - -0.117248508
+base_frame: base_link
+cad_to_body:
+  position:
+  - 0.0
+  - 0.0
+  - 0.0
+  orientation_wxyz:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
