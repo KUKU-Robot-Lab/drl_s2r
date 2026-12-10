@@ -47,7 +47,7 @@ gravity:
     right: [0.2784800, 0.010248, -0.021623, 0.132942]
   cap_nm: 20.0
 gains:
-  yaml: urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml
+  yaml: r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml
   accept_sim_mismatch: false
 thermal:                       # j7 과열: preset 자세 대기 3.17 N·m 연속이 관절을 태운다(우 09.05)
   # ★2026-09-07 근거 교체 — 토크×시간 대리지표를 은퇴시키고 **실제 모터 온도**로 판정한다.

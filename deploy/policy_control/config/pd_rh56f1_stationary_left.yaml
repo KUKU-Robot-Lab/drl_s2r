@@ -45,7 +45,7 @@ gravity:
     right: [0.1915800, 0.014897, -0.031431, 0.179734]
   cap_nm: 20.0
 gains:
-  yaml: urdf/vendor/openarm_description/config/arm/v10/control_gains.yaml
+  yaml: r2s/robot_descriptions/vendor/openarm_description/config/arm/v10/control_gains.yaml
   accept_sim_mismatch: true
   experiment_profile: stationary_tracking
 thermal:                       # j7 과열: preset 자세 대기 3.17 N·m 연속이 관절을 태운다(우 09.05)
