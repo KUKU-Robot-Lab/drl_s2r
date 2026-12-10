@@ -21,8 +21,8 @@ from policy_control import place_head_pose as P
 from policy_control import place_holder_proj as H
 
 REPO = Path(__file__).resolve().parents[2]
-REF_COMMIT = "43074945a017d2b25a3e23f9311a1009c3950bbc"
-PLACE_COMMIT = "2079548988b6277de9e40dc511350a946166abaf"   # place_head.py · real_pipe set_pose(head.py · holder_proj.py 는 43074945 와 같음)
+REF_COMMIT = "c80b665768932d4b6dec918bf04e366b241a76cf"
+PLACE_COMMIT = "020dcca4efce00020eea464ee6d622615164a2a0"   # place_head.py · real_pipe set_pose(head.py · holder_proj.py 는 43074945 와 같음)
 SEG = REPO / "logs" / "cup_seg_1107"
 K_FULL = np.array([[908.3532104492188, 0.0, 639.1658935546875], [0.0, 907.8790283203125, 363.88037109375], [0.0, 0.0, 1.0]])
 CAMSET_RAD = (0.3413940734670227, 1.2052361559925677)   # camset 틱 pan 1825 · tilt 2833(11.15 영점 2048) 의 /head/joint_states

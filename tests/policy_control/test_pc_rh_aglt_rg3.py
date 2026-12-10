@@ -23,13 +23,13 @@ from policy_control import rh_aglt_goals as G
 
 REPO = Path(__file__).resolve().parents[2]
 POL = REPO / "deploy" / "policies_retired"   # ★10.20 옛 rg3wo(시험 고정본) — 등록부 밖
-RG3 = {"right": "rh56f1/aglt/right_rg3wo", "left": "rh56f1/aglt/left_rg3wo"}
+RG3 = {"right": "rh56f1/aglt/right_rg3wo"}   # 12.10 left_rg3wo 은퇴(557dede) — 오른손 고정본만
 MD5 = {"right": "624e55dc641631a2e98b90cbad060483", "left": "7cf1bd191587ab484cdf3e3d0a6d6f7b"}
 FIX = Path(__file__).resolve().parent / "fixtures"
 SINGLE = FIX / "rh_aglt_right_i03_contract.json"                   # 단일 물체 · 촉각 96(09.30 i03 사본)
 NAMES = ["source240_real", "source200_real", "shaker_c_real"]
 #: hdgp 다물체 코드가 있는 곳(main 병합 전에는 사다리 worktree) — 없으면 그 비교만 건너뛴다
-HDGP_RH = [Path.home() / "rl_ws/hdgp/source/openarm/openarm/agnostic/tasks/rh_aglt_r",
+HDGP_RH = [Path.home() / "learning_ws/drl_ws/source/openarm/openarm/agnostic/tasks/rh_aglt_r",
            Path("/tmp/wt_ladder/source/openarm/openarm/agnostic/tasks/rh_aglt_r")]
 
 
@@ -120,7 +120,7 @@ def test_the_contract_rebuilds_from_the_run_with_the_one_hot(c, tmp_path):
     if not (run / "nn" / Path(c.checkpoint).name).is_file():
         pytest.skip("가중치 없음(.gitignore)")
     tool = REPO / "deploy/policy_control/tools/build_rh_aglt_contract.py"
-    hdgp = Path.home() / "rl_ws/hdgp"
+    hdgp = Path.home() / "learning_ws/drl_ws"
     if not hdgp.is_dir():
         pytest.skip("hdgp 없음(프로필 · URDF)")
     out = tmp_path / "c.json"

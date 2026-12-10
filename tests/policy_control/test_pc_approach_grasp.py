@@ -17,8 +17,9 @@ from policy_control import rh_aglt as A
 from policy_control.pour_fj_node import AgltChain
 
 REPO = Path(__file__).resolve().parents[2]
-CONTRACT = REPO / "deploy/policies_retired/rh56f1/aglt/right_approach/rh_aglt_contract.json"
-URDF = Path.home() / "rl_ws/hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+FIX = Path(__file__).resolve().parent / "fixtures"   # 12.10 은퇴 right/left_approach 계약 고정본(557dede^)
+CONTRACT = FIX / "approach_right_rh_aglt_contract.json"
+URDF = Path.home() / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 Q_MID = np.array([-0.6, 0.2026, 0.6538, 1.7608, 0.3791, 0.2, 0.6646])   # test_pc_rh_cap 과 같은 관절 한계에서 먼 자세
 
 
@@ -269,35 +270,6 @@ def test_contract_matches_rg3wo_interpretation():
     skip = {"checkpoint", "checkpoint_md5", "env_yaml_sha1", "agent_yaml_sha1", "run_dir", "notes", "hand_block",
             "grasp_rule", "grasp_judge_axes", "grasp_min_axes", "grasp_near_m"}
     assert {k: v for k, v in a.items() if k not in skip} == {k: v for k, v in b.items() if k not in skip}
-
-
-def test_the_left_approach_is_the_right_one_seen_in_a_mirror():
-    """왼손 접근 = 오른손 rg3wc ep800 거울 체크포인트(10.17) — 관측 94(촉각 없음 + one-hot 3)에서 a_R(o) = S · π_L(D · o)."""
-    pytest.importorskip("torch")
-    import test_pc_rh_aglt as T
-    pol = REPO / "deploy/policies_retired/rh56f1/aglt"   # ★10.20 옛 접근 정책(시험 고정본)
-    cr = A.select_object(A.load_contract(pol / "right_approach/rh_aglt_contract.json"), "source240_real")
-    cl = A.select_object(A.load_contract(pol / "left_approach/rh_aglt_contract.json"), "source240_real")
-    if not (Path(cr.checkpoint).is_file() and Path(cl.checkpoint).is_file()):
-        pytest.skip("가중치 없음(.gitignore)")
-    from policy_control.joint_policy import JointPolicy
-    pr, pl = JointPolicy(cr, "cpu"), JointPolicy(cl, "cpu")
-    arm, M, MN = list(T.ARM_MIRROR_SIGN), list(T._M), list(T._MN)
-    D = np.array(arm * 3 + [1.0] * 12 + M + MN + M + M + M + M * 5 + M * 4 + M + arm + [1.0] * 6 + [1.0] * 3)
-    S = np.array(T.ACT_MIRROR)
-    assert D.size == cr.obs_dim == 94
-    dec = A.RaDecoder(cr)
-    m = T._meas(cr)
-    goal = A.first_goal(cr, m.cup_pos, m.cup_quat)
-    rng = np.random.default_rng(3)
-    prev, worst = np.zeros(13), 0.0
-    for _ in range(60):
-        o = A.build_obs(cr, m, dec, goal, prev) + rng.normal(0, 0.05, 94)
-        a_r, a_l = pr.forward(o), pl.forward(D * o)
-        worst = max(worst, float(np.abs(a_r - S * a_l).max()))
-        prev = np.clip(a_r, -1, 1)
-        dec.step(a_r, active=True, hand_q=np.asarray(cr.side().hand_open, float), obj_palm_m=0.1)
-    assert worst < 1e-4, worst
 
 
 @pytest.mark.parametrize("text", ["judge_ticks=0", "lift_m=1.0", "lift_m=0", "near_m=0.5", "loss_ticks=1000",

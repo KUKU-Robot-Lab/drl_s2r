@@ -20,14 +20,13 @@ POL = REPO / "deploy" / "policies"
 RET = POL.parent / "policies_retired"   # ★10.20 옛 배포 정책(시험 고정본) — 등록부 밖
 #: 10.13 rg3s 계약 = 막힘(hand_block) + 쥔 뒤 유지 규칙 block_follow_open. 10.18 rg3s 폴더 삭제 — 같은 막힘 계약인 배포 rg3wo 에
 #: rg3s 의 유지 규칙(열림 문턱 · 스텝)만 얹어 만든다(rg3s 와 rg3wo 계약은 그 규칙 · 목표 박스 · 손 명령 입력만 다르다).
-RG3WO = {"right": RET / "rh56f1/aglt/right_rg3wo/rh_aglt_contract.json",
-         "left": RET / "rh56f1/aglt/left_rg3wo/rh_aglt_contract.json"}
+RG3WO = {"right": RET / "rh56f1/aglt/right_rg3wo/rh_aglt_contract.json"}
 RG3S_HOLD = {"grasp_hold_rule": "block_follow_open", "grasp_release_open_rad": [0.0, 0.1, 0.1, 0.1, 0.1], "grasp_release_steps": 5}
 THUMB_FLOOR, CUP_INDEX = 0.05, 0.45
 I_THUMB_FLEX, I_INDEX = 1, 2                          # hand_joints 순(엄지 회전 · 엄지 굽힘 · 검지 · 중지 · 약지 · 새끼)
 
 
-@pytest.fixture(scope="module", params=["right", "left"])
+@pytest.fixture(scope="module", params=["right"])   # 12.10 left_rg3wo 은퇴(557dede) — 오른손 고정본만
 def c(request):
     c = A.with_run(A.load_contract(RG3WO[request.param]), **RG3S_HOLD)
     assert c.hand_block and c.grasp_hold_rule == "block_follow_open"   # 이 보조는 막힘 계약 위에서만 뜻이 있다

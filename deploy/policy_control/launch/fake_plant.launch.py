@@ -53,7 +53,10 @@ def _resolve(value: str) -> Path:
     for base in (Path.cwd(), SIM2REAL, RL_WS):
         if (base / p).exists():
             return base / p
-    return RL_WS / p
+    import sys
+    sys.path.insert(0, str(SIM2REAL / "deploy" / "policy_control"))
+    from policy_control._paths import ws_path   # 옛 최상위 이름(hdgp/, urdf/ …) → 새 배치
+    return ws_path(p)
 
 
 def _require(path: Path, what: str) -> Path:

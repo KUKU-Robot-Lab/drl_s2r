@@ -22,7 +22,7 @@ from policy_control.student_policy import STUDENT_CARD
 torch = pytest.importorskip("torch")
 
 REPO = Path(__file__).resolve().parents[2]
-REF_COMMIT = "78e75059b75e3754733e34182fefc5569b7fd0a6"
+REF_COMMIT = "e1f7c9f104517c19044d96c4f4ec0d7c88ca5d84"
 REF_MASK = "scripts/tools/student_adapters/mask_scene.py"
 REF_LEARNER = "source/openarm/openarm/distillation/student/learner.py"
 AGLT = REPO / "deploy/policies/rh56f1/aglt"

@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 
 HEAD_URDF = (Path(__file__).resolve().parents[2]
-             / "urdf" / "generated" / "rl" / "openarm_tesollo_sensor_rl.urdf")
+             / "r2s" / "robot_descriptions" / "generated" / "rl" / "openarm_tesollo_sensor_rl.urdf")
 #: base 로 삼는 링크. 이 위에서 팔 체인도 시작한다.
 BASE_LINK = "body_link"
 #: tilt 가 움직이는 링크. 카메라는 여기에 고정돼 있다.

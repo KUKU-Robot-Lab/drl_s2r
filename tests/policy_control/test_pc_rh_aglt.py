@@ -26,7 +26,7 @@ RIGHT, LEFT = FIX / "rh_aglt_right_i03_contract.json", FIX / "rh_aglt_left_i05_c
 #: 10.08 g5362b 계약 사본 — 손 어드민턴스(hand_command admittance) 계열
 ADM = FIX / "rh_aglt_right_g5362b_contract.json"
 HOMES = REPO / "deploy/policy_control/config/homes/rh56f1_aglt.yaml"
-HDGP = Path.home() / "rl_ws/hdgp/source/openarm/openarm/agnostic"
+HDGP = Path.home() / "learning_ws/drl_ws/source/openarm/openarm/agnostic"
 
 
 def _load_hdgp(rel: str):
@@ -209,9 +209,7 @@ def test_the_cup_geometry_follows_the_object_like_the_training_env():
         A.cup_geometry({"object_name": "mug", "cup_scale": 0.65})
 
 
-#: (오른팔, 왼팔) 거울 쌍 — 10.17 경로 C 접근: 왼팔 = 오른팔 rg3wc ep800 의 거울(hdgp scripts/tools/mirror_rh_aglt_ckpt.py).
-#: 09.30 ~ 10.06 쌍(mirror_l5 · cyl60g · env17)은 10.18 정책 폴더 삭제로 빠졌다.
-MIRROR_PAIRS = {"approach": ("rh56f1/aglt/right_approach", "rh56f1/aglt/left_approach")}
+#: 관측 · 행동 좌우 부호(hdgp scripts/tools/mirror_rh_aglt_ckpt.py). 거울 체크포인트 쌍 시험은 12.10 approach 은퇴로 뺐다.
 ARM_MIRROR_SIGN = (-1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0)
 _M, _MN = (1.0, -1.0, 1.0), (-1.0, 1.0, -1.0)
 ACT_MIRROR = list(ARM_MIRROR_SIGN) + [1.0] * 6
@@ -228,34 +226,6 @@ def obs_mirror(tactile: bool, k_obj: int) -> list[float]:
 
 def test_the_mirror_signs_have_the_actor_widths():
     assert (len(obs_mirror(True, 0)), len(obs_mirror(False, 0)), len(obs_mirror(False, 3))) == (96, 91, 94)
-
-
-@pytest.mark.parametrize("pair", list(MIRROR_PAIRS))
-def test_the_mirrored_right_policy_is_the_left_policy_seen_in_a_mirror(pair):
-    """09.30 사용자 "오른팔 미러 되는지": 배포 로더로 두 체크포인트를 불러 a_R(o) = S_a · π_L(D_o · o) 를 LSTM 연속 60 스텝에서 확인."""
-    pytest.importorskip("torch")
-    cr, cl = (A.load_contract(RET / pid / "rh_aglt_contract.json") for pid in MIRROR_PAIRS[pair])
-    if not (Path(cr.checkpoint).is_file() and Path(cl.checkpoint).is_file()):
-        pytest.skip("가중치 없음(.gitignore)")
-    if cr.object_names:
-        cr = A.select_object(cr, cr.object_names[0])
-    from policy_control.joint_policy import JointPolicy
-    pr, pl = JointPolicy(cr, "cpu"), JointPolicy(cl, "cpu")
-    D, S = np.array(obs_mirror(cr.actor_tactile_obs, len(cr.object_names))), np.array(ACT_MIRROR)
-    assert D.size == cr.obs_dim
-    dec = A.RaDecoder(cr)
-    m = _meas(cr)
-    goal = A.first_goal(cr, m.cup_pos, m.cup_quat)
-    rng = np.random.default_rng(3)
-    prev = np.zeros(13)
-    worst = 0.0
-    for _ in range(60):
-        o = A.build_obs(cr, m, dec, goal, prev) + rng.normal(0, 0.05, cr.obs_dim)   # 배포 관측 + 흔들기(LSTM 상태가 쌓인다)
-        a_r, a_l = pr.forward(o), pl.forward(D * o)
-        worst = max(worst, float(np.abs(a_r - S * a_l).max()))
-        prev = np.clip(a_r, -1, 1)
-        dec.step(a_r, active=True, hand_q=dec.state["arm"].hand_target.copy())   # 막힘 계약은 실측 손이 필요 — 명령을 그대로 따른 손
-    assert worst < 1e-4, worst
 
 
 class _St:

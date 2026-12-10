@@ -17,13 +17,13 @@ from policy_control import rh_aglt as A
 
 REPO = Path(__file__).resolve().parents[2]
 POL = REPO / "deploy" / "policies" / "rh56f1" / "aglt"
-RET = REPO / "deploy" / "policies_retired" / "rh56f1" / "aglt"   # ★10.20 옛 neo03(시험 고정본)
+RET = REPO / "deploy" / "policies" / "rh56f1" / "aglt"   # ★10.20 옛 neo03(시험 고정본)
 F = [2, 3, 4, 5]                                     # hand_joints 순 — 검지 · 중지 · 약지 · 새끼
 CUP_Q = np.array([0.0, 0.0, 0.85, 0.85, 0.7, 0.7])   # 병에 닿는 손가락 각(엄지는 쓰지 않음) — 정책 목표(frac 0.7)보다 약 0.1 rad 안쪽
 HZ = 60
 
 
-@pytest.fixture(scope="module", params=["left_neo03", "right_neo03m"])
+@pytest.fixture(scope="module", params=["left_rcg03", "right_rcg03"])
 def c(request):
     c = A.select_object(A.load_contract(RET / request.param / "rh_aglt_contract.json"), "source240_real")
     assert c.hand_block and c.arm_hold_rise_m > 0.0

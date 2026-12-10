@@ -11,13 +11,13 @@ TOOLS = Path(__file__).resolve().parents[2] / "deploy" / "policy_control" / "too
 sys.path.insert(0, str(TOOLS))
 import sim_traj as T  # noqa: E402
 
-POL = Path(__file__).resolve().parents[2] / "deploy" / "policies_retired"   # ★10.20 옛 neo03(시험 고정본)
+POL = Path(__file__).resolve().parents[2] / "deploy" / "policies"
 
 
 @pytest.fixture(scope="module")
 def side():
     from policy_control import rh_aglt as A
-    return A.load_contract(POL / "rh56f1/aglt/left_neo03" / "rh_aglt_contract.json").sides["arm"]
+    return A.load_contract(POL / "rh56f1/aglt/left_rcg03" / "rh_aglt_contract.json").sides["arm"]
 
 
 def test_deploy_object_names_map_back_to_the_training_colliders():

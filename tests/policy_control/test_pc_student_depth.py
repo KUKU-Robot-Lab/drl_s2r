@@ -1,6 +1,6 @@
 """11.04 FP++ 없는 깊이 학생(rh_aglt 잡기) 배포 모듈 — 적재 · 관측 칸 · 넘김 규칙.
 
-hdgp model.py 는 고정 커밋 사본에서 읽는다(config/hdgp_student_snapshot.yaml, hdgp git = HDGP_DIR 기본 ~/rl_ws/hdgp).
+hdgp model.py 는 고정 커밋 사본에서 읽는다(config/hdgp_student_snapshot.yaml, hdgp git = HDGP_DIR 기본 ~/learning_ws/drl_ws).
 hdgp 저장소 · torchvision 이 없으면 (a) 는 건너뛴다.
 """
 from __future__ import annotations
@@ -160,7 +160,7 @@ def test_pinned_files_are_refused_on_md5_mismatch(tmp_path, monkeypatch):
     bad.write_text(yaml.safe_dump({**cfg, "md5": {**cfg["md5"], SP.REAL_DEPTH: "0" * 32}}))
     with pytest.raises(hdgp_pin.PinError, match="md5"):
         SP.load_pinned(SP.REAL_DEPTH, "t_rd", bad)
-    monkeypatch.setenv("HDGP_STUDENT_SNAPSHOT_COMMIT", "b5e6857a8^")      # real_depth.py 가 다른 옛 커밋 — 핀은 그대로라 거부
+    monkeypatch.setenv("HDGP_STUDENT_SNAPSHOT_COMMIT", "d90145956^")      # real_depth.py 가 다른 옛 커밋(12.10 재작성 전 b5e6857a8) — 핀은 그대로라 거부
     with pytest.raises(hdgp_pin.PinError, match="md5"):
         SP.load_pinned(SP.REAL_DEPTH, "t_rd")
 

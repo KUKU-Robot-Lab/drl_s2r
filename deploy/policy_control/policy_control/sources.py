@@ -119,7 +119,7 @@ def load_profile(path) -> dict:
 
 def _resolve(path_txt: str) -> Path:
     p = Path(path_txt).expanduser()
-    return p if p.is_absolute() else _paths.RL_WS / p
+    return _paths.ws_path(p)
 
 
 def _source_cfg(name: str, raw: dict) -> SourceCfg:

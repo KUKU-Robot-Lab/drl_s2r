@@ -14,7 +14,7 @@ from policy_control import hdgp_pin
 from policy_control import place_head_look as L
 from policy_control import place_head_pose as P
 
-PLACE_COMMIT = "2079548988b6277de9e40dc511350a946166abaf"
+PLACE_COMMIT = "020dcca4efce00020eea464ee6d622615164a2a0"
 
 
 def _hdgp_head(tmp_path_factory):

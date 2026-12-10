@@ -19,7 +19,7 @@ from policy_control.pour_fj_node import AgltChain, aglt_start_refusals, READY_PO
 REPO = Path(__file__).resolve().parents[2]
 POL = REPO / "deploy" / "policies" / "rh56f1" / "aglt"
 AP05, RCG03 = POL / "right_approach_ap05" / "rh_aglt_contract.json", POL / "right_rcg03" / "rh_aglt_contract.json"
-URDF = Path.home() / "rl_ws/hdgp/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
+URDF = Path.home() / "learning_ws/drl_ws/assets/robot/openarm_rh56f1_bi_rl/openarm_rh56f1_bi_rl.urdf"
 Q_MID = np.array([-0.6, 0.2026, 0.6538, 1.7608, 0.3791, 0.2, 0.6646])   # test_pc_approach_grasp 과 같은 자세
 OBJ = "source240_real"
 
@@ -128,7 +128,8 @@ def test_contracts_carry_the_training_start_and_the_pregrasp_range(ap05, rcg03):
 
 
 def test_old_contracts_without_the_field_still_start_at_home():
-    old = json.loads((REPO / "deploy/policies_retired/rh56f1/aglt/right_rcg02/rh_aglt_contract.json").read_text())
+    old = json.loads((Path(__file__).resolve().parent / "fixtures/approach_right_rh_aglt_contract.json")   # 12.10 은퇴 rcg02 대신 옛 approach 고정본(arm_start 없음)
+.read_text())
     assert "arm_start" not in old
     assert A.RaContract.__dataclass_fields__["arm_start"].default == "home"
 
